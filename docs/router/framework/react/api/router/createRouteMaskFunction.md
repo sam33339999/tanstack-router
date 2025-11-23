@@ -1,21 +1,21 @@
 ---
 id: createRouteMaskFunction
-title: createRouteMask function
+title: createRouteMask 函式
 ---
 
-The `createRouteMask` function is a helper function that can be used to create a route mask configuration that can be passed to the `RouterOptions.routeMasks` option.
+`createRouteMask` 函式是一個輔助函式，可用於建立可以傳遞給 `RouterOptions.routeMasks` 選項的路由遮罩配置。
 
-## createRouteMask options
+## createRouteMask 選項
 
-- Type: [`RouteMask`](../RouteMaskType.md)
-- Required
-- The options that will be used to configure the route mask
+- 型別：[`RouteMask`](../RouteMaskType.md)
+- 必要的
+- 用於配置路由遮罩的選項
 
-## createRouteMask returns
+## createRouteMask 回傳值
 
-- A object with the type signature of [`RouteMask`](../RouteMaskType.md) that can be passed to the `RouterOptions.routeMasks` option.
+- 一個具有 [`RouteMask`](../RouteMaskType.md) 型別簽名的物件，可以傳遞給 `RouterOptions.routeMasks` 選項。
 
-## Examples
+## 範例
 
 ```tsx
 import { createRouteMask, createRouter } from '@tanstack/react-router'
@@ -27,7 +27,7 @@ const photoModalToPhotoMask = createRouteMask({
   params: true,
 })
 
-// Set up a Router instance
+// 設定路由器實例
 const router = createRouter({
   routeTree,
   routeMasks: [photoModalToPhotoMask],

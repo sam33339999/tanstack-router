@@ -1,44 +1,43 @@
 ---
 id: eslint-plugin-router
-title: ESLint Plugin Router
+title: ESLint 路由插件
 ---
 
-TanStack Router comes with its own ESLint plugin. This plugin is used to enforce best practices and to help you avoid common mistakes.
+TanStack Router 附帶了自己的 ESLint 插件。此插件用於強制執行最佳實踐，並幫助您避免常見錯誤。
 
-## Installation
+## 安裝
 
-The plugin is a separate package that you need to install:
+此插件是一個獨立的套件，您需要安裝它：
 
 ```sh
 npm install -D @tanstack/eslint-plugin-router
 ```
 
-or
+或
 
 ```sh
 pnpm add -D @tanstack/eslint-plugin-router
 ```
 
-or
+或
 
 ```sh
 yarn add -D @tanstack/eslint-plugin-router
 ```
 
-or
+或
 
 ```sh
 bun add -D @tanstack/eslint-plugin-router
 ```
 
-## Flat Config (`eslint.config.js`)
+## 扁平設定檔（`eslint.config.js`）
 
-The release of ESLint 9.0 introduced a new way to configure ESLint using a flat config format. This new format is more flexible and allows you to configure ESLint in a more granular way than the legacy `.eslintrc` format. The TanStack Router ESLint Plugin supports this new format and provides a recommended config that you can use to enable all of the recommended rules for the plugin
-.
+ESLint 9.0 的發布引入了一種使用扁平設定檔格式來設定 ESLint 的新方法。這種新格式更加靈活，允許您以比舊版 `.eslintrc` 格式更精細的方式設定 ESLint。TanStack Router ESLint 插件支援這種新格式，並提供一個推薦的設定檔，您可以使用它來啟用插件的所有推薦規則。
 
-### Recommended Flat Config setup
+### 推薦的扁平設定檔設置
 
-To enable all of the recommended rules for our plugin, add the following config:
+要啟用我們插件的所有推薦規則，請新增以下設定：
 
 ```js
 // eslint.config.js
@@ -46,13 +45,13 @@ import pluginRouter from '@tanstack/eslint-plugin-router'
 
 export default [
   ...pluginRouter.configs['flat/recommended'],
-  // Any other config...
+  // 其他設定...
 ]
 ```
 
-### Custom Flat Config setup
+### 自訂扁平設定檔設置
 
-Alternatively, you can load the plugin and configure only the rules you want to use:
+或者，您可以載入插件並僅設定您想要使用的規則：
 
 ```js
 // eslint.config.js
@@ -67,17 +66,17 @@ export default [
       '@tanstack/router/create-route-property-order': 'error',
     },
   },
-  // Any other config...
+  // 其他設定...
 ]
 ```
 
-## Legacy Config (`.eslintrc`)
+## 舊版設定檔（`.eslintrc`）
 
-Prior to the ESLint 9.0 release, the most common way of configuring EsLint was using a `.eslintrc` file. The TanStack Router ESLint Plugin still supports this configuration method.
+在 ESLint 9.0 發布之前，設定 ESLint 的最常見方式是使用 `.eslintrc` 檔案。TanStack Router ESLint 插件仍然支援此設定方法。
 
-### Recommended Legacy Config setup
+### 推薦的舊版設定檔設置
 
-To enable all of the recommended rules for our plugin, add `plugin:@tanstack/eslint-plugin-router/recommended` in extends:
+要啟用我們插件的所有推薦規則，請在 extends 中新增 `plugin:@tanstack/eslint-plugin-router/recommended`：
 
 ```json
 {
@@ -85,9 +84,9 @@ To enable all of the recommended rules for our plugin, add `plugin:@tanstack/esl
 }
 ```
 
-### Custom Legacy Config setup
+### 自訂舊版設定檔設置
 
-Alternatively, add `@tanstack/eslint-plugin-router` to the plugins section, and configure the rules you want to use:
+或者，將 `@tanstack/eslint-plugin-router` 新增到 plugins 區段，並設定您想要使用的規則：
 
 ```json
 {
@@ -98,21 +97,21 @@ Alternatively, add `@tanstack/eslint-plugin-router` to the plugins section, and 
 }
 ```
 
-## Rules
+## 規則
 
-The following rules are available in the TanStack Router ESLint Plugin:
+TanStack Router ESLint 插件提供以下規則：
 
 - [@tanstack/router/create-route-property-order](../create-route-property-order.md)
 
-## Conflicts with other ESLint plugins
+## 與其他 ESLint 插件的衝突
 
-If you have other ESLint plugins installed, they may rules that conflict with this plugin. If so, you'll need to make some tweaks to allow these plugins to work together.
+如果您已安裝其他 ESLint 插件，它們可能有與此插件衝突的規則。如果是這樣，您需要進行一些調整以允許這些插件協同運作。
 
 ### `typescript-eslint`
 
-The [`@typescript-eslint/only-throw-error`](https://typescript-eslint.io/rules/only-throw-error/) rule, enabled by default in the `recommended-type-checked` and `strict-type-checked` rulesets, disallows the throwing of non-Error values as exceptions, which is considered a good practice.
+[`@typescript-eslint/only-throw-error`](https://typescript-eslint.io/rules/only-throw-error/) 規則在 `recommended-type-checked` 和 `strict-type-checked` 規則集中預設啟用，不允許拋出非 Error 值作為例外，這被認為是一種良好的實踐。
 
-To make sure it that it does not conflict with TanStack Router, you should add `redirect` to the allowed as a throwable objects.
+為了確保它不會與 TanStack Router 發生衝突，您應該將 `redirect` 新增到允許拋出的物件中。
 
 ```json
 {

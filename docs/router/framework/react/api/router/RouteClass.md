@@ -1,29 +1,29 @@
 ---
 id: RouteClass
-title: Route class
+title: Route 類別
 ---
 
 > [!CAUTION]
-> This class has been deprecated and will be removed in the next major version of TanStack Router.
-> Please use the [`createRoute`](../createRouteFunction.md) function instead.
+> 此類別已被廢棄，並將在 TanStack Router 的下一個主要版本中移除。
+> 請改用 [`createRoute`](../createRouteFunction.md) 函式。
 
-The `Route` class implements the `RouteApi` class and can be used to create route instances. A route instance can then be used to create a route tree.
+`Route` 類別實作了 `RouteApi` 類別，可用於建立路由實例。然後可以使用路由實例來建立路由樹。
 
-## `Route` constructor
+## `Route` 建構函式
 
-The `Route` constructor accepts an object as its only argument.
+`Route` 建構函式接受一個物件作為其唯一參數。
 
-### Constructor options
+### 建構函式選項
 
-- Type: [`RouteOptions`](../RouteOptionsType.md)
-- Required
-- The options that will be used to configure the route instance
+- 型別：[`RouteOptions`](../RouteOptionsType.md)
+- 必填
+- 將用於配置路由實例的選項
 
-### Constructor returns
+### 建構函式回傳值
 
-A new [`Route`](../RouteType.md) instance.
+一個新的 [`Route`](../RouteType.md) 實例。
 
-## Examples
+## 範例
 
 ```tsx
 import { Route } from '@tanstack/react-router'

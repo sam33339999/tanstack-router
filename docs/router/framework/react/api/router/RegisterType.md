@@ -1,19 +1,19 @@
 ---
 id: RegisterType
-title: Register type
+title: Register 型別
 ---
 
-This type is used to register a route tree with a router instance. Doing so unlocks the full type safety of TanStack Router, including top-level exports from the `@tanstack/react-router` package.
+此型別用於向路由器實例註冊路由樹。這樣做可以解鎖 TanStack Router 的完整型別安全性，包括從 `@tanstack/react-router` 套件的頂層匯出。
 
 ```tsx
 export type Register = {
-  // router: [Your router type here]
+  // router: [在此處填入你的路由器型別]
 }
 ```
 
-To register a route tree with a router instance, use declaration merging to add the type of your router instance to the Register interface under the `router` property:
+要向路由器實例註冊路由樹，請使用宣告合併將路由器實例的型別新增到 Register 介面的 `router` 屬性下：
 
-## Examples
+## 範例
 
 ```tsx
 const router = createRouter({

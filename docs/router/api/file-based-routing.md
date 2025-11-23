@@ -1,15 +1,15 @@
 ---
-title: File-Based Routing API Reference
+title: 檔案式路由 API 參考
 ---
 
-TanStack Router's file-based routing is quite flexible and can be configured to suit your project's needs.
+TanStack Router 的檔案式路由非常靈活，可以根據您的專案需求進行配置。
 
-## Configuration options
+## 配置選項
 
-The following options are available for configuring the file-based routing:
+以下是可用於配置檔案式路由的選項：
 
-- [`routesDirectory` (required)](#routesdirectory-required)
-- [`generatedRouteTree` (required)](#generatedroutetree-required)
+- [`routesDirectory`（必填）](#routesdirectory-required)
+- [`generatedRouteTree`（必填）](#generatedroutetree-required)
 - [`virtualRouteConfig`](#virtualrouteconfig)
 - [`routeFilePrefix`](#routefileprefix)
 - [`routeFileIgnorePrefix`](#routefileignoreprefix)
@@ -28,54 +28,54 @@ The following options are available for configuring the file-based routing:
 - [`tmpDir`](#tmpdir)
 
 > [!WARNING]
-> Do not set the `routeFilePrefix`, `routeFileIgnorePrefix`, or `routeFileIgnorePattern` options, to match any of the tokens used in the **File Naming Conventions** guide, or you may run into unexpected behavior.
+> 請勿將 `routeFilePrefix`、`routeFileIgnorePrefix` 或 `routeFileIgnorePattern` 選項設定為與**檔案命名慣例**指南中使用的任何標記相符，否則可能會遇到意外行為。
 
-### `routesDirectory` (required)
+### `routesDirectory`（必填）
 
-This is the path to the directory where the route files are located, relative to the cwd (current working directory).
+這是路由檔案所在目錄的路徑，相對於 cwd（當前工作目錄）。
 
-By default, the value is set to the following and cannot be set to an empty `string` or `undefined`.
+預設情況下，該值設定為以下內容，且不能設定為空 `string` 或 `undefined`。
 
 ```txt
 ./src/routes
 ```
 
-### `generatedRouteTree` (required)
+### `generatedRouteTree`（必填）
 
-This is the path to the file where the generated route tree will be saved, relative to the cwd (current working directory).
+這是生成的路由樹將被儲存的檔案路徑，相對於 cwd（當前工作目錄）。
 
-By default, the value is set to the following and cannot be set to an empty `string` or `undefined`.
+預設情況下，該值設定為以下內容，且不能設定為空 `string` 或 `undefined`。
 
 ```txt
 ./src/routeTree.gen.ts
 ```
 
-If the [`disableTypes`](#disabletypes) is set to `true`, the generated route tree will be saved with the `.js` extension instead of `.ts`.
+如果 [`disableTypes`](#disabletypes) 設定為 `true`，生成的路由樹將以 `.js` 副檔名而非 `.ts` 儲存。
 
 ### `virtualRouteConfig`
 
-This option is used to configure the Virtual File Routes feature. See the "Virtual File Routes" guide for more information.
+此選項用於配置虛擬檔案路由功能。有關更多資訊，請參閱「虛擬檔案路由」指南。
 
-By default, this value is set to `undefined`.
+預設情況下，此值設定為 `undefined`。
 
 ### `routeFilePrefix`
 
-This option is used to identify route files in the route directory. This means that only files that start with this prefix will be considered for routing.
+此選項用於識別路由目錄中的路由檔案。這意味著只有以此前綴開頭的檔案才會被視為路由。
 
-By default, this value is set to `` and as such all files in the route directory will be considered for routing.
+預設情況下，此值設定為 ``，因此路由目錄中的所有檔案都將被視為路由。
 
 ### `routeFileIgnorePrefix`
 
-This option is used to ignore specific files and directories in the route directory. This can be useful if you want to "opt-in" certain files or directories that you do not want to be considered for routing.
+此選項用於忽略路由目錄中的特定檔案和目錄。如果您想要「選擇性加入」某些不希望被視為路由的檔案或目錄，這會很有用。
 
-By default, this value is set to `-`.
+預設情況下，此值設定為 `-`。
 
-When using this option, it allows you have structures like this where it let's you co-located related files that are not route files:
+使用此選項時，您可以擁有如下結構，讓您能夠共置不是路由檔案的相關檔案：
 
 ```txt
 src/routes
 ├── posts
-│   ├── -components  // Ignored
+│   ├── -components  // 被忽略
 │   │   ├── Post.tsx
 │   ├── index.tsx
 │   ├── route.tsx
@@ -83,17 +83,17 @@ src/routes
 
 ### `routeFileIgnorePattern`
 
-This option is used to ignore specific files and directories in the route directory. It can be used in regular expression format. For example, `.((css|const).ts)|test-page` will ignore files / directories with names containing `.css.ts`, `.const.ts` or `test-page`.
+此選項用於忽略路由目錄中的特定檔案和目錄。它可以使用正規表達式格式。例如，`.((css|const).ts)|test-page` 將忽略名稱包含 `.css.ts`、`.const.ts` 或 `test-page` 的檔案/目錄。
 
-By default, this value is set to `undefined`.
+預設情況下，此值設定為 `undefined`。
 
 ### `routeToken`
 
-As mentioned in the Routing Concepts guide, a layout route is rendered at the specified path, and the child routes are rendered within the layout route. The `routeToken` is used to identify the layout route file in the route directory.
+如路由概念指南中所述，佈局路由會在指定路徑處渲染，而子路由則在佈局路由內渲染。`routeToken` 用於識別路由目錄中的佈局路由檔案。
 
-By default, this value is set to `route`.
+預設情況下，此值設定為 `route`。
 
-> 🧠 the following filenames would equal the same runtime URL:
+> 🧠 以下檔案名稱在執行時期會對應到相同的 URL：
 
 ```txt
 src/routes/posts.tsx -> /posts
@@ -103,11 +103,11 @@ src/routes/posts/route.tsx -> /posts
 
 ### `indexToken`
 
-As mentioned in the Routing Concepts guide, an index route is a route that is matched when the URL path is exactly the same as the parent route. The `indexToken` is used to identify the index route file in the route directory.
+如路由概念指南中所述，索引路由是指當 URL 路徑與父路由完全相同時所匹配的路由。`indexToken` 用於識別路由目錄中的索引路由檔案。
 
-By default, this value is set to `index`.
+預設情況下，此值設定為 `index`。
 
-> 🧠 the following filenames would equal the same runtime URL:
+> 🧠 以下檔案名稱在執行時期會對應到相同的 URL：
 
 ```txt
 src/routes/posts.index.tsx -> /posts/
@@ -116,58 +116,58 @@ src/routes/posts/index.tsx -> /posts/
 
 ### `quoteStyle`
 
-When your generated route tree is generated and when you first create a new route, those files will be formatted with the quote style you specify here.
+當生成路由樹以及首次建立新路由時，這些檔案將使用您在此處指定的引號樣式進行格式化。
 
-By default, this value is set to `single`.
+預設情況下，此值設定為 `single`。
 
 > [!TIP]
-> You should ignore the path of your generated route tree file from your linter and formatter to avoid conflicts.
+> 您應該從 linter 和格式化工具中忽略生成的路由樹檔案路徑，以避免衝突。
 
 ### `semicolons`
 
-When your generated route tree is generated and when you first create a new route, those files will be formatted with semicolons if this option is set to `true`.
+當生成路由樹以及首次建立新路由時，如果此選項設定為 `true`，這些檔案將使用分號進行格式化。
 
-By default, this value is set to `false`.
+預設情況下，此值設定為 `false`。
 
 > [!TIP]
-> You should ignore the path of your generated route tree file from your linter and formatter to avoid conflicts.
+> 您應該從 linter 和格式化工具中忽略生成的路由樹檔案路徑，以避免衝突。
 
 ### `autoCodeSplitting`
 
-This feature is only available if you are using the TanStack Router Bundler Plugin.
+此功能僅在您使用 TanStack Router Bundler 外掛程式時可用。
 
-This option is used to enable automatic code-splitting for non-critical route configuration items. See the "Automatic Code-Splitting" guide for more information.
+此選項用於為非關鍵路由配置項目啟用自動程式碼分割。有關更多資訊，請參閱「自動程式碼分割」指南。
 
-By default, this value is set to `false`.
+預設情況下，此值設定為 `false`。
 
 > [!IMPORTANT]
-> The next major release of TanStack Router (i.e. v2), will have this value defaulted to `true`.
+> TanStack Router 的下一個主要版本（即 v2）將預設將此值設定為 `true`。
 
 ### `disableTypes`
 
-This option is used to disable generating types for the route tree.
+此選項用於停用為路由樹生成型別。
 
-If set to `true`, the generated route tree will not include any types and will be written as a `.js` file instead of a `.ts` file.
+如果設定為 `true`，生成的路由樹將不包含任何型別，並將以 `.js` 檔案而非 `.ts` 檔案的形式寫入。
 
-By default, this value is set to `false`.
+預設情況下，此值設定為 `false`。
 
 ### `addExtensions`
 
-This option adds file extensions to the route names in the generated route tree.
+此選項會將副檔名新增到生成的路由樹中的路由名稱。
 
-By default, this value is set to `false`.
+預設情況下，此值設定為 `false`。
 
 ### `disableLogging`
 
-This option turns off the console logging for the route generation process.
+此選項會關閉路由生成過程的控制台記錄。
 
-By default, this value is set to `false`.
+預設情況下，此值設定為 `false`。
 
 ### `routeTreeFileHeader`
 
-This option let's you prepend content to the start of the generated route tree file.
+此選項允許您在生成的路由樹檔案開頭預先附加內容。
 
-By default, this value is set to:
+預設情況下，此值設定為：
 
 ```json
 [
@@ -179,9 +179,9 @@ By default, this value is set to:
 
 ### `routeTreeFileFooter`
 
-This option let's you append content to the end of the generated route tree file.
+此選項允許您在生成的路由樹檔案末尾附加內容。
 
-By default, this value is set to:
+預設情況下，此值設定為：
 
 ```json
 []
@@ -189,15 +189,15 @@ By default, this value is set to:
 
 ### `enableRouteTreeFormatting`
 
-This option turns on the formatting function on the generated route tree file, which can be time-consuming for large projects.
+此選項會為生成的路由樹檔案啟用格式化功能，對於大型專案來說這可能很耗時。
 
-By default, this value is set to `true`.
+預設情況下，此值設定為 `true`。
 
 ### `tmpDir`
 
-Atomic file writes (route files and the generated route tree file) are implemented by creating a temporary file first and then renaming it to their actual location.
+原子檔案寫入（路由檔案和生成的路由樹檔案）的實作方式是先建立一個臨時檔案，然後將其重新命名到實際位置。
 
-This config option allows to configure the path of the temp directory that will be used for creating those temporary files.
-If it is a relative path, it will be resolved to the current working directory.
-If this value is not set, `process.env.TSR_TMP_DIR` will be used.
-If `process.env.TSR_TMP_DIR` is not set, it will default to `.tanstack/tmp` relative to the current working directory.
+此配置選項允許配置用於建立這些臨時檔案的臨時目錄路徑。
+如果是相對路徑，它將相對於當前工作目錄解析。
+如果未設定此值，將使用 `process.env.TSR_TMP_DIR`。
+如果 `process.env.TSR_TMP_DIR` 未設定，則預設為相對於當前工作目錄的 `.tanstack/tmp`。

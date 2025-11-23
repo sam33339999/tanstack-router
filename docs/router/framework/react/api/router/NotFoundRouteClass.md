@@ -1,20 +1,20 @@
 ---
 id: NotFoundRouteClass
-title: NotFoundRoute class
+title: NotFoundRoute 類別
 ---
 
 > [!CAUTION]
-> This class has been deprecated and will be removed in the next major version of TanStack Router.
-> Please use the `notFoundComponent` route option that is present during route configuration.
-> See the [Not Found Errors guide](../../../guide/not-found-errors.md) for more information.
+> 此類別已被棄用，將在 TanStack Router 的下一個主要版本中移除。
+> 請使用路由配置期間提供的 `notFoundComponent` 路由選項。
+> 更多資訊請參閱[找不到錯誤指南](../../../guide/not-found-errors.md)。
 
-The `NotFoundRoute` class extends the `Route` class and can be used to create a not found route instance. A not found route instance can be passed to the `routerOptions.notFoundRoute` option to configure a default not-found/404 route for every branch of the route tree.
+`NotFoundRoute` 類別擴展了 `Route` 類別，可用於建立找不到路由實例。找不到路由實例可以傳遞給 `routerOptions.notFoundRoute` 選項，以為路由樹的每個分支配置預設的找不到/404 路由。
 
-## Constructor options
+## 建構函式選項
 
-The `NotFoundRoute` constructor accepts an object as its only argument.
+`NotFoundRoute` 建構函式接受一個物件作為其唯一參數。
 
-- Type:
+- 型別：
 
 ```tsx
 Omit<
@@ -29,10 +29,10 @@ Omit<
 ```
 
 - [RouteOptions](../RouteOptionsType.md)
-- Required
-- The options that will be used to configure the not found route instance.
+- 必要的
+- 用於配置找不到路由實例的選項。
 
-## Examples
+## 範例
 
 ```tsx
 import { NotFoundRoute, createRouter } from '@tanstack/react-router'
@@ -49,5 +49,5 @@ const router = createRouter({
   notFoundRoute,
 })
 
-// ... other code
+// ... 其他程式碼
 ```

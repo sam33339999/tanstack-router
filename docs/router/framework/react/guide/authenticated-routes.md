@@ -1,33 +1,33 @@
 ---
 id: authenticated-routes
-title: Authenticated Routes
+title: 認證路由
 ---
 
-Authentication is an extremely common requirement for web applications. In this guide, we'll walk through how to use TanStack Router to build protected routes, and how to redirect users to login if they try to access them.
+認證是網頁應用程式中極為常見的需求。在本指南中，我們將介紹如何使用 TanStack Router 來建立受保護的路由，以及當使用者嘗試存取這些路由時，如何將他們重新導向到登入頁面。
 
-## The `route.beforeLoad` Option
+## `route.beforeLoad` 選項
 
-The `route.beforeLoad` option allows you to specify a function that will be called before a route is loaded. It receives all of the same arguments that the `route.loader` function does. This is a great place to check if a user is authenticated, and redirect them to a login page if they are not.
+`route.beforeLoad` 選項允許你指定一個在路由載入之前會被呼叫的函式。它會接收與 `route.loader` 函式相同的所有參數。這是檢查使用者是否已驗證的絕佳位置,如果使用者未驗證,可以將他們重新導向到登入頁面。
 
-The `beforeLoad` function runs in relative order to these other route loading functions:
+`beforeLoad` 函式會按照以下順序相對於其他路由載入函式執行:
 
-- Route Matching (Top-Down)
+- 路由匹配 (由上而下)
   - `route.params.parse`
   - `route.validateSearch`
-- Route Loading (including Preloading)
+- 路由載入 (包含預載入)
   - **`route.beforeLoad`**
   - `route.onError`
-- Route Loading (Parallel)
+- 路由載入 (平行)
   - `route.component.preload?`
   - `route.load`
 
-**It's important to know that the `beforeLoad` function for a route is called _before any of its child routes' `beforeLoad` functions_.** It is essentially a middleware function for the route and all of its children.
+**重要的是要知道,路由的 `beforeLoad` 函式會在其任何子路由的 `beforeLoad` 函式之前被呼叫。** 它本質上是該路由及其所有子路由的中介軟體函式。
 
-**If you throw an error in `beforeLoad`, none of its children will attempt to load**.
+**如果你在 `beforeLoad` 中拋出錯誤,它的所有子路由都不會嘗試載入**。
 
-## Redirecting
+## 重新導向
 
-While not required, some authentication flows require redirecting to a login page. To do this, you can **throw a `redirect()`** from `beforeLoad`:
+雖然不是必需的,但某些認證流程需要重新導向到登入頁面。要做到這一點,你可以在 `beforeLoad` 中 **拋出 `redirect()`**:
 
 ```tsx
 // src/routes/_authenticated.tsx
@@ -37,9 +37,9 @@ export const Route = createFileRoute('/_authenticated')({
       throw redirect({
         to: '/login',
         search: {
-          // Use the current location to power a redirect after login
-          // (Do not use `router.state.resolvedLocation` as it can
-          // potentially lag behind the actual current location)
+          // 使用當前位置來在登入後進行重新導向
+          // (不要使用 `router.state.resolvedLocation`,因為它可能
+          // 會落後於實際的當前位置)
           redirect: location.href,
         },
       })
@@ -49,17 +49,17 @@ export const Route = createFileRoute('/_authenticated')({
 ```
 
 > [!TIP]
-> The `redirect()` function takes all of the same options as the `navigate` function, so you can pass options like `replace: true` if you want to replace the current history entry instead of adding a new one.
+> `redirect()` 函式接受與 `navigate` 函式相同的所有選項,因此如果你想要取代當前的歷史記錄項目而不是新增一個新項目,可以傳遞像 `replace: true` 這樣的選項。
 
-Once you have authenticated a user, it's also common practice to redirect them back to the page they were trying to access. To do this, you can utilize the `redirect` search param that we added in our original redirect. Since we'll be replacing the entire URL with what it was, `router.history.push` is better suited for this than `router.navigate`:
+當使用者驗證完成後,通常的做法是將他們重新導向回他們原本嘗試存取的頁面。要做到這一點,你可以利用我們在原始重新導向中新增的 `redirect` 搜尋參數。由於我們將用原來的 URL 取代整個 URL,因此 `router.history.push` 比 `router.navigate` 更適合用於此目的:
 
 ```tsx
 router.history.push(search.redirect)
 ```
 
-## Non-Redirected Authentication
+## 不進行重新導向的認證
 
-Some applications choose to not redirect users to a login page, and instead keep the user on the same page and show a login form that either replaces the main content or hides it via a modal. This is also possible with TanStack Router by simply short circuiting rendering the `<Outlet />` that would normally render the child routes:
+某些應用程式選擇不將使用者重新導向到登入頁面,而是讓使用者停留在同一個頁面上,並顯示一個登入表單,該表單要麼取代主要內容,要麼透過模態框隱藏它。這在 TanStack Router 中也是可行的,只需簡單地短路渲染通常會渲染子路由的 `<Outlet />` 即可:
 
 ```tsx
 // src/routes/_authenticated.tsx
@@ -74,18 +74,18 @@ export const Route = createFileRoute('/_authenticated')({
 })
 ```
 
-This keeps the user on the same page, but still allows you to render a login form. Once the user is authenticated, you can simply render the `<Outlet />` and the child routes will be rendered.
+這會讓使用者停留在同一個頁面上,但仍然允許你渲染登入表單。一旦使用者驗證完成,你可以簡單地渲染 `<Outlet />`,子路由就會被渲染。
 
-## Authentication using React context/hooks
+## 使用 React Context/Hook 進行認證
 
-If your authentication flow relies on interactions with React context and/or hooks, you'll need to pass down your authentication state to TanStack Router using `router.context` option.
+如果你的認證流程依賴於與 React Context 和/或 Hook 的互動,你需要使用 `router.context` 選項將認證狀態傳遞給 TanStack Router。
 
 > [!IMPORTANT]
-> React hooks are not meant to be consumed outside of React components. If you need to use a hook outside of a React component, you need to extract the returned state from the hook in a component that wraps your `<RouterProvider />` and then pass the returned value down to TanStack Router.
+> React Hook 不應該在 React 元件之外使用。如果你需要在 React 元件之外使用 Hook,你需要在包裹 `<RouterProvider />` 的元件中從 Hook 提取返回的狀態,然後將返回的值傳遞給 TanStack Router。
 
-We'll cover the `router.context` options in-detail in the [Router Context](../router-context.md) section.
+我們將在 [Router Context](../router-context.md) 章節中詳細介紹 `router.context` 選項。
 
-Here's an example that uses React context and hooks for protecting authenticated routes in TanStack Router. See the entire working setup in the [Authenticated Routes example](https://github.com/TanStack/router/tree/main/examples/react/authenticated-routes).
+這裡有一個在 TanStack Router 中使用 React Context 和 Hook 來保護已驗證路由的範例。請參閱 [Authenticated Routes 範例](https://github.com/TanStack/router/tree/main/examples/react/authenticated-routes) 中的完整工作設定。
 
 - `src/routes/__root.tsx`
 
@@ -93,7 +93,7 @@ Here's an example that uses React context and hooks for protecting authenticated
 import { createRootRouteWithContext } from '@tanstack/react-router'
 
 interface MyRouterContext {
-  // The ReturnType of your useAuth hook or the value of your AuthContext
+  // 你的 useAuth Hook 的 ReturnType 或你的 AuthContext 的值
   auth: AuthState
 }
 
@@ -112,8 +112,8 @@ import { routeTree } from './routeTree.gen'
 export const router = createRouter({
   routeTree,
   context: {
-    // auth will initially be undefined
-    // We'll be passing down the auth state from within a React component
+    // auth 初始會是 undefined
+    // 我們將從 React 元件內部傳遞認證狀態
     auth: undefined!,
   },
 })
@@ -142,7 +142,7 @@ function App() {
 }
 ```
 
-Then in the authenticated route, you can check the auth state using the `beforeLoad` function, and **throw a `redirect()`** to your **Login route** if the user is not signed-in.
+然後在已驗證的路由中,你可以使用 `beforeLoad` 函式檢查認證狀態,如果使用者未登入,則 **拋出 `redirect()`** 到你的 **登入路由**。
 
 - `src/routes/dashboard.route.tsx`
 
@@ -163,22 +163,22 @@ export const Route = createFileRoute('/dashboard')({
 })
 ```
 
-You can _optionally_, also use the [Non-Redirected Authentication](#non-redirected-authentication) approach to show a login form instead of calling a **redirect**.
+你也可以 _選擇性地_ 使用 [不進行重新導向的認證](#不進行重新導向的認證) 方法來顯示登入表單,而不是呼叫 **redirect**。
 
-This approach can also be used in conjunction with Pathless or Layout Route to protect all routes under their parent route.
+這種方法也可以與無路徑路由或佈局路由結合使用,以保護其父路由下的所有路由。
 
-## Related How-To Guides
+## 相關操作指南
 
-For detailed, step-by-step implementation guides, see:
+關於詳細的逐步實作指南,請參閱:
 
-- [How to Set Up Basic Authentication](../../how-to/setup-authentication.md) - Complete setup with React Context and protected routes
-- [How to Integrate Authentication Providers](../../how-to/setup-auth-providers.md) - Use Auth0, Clerk, or Supabase
-- [How to Set Up Role-Based Access Control](../../how-to/setup-rbac.md) - Implement permissions and role-based routing
+- [如何設定基本認證](../../how-to/setup-authentication.md) - 使用 React Context 和受保護路由的完整設定
+- [如何整合認證提供者](../../how-to/setup-auth-providers.md) - 使用 Auth0、Clerk 或 Supabase
+- [如何設定基於角色的存取控制](../../how-to/setup-rbac.md) - 實作權限和基於角色的路由
 
-## Examples
+## 範例
 
-Working authentication examples are available in the repository:
+儲存庫中提供了可運作的認證範例:
 
-- [Basic Authentication Example](https://github.com/TanStack/router/tree/main/examples/react/authenticated-routes) - Simple authentication with context
-- [Firebase Authentication](https://github.com/TanStack/router/tree/main/examples/react/authenticated-routes-firebase) - Firebase Auth integration
-- [TanStack Start Auth Examples](https://github.com/TanStack/router/tree/main/examples/react) - Various auth implementations with TanStack Start
+- [基本認證範例](https://github.com/TanStack/router/tree/main/examples/react/authenticated-routes) - 使用 Context 的簡單認證
+- [Firebase 認證](https://github.com/TanStack/router/tree/main/examples/react/authenticated-routes-firebase) - Firebase Auth 整合
+- [TanStack Start 認證範例](https://github.com/TanStack/router/tree/main/examples/react) - 使用 TanStack Start 的各種認證實作

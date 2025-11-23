@@ -1,35 +1,35 @@
 ---
 id: awaitComponent
-title: Await component
+title: Await 元件
 ---
 
-The `Await` component is a component that suspends until the provided promise is resolved or rejected.
-This is only necessary for React 18.
-If you are using React 19, you can use the `use()` hook instead.
+`Await` 元件是一個會暫停直到提供的 Promise 被解析或拒絕的元件。
+這僅對於 React 18 是必要的。
+如果你使用的是 React 19，可以改用 `use()` Hook。
 
-## Await props
+## Await 屬性
 
-The `Await` component accepts the following props:
+`Await` 元件接受以下屬性：
 
-### `props.promise` prop
+### `props.promise` 屬性
 
-- Type: `Promise<T>`
-- Required
-- The promise to await.
+- 型別：`Promise<T>`
+- 必要的
+- 要等待的 Promise。
 
-### `props.children` prop
+### `props.children` 屬性
 
-- Type: `(result: T) => React.ReactNode`
-- Required
-- A function that will be called with the resolved value of the promise.
+- 型別：`(result: T) => React.ReactNode`
+- 必要的
+- 一個將使用 Promise 解析值來呼叫的函式。
 
-## Await returns
+## Await 回傳值
 
-- Throws an error if the promise is rejected.
-- Suspends (throws a promise) if the promise is pending.
-- Returns the resolved value of a deferred promise if the promise is resolved using `props.children` as the render function.
+- 如果 Promise 被拒絕，則拋出錯誤。
+- 如果 Promise 處於待處理狀態，則暫停（拋出 Promise）。
+- 如果 Promise 已解析，則使用 `props.children` 作為渲染函式返回延遲 Promise 的解析值。
 
-## Examples
+## 範例
 
 ```tsx
 import { Await } from '@tanstack/react-router'

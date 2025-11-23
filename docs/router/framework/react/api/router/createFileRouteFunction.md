@@ -1,27 +1,27 @@
 ---
 id: createFileRouteFunction
-title: createFileRoute function
+title: createFileRoute 函式
 ---
 
-The `createFileRoute` function is a factory that can be used to create a file-based route instance. This route instance can then be used to automatically generate a route tree with the `tsr generate` and `tsr watch` commands.
+`createFileRoute` 函式是一個工廠，可用於建立基於檔案的路由實例。此路由實例隨後可以透過 `tsr generate` 和 `tsr watch` 指令自動生成路由樹。
 
-## createFileRoute options
+## createFileRoute 選項
 
-The `createFileRoute` function accepts a single argument of type `string` that represents the `path` of the file that the route will be generated from.
+`createFileRoute` 函式接受單一參數，型別為 `string`，表示要生成路由的檔案的 `path`。
 
-### `path` option
+### `path` 選項
 
-- Type: `string` literal
-- Required, but **automatically inserted and updated by the `tsr generate` and `tsr watch` commands**
-- The full path of the file that the route will be generated from
+- 型別：`string` 字面量
+- 必要的，但**會由 `tsr generate` 和 `tsr watch` 指令自動插入和更新**
+- 要生成路由的檔案的完整路徑
 
-## createFileRoute returns
+## createFileRoute 回傳值
 
-A new function that accepts a single argument of type [`RouteOptions`](../RouteOptionsType.md) that will be used to configure the file [`Route`](../RouteType.md) instance.
+一個新函式，接受單一參數，型別為 [`RouteOptions`](../RouteOptionsType.md)，將用於配置檔案 [`Route`](../RouteType.md) 實例。
 
-> ⚠️ Note: For `tsr generate` and `tsr watch` to work properly, the file route instance must be exported from the file using the `Route` identifier.
+> ⚠️ 注意：為了讓 `tsr generate` 和 `tsr watch` 正常運作，檔案路由實例必須使用 `Route` 識別符從檔案中匯出。
 
-## Examples
+## 範例
 
 ```tsx
 import { createFileRoute } from '@tanstack/react-router'

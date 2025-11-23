@@ -1,25 +1,25 @@
 ---
 id: createLazyRouteFunction
-title: createLazyRoute function
+title: createLazyRoute 函式
 ---
 
-The `createLazyRoute` function is used for creating a partial code-based route route instance that is lazily loaded when matched. This route instance can only be used to configure the [non-critical properties](../../../guide/code-splitting.md#how-does-tanstack-router-split-code) of the route, such as `component`, `pendingComponent`, `errorComponent`, and the `notFoundComponent`.
+`createLazyRoute` 函式用於建立部分基於程式碼的路由實例，當匹配時會延遲載入。此路由實例只能用於配置路由的[非關鍵屬性](../../../guide/code-splitting.md#how-does-tanstack-router-split-code)，例如 `component`、`pendingComponent`、`errorComponent` 和 `notFoundComponent`。
 
-## createLazyRoute options
+## createLazyRoute 選項
 
-The `createLazyRoute` function accepts a single argument of type `string` that represents the `id` of the route.
+`createLazyRoute` 函式接受單一參數，型別為 `string`，表示路由的 `id`。
 
 ### `id`
 
-- Type: `string`
-- Required
-- The route id of the route.
+- 型別：`string`
+- 必要的
+- 路由的路由 ID。
 
-### createLazyRoute returns
+### createLazyRoute 回傳值
 
-A new function that accepts a single argument of partial of the type [`RouteOptions`](../RouteOptionsType.md) that will be used to configure the file [`Route`](../RouteType.md) instance.
+一個新函式，接受單一參數，為 [`RouteOptions`](../RouteOptionsType.md) 型別的部分，將用於配置檔案 [`Route`](../RouteType.md) 實例。
 
-- Type:
+- 型別：
 
 ```tsx
 Pick<
@@ -30,9 +30,9 @@ Pick<
 
 - [`RouteOptions`](../RouteOptionsType.md)
 
-> ⚠️ Note: This route instance must be manually lazily loaded against its critical route instance using the `lazy` method returned by the `createRoute` function.
+> ⚠️ 注意：此路由實例必須使用 `createRoute` 函式返回的 `lazy` 方法手動延遲載入到其關鍵路由實例上。
 
-### Examples
+### 範例
 
 ```tsx
 // src/route-pages/index.tsx

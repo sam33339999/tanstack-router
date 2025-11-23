@@ -1,8 +1,8 @@
 ---
-title: Link Options
+title: 連結選項
 ---
 
-You may want to reuse options that are intended to be passed to `Link`, `redirect` or `navigate`. In which case you may decide an object literal is a good way to represent options passed to `Link`.
+你可能想要重複使用打算傳遞給 `Link`、`redirect` 或 `navigate` 的選項。在這種情況下，你可能會決定使用物件字面量是表示傳遞給 `Link` 的選項的好方法。
 
 ```tsx
 const dashboardLinkOptions = {
@@ -15,11 +15,11 @@ function DashboardComponent() {
 }
 ```
 
-There are a few problems here. `dashboardLinkOptions.to` is inferred as `string` which by default will resolve to every route when passed to `Link`, `navigate` or `redirect` (this particular issue could be fixed by `as const`). The other issue here is we do not know `dashboardLinkOptions` even passes the type checker until it is spread into `Link`. We could very easily create incorrect navigation options and only when the options are spread into `Link` do we know there is a type error.
+這裡有幾個問題。`dashboardLinkOptions.to` 被推斷為 `string`，預設情況下，當傳遞給 `Link`、`navigate` 或 `redirect` 時，它將解析為每個路由（這個特定問題可以透過 `as const` 來修復）。這裡的另一個問題是，我們不知道 `dashboardLinkOptions` 是否通過型別檢查器，直到它被展開到 `Link` 中。我們可以很容易地建立不正確的導航選項，只有當選項被展開到 `Link` 中時，我們才知道有型別錯誤。
 
-### Using `linkOptions` function to create re-usable options
+### 使用 `linkOptions` 函式建立可重複使用的選項
 
-`linkOptions` is a function which type checks an object literal and returns the inferred input as is. This provides type safety on options exactly like `Link` before it is used allowing for easier maintenance and re-usability. Our above example using `linkOptions` looks like this:
+`linkOptions` 是一個函式，它對物件字面量進行型別檢查，並按原樣回傳推斷的輸入。這在使用之前對選項提供了與 `Link` 完全相同的型別安全性，從而更容易維護和重複使用。我們上面使用 `linkOptions` 的範例看起來像這樣：
 
 ```tsx
 const dashboardLinkOptions = linkOptions({
@@ -32,7 +32,7 @@ function DashboardComponent() {
 }
 ```
 
-This allows eager type checking of `dashboardLinkOptions` which can then be re-used anywhere
+這允許對 `dashboardLinkOptions` 進行急切的型別檢查，然後可以在任何地方重複使用
 
 ```tsx
 const dashboardLinkOptions = linkOptions({
@@ -44,7 +44,7 @@ export const Route = createFileRoute('/dashboard')({
   component: DashboardComponent,
   validateSearch: (input) => ({ search: input.search }),
   beforeLoad: () => {
-    // can used in redirect
+    // 可以在 redirect 中使用
     throw redirect(dashboardLinkOptions)
   },
 })
@@ -54,19 +54,19 @@ function DashboardComponent() {
 
   return (
     <div>
-      {/** can be used in navigate */}
+      {/** 可以在 navigate 中使用 */}
       <button onClick={() => navigate(dashboardLinkOptions)} />
 
-      {/** can be used in Link */}
+      {/** 可以在 Link 中使用 */}
       <Link {...dashboardLinkOptions} />
     </div>
   )
 }
 ```
 
-### An array of `linkOptions`
+### `linkOptions` 陣列
 
-When creating navigation you might loop over an array to construct a navigation bar. In which case `linkOptions` can be used to type check an array of object literals which are intended for `Link` props
+在建立導航時，你可能會循環遍歷一個陣列來構建導航欄。在這種情況下，`linkOptions` 可以用於對打算用於 `Link` props 的物件字面量陣列進行型別檢查
 
 ```tsx
 const options = linkOptions([
@@ -114,4 +114,4 @@ function DashboardComponent() {
 }
 ```
 
-The input of `linkOptions` is inferred and returned, as shown with the use of `label` as this does not exist on `Link` props
+`linkOptions` 的輸入被推斷並回傳，如使用 `label` 所示，這在 `Link` props 上不存在

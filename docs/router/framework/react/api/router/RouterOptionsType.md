@@ -3,220 +3,220 @@ id: RouterOptions
 title: RouterOptions
 ---
 
-The `RouterOptions` type contains all of the options that can be used to configure a router instance.
+`RouterOptions` 型別包含可用於配置路由器實例的所有選項。
 
-## RouterOptions properties
+## RouterOptions 屬性
 
-The `RouterOptions` type accepts an object with the following properties and methods:
+`RouterOptions` 型別接受一個具有以下屬性和方法的物件：
 
-### `routeTree` property
+### `routeTree` 屬性
 
-- Type: `AnyRoute`
-- Required
-- The route tree that will be used to configure the router instance.
+- 型別：`AnyRoute`
+- 必填
+- 將用於配置路由器實例的路由樹。
 
-### `history` property
+### `history` 屬性
 
-- Type: `RouterHistory`
-- Optional
-- The history object that will be used to manage the browser history. If not provided, a new `createBrowserHistory` instance will be created and used.
+- 型別：`RouterHistory`
+- 選填
+- 將用於管理瀏覽器歷史記錄的 history 物件。如果未提供，將建立並使用新的 `createBrowserHistory` 實例。
 
-### `stringifySearch` method
+### `stringifySearch` 方法
 
-- Type: `(search: Record<string, any>) => string`
-- Optional
-- A function that will be used to stringify search params when generating links.
-- Defaults to `defaultStringifySearch`.
+- 型別：`(search: Record<string, any>) => string`
+- 選填
+- 在生成連結時用於序列化搜尋參數的函式。
+- 預設為 `defaultStringifySearch`。
 
-### `parseSearch` method
+### `parseSearch` 方法
 
-- Type: `(search: string) => Record<string, any>`
-- Optional
-- A function that will be used to parse search params when parsing the current location.
-- Defaults to `defaultParseSearch`.
+- 型別：`(search: string) => Record<string, any>`
+- 選填
+- 在解析當前位置時用於解析搜尋參數的函式。
+- 預設為 `defaultParseSearch`。
 
-### `search.strict` property
+### `search.strict` 屬性
 
-- Type: `boolean`
-- Optional
-- Defaults to `false`
-- Configures how unknown search params (= not returned by any `validateSearch`) are treated.
-- If `false`, unknown search params will be kept.
-- If `true`, unknown search params will be removed.
+- 型別：`boolean`
+- 選填
+- 預設為 `false`
+- 配置如何處理未知的搜尋參數（= 任何 `validateSearch` 未回傳的參數）。
+- 如果為 `false`，將保留未知的搜尋參數。
+- 如果為 `true`，將移除未知的搜尋參數。
 
-### `defaultPreload` property
+### `defaultPreload` 屬性
 
-- Type: `undefined | false | 'intent' | 'viewport' | 'render'`
-- Optional
-- Defaults to `false`
-- If `false`, routes will not be preloaded by default in any way.
-- If `'intent'`, routes will be preloaded by default when the user hovers over a link or a `touchstart` event is detected on a `<Link>`.
-- If `'viewport'`, routes will be preloaded by default when they are within the viewport of the browser.
-- If `'render'`, routes will be preloaded by default as soon as they are rendered in the DOM.
+- 型別：`undefined | false | 'intent' | 'viewport' | 'render'`
+- 選填
+- 預設為 `false`
+- 如果為 `false`，路由將不會以任何方式預設預載入。
+- 如果為 `'intent'`，當使用者將滑鼠懸停在連結上或在 `<Link>` 上偵測到 `touchstart` 事件時，路由將預設預載入。
+- 如果為 `'viewport'`，當路由在瀏覽器視窗內時，將預設預載入。
+- 如果為 `'render'`，路由將在渲染到 DOM 中時立即預設預載入。
 
-### `defaultPreloadDelay` property
+### `defaultPreloadDelay` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to `50`
-- The delay in milliseconds that a route must be hovered over or touched before it is preloaded.
+- 型別：`number`
+- 選填
+- 預設為 `50`
+- 路由在預載入之前必須被懸停或觸碰的延遲時間（毫秒）。
 
-### `defaultComponent` property
+### `defaultComponent` 屬性
 
-- Type: `RouteComponent`
-- Optional
-- Defaults to `Outlet`
-- The default `component` a route should use if no component is provided.
+- 型別：`RouteComponent`
+- 選填
+- 預設為 `Outlet`
+- 如果未提供元件，路由應使用的預設 `component`。
 
-### `defaultErrorComponent` property
+### `defaultErrorComponent` 屬性
 
-- Type: `RouteComponent`
-- Optional
-- Defaults to `ErrorComponent`
-- The default `errorComponent` a route should use if no error component is provided.
+- 型別：`RouteComponent`
+- 選填
+- 預設為 `ErrorComponent`
+- 如果未提供錯誤元件，路由應使用的預設 `errorComponent`。
 
-### `defaultNotFoundComponent` property
+### `defaultNotFoundComponent` 屬性
 
-- Type: `NotFoundRouteComponent`
-- Optional
-- Defaults to `NotFound`
-- The default `notFoundComponent` a route should use if no notFound component is provided.
+- 型別：`NotFoundRouteComponent`
+- 選填
+- 預設為 `NotFound`
+- 如果未提供 notFound 元件，路由應使用的預設 `notFoundComponent`。
 
-### `defaultPendingComponent` property
+### `defaultPendingComponent` 屬性
 
-- Type: `RouteComponent`
-- Optional
-- The default `pendingComponent` a route should use if no pending component is provided.
+- 型別：`RouteComponent`
+- 選填
+- 如果未提供待處理元件，路由應使用的預設 `pendingComponent`。
 
-### `defaultPendingMs` property
+### `defaultPendingMs` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to `1000`
-- The default `pendingMs` a route should use if no pendingMs is provided.
+- 型別：`number`
+- 選填
+- 預設為 `1000`
+- 如果未提供 pendingMs，路由應使用的預設 `pendingMs`。
 
-### `defaultPendingMinMs` property
+### `defaultPendingMinMs` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to `500`
-- The default `pendingMinMs` a route should use if no pendingMinMs is provided.
+- 型別：`number`
+- 選填
+- 預設為 `500`
+- 如果未提供 pendingMinMs，路由應使用的預設 `pendingMinMs`。
 
-### `defaultStaleTime` property
+### `defaultStaleTime` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to `0`
-- The default `staleTime` a route should use if no staleTime is provided.
+- 型別：`number`
+- 選填
+- 預設為 `0`
+- 如果未提供 staleTime，路由應使用的預設 `staleTime`。
 
-### `defaultPreloadStaleTime` property
+### `defaultPreloadStaleTime` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to `30_000` ms (30 seconds)
-- The default `preloadStaleTime` a route should use if no preloadStaleTime is provided.
+- 型別：`number`
+- 選填
+- 預設為 `30_000` 毫秒（30 秒）
+- 如果未提供 preloadStaleTime，路由應使用的預設 `preloadStaleTime`。
 
-### `defaultPreloadGcTime` property
+### `defaultPreloadGcTime` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to `routerOptions.defaultGcTime`, which defaults to 30 minutes.
-- The default `preloadGcTime` a route should use if no preloadGcTime is provided.
+- 型別：`number`
+- 選填
+- 預設為 `routerOptions.defaultGcTime`，其預設為 30 分鐘。
+- 如果未提供 preloadGcTime，路由應使用的預設 `preloadGcTime`。
 
-### `defaultGcTime` property
+### `defaultGcTime` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to 30 minutes.
-- The default `gcTime` a route should use if no gcTime is provided.
+- 型別：`number`
+- 選填
+- 預設為 30 分鐘。
+- 如果未提供 gcTime，路由應使用的預設 `gcTime`。
 
-### `defaultOnCatch` property
+### `defaultOnCatch` 屬性
 
-- Type: `(error: Error, errorInfo: ErrorInfo) => void`
-- Optional
-- The default `onCatch` handler for errors caught by the Router ErrorBoundary
+- 型別：`(error: Error, errorInfo: ErrorInfo) => void`
+- 選填
+- 用於 Router ErrorBoundary 捕獲的錯誤的預設 `onCatch` 處理器
 
-### `disableGlobalCatchBoundary` property
+### `disableGlobalCatchBoundary` 屬性
 
-- Type: `boolean`
-- Optional
-- Defaults to `false`
-- When `true`, disables the global catch boundary that normally wraps all route matches. This allows unhandled errors to bubble up to top-level error handlers in the browser.
-- Useful for testing tools, error reporting services, and debugging scenarios.
+- 型別：`boolean`
+- 選填
+- 預設為 `false`
+- 當為 `true` 時，停用通常包裝所有路由匹配的全域捕獲邊界。這允許未處理的錯誤冒泡到瀏覽器中的頂級錯誤處理器。
+- 對於測試工具、錯誤報告服務和除錯場景很有用。
 
-### `defaultViewTransition` property
+### `defaultViewTransition` 屬性
 
-- Type: `boolean | ViewTransitionOptions`
-- Optional
-- If `true`, route navigations will be called using `document.startViewTransition()`.
-- If [`ViewTransitionOptions`](../ViewTransitionOptionsType.md), route navigations will be called using `document.startViewTransition({update, types})`
-  where `types` will be the strings array passed with `ViewTransitionOptions["types"]`. If the browser does not support viewTransition types,
-  the navigation will fall back to normal `document.startTransition()`, same as if `true` was passed.
-- If the browser does not support this api, this option will be ignored.
-- See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition) for more information on how this function works.
-- See [Google](https://developer.chrome.com/docs/web-platform/view-transitions/same-document#view-transition-types) for more information on viewTransition types
+- 型別：`boolean | ViewTransitionOptions`
+- 選填
+- 如果為 `true`，路由導航將使用 `document.startViewTransition()` 呼叫。
+- 如果為 [`ViewTransitionOptions`](../ViewTransitionOptionsType.md)，路由導航將使用 `document.startViewTransition({update, types})` 呼叫，
+  其中 `types` 將是與 `ViewTransitionOptions["types"]` 一起傳遞的字串陣列。如果瀏覽器不支援 viewTransition 類型，
+  導航將回退到正常的 `document.startTransition()`，就像傳遞了 `true` 一樣。
+- 如果瀏覽器不支援此 API，此選項將被忽略。
+- 有關此函式如何運作的更多資訊，請參閱 [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition)。
+- 有關 viewTransition 類型的更多資訊，請參閱 [Google](https://developer.chrome.com/docs/web-platform/view-transitions/same-document#view-transition-types)
 
-### `defaultHashScrollIntoView` property
+### `defaultHashScrollIntoView` 屬性
 
-- Type: `boolean | ScrollIntoViewOptions`
-- Optional
-- Defaults to `true` so the element with an id matching the hash will be scrolled into view after the location is committed to history.
-- If `false`, the element with an id matching the hash will not be scrolled into view after the location is committed to history.
-- If an object is provided, it will be passed to the `scrollIntoView` method as options.
-- See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView) for more information on `ScrollIntoViewOptions`.
+- 型別：`boolean | ScrollIntoViewOptions`
+- 選填
+- 預設為 `true`，因此在位置提交到歷史記錄後，具有與雜湊匹配的 id 的元素將被滾動到視圖中。
+- 如果為 `false`，在位置提交到歷史記錄後，具有與雜湊匹配的 id 的元素將不會被滾動到視圖中。
+- 如果提供物件，它將作為選項傳遞給 `scrollIntoView` 方法。
+- 有關 `ScrollIntoViewOptions` 的更多資訊，請參閱 [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView)。
 
-### `caseSensitive` property
+### `caseSensitive` 屬性
 
-- Type: `boolean`
-- Optional
-- Defaults to `false`
-- If `true`, all routes will be matched as case-sensitive.
+- 型別：`boolean`
+- 選填
+- 預設為 `false`
+- 如果為 `true`，所有路由將作為大小寫敏感進行匹配。
 
-### `basepath` property
+### `basepath` 屬性
 
-- Type: `string`
-- Optional
-- Defaults to `/`
-- The basepath for the entire router. This is useful for mounting a router instance at a subpath.
+- 型別：`string`
+- 選填
+- 預設為 `/`
+- 整個路由器的基礎路徑。這對於在子路徑上掛載路由器實例很有用。
 
-### `context` property
+### `context` 屬性
 
-- Type: `any`
-- Optional or required if the root route was created with [`createRootRouteWithContext()`](../createRootRouteWithContextFunction.md).
-- The root context that will be provided to all routes in the route tree. This can be used to provide a context to all routes in the tree without having to provide it to each route individually.
+- 型別：`any`
+- 選填，或者如果根路由是使用 [`createRootRouteWithContext()`](../createRootRouteWithContextFunction.md) 建立的，則為必填。
+- 將提供給路由樹中所有路由的根上下文。這可用於向樹中的所有路由提供上下文，而無需單獨提供給每個路由。
 
-### `dehydrate` method
+### `dehydrate` 方法
 
-- Type: `() => TDehydrated`
-- Optional
-- A function that will be called when the router is dehydrated. The return value of this function will be serialized and stored in the router's dehydrated state.
+- 型別：`() => TDehydrated`
+- 選填
+- 當路由器被脫水時將呼叫的函式。此函式的回傳值將被序列化並儲存在路由器的脫水狀態中。
 
-### `hydrate` method
+### `hydrate` 方法
 
-- Type: `(dehydrated: TDehydrated) => void`
-- Optional
-- A function that will be called when the router is hydrated. The return value of this function will be serialized and stored in the router's dehydrated state.
+- 型別：`(dehydrated: TDehydrated) => void`
+- 選填
+- 當路由器被水合時將呼叫的函式。此函式的回傳值將被序列化並儲存在路由器的脫水狀態中。
 
-### `routeMasks` property
+### `routeMasks` 屬性
 
-- Type: `RouteMask[]`
-- Optional
-- An array of route masks that will be used to mask routes in the route tree. Route masking is when you display a route at a different path than the one it is configured to match, like a modal popup that when shared will unmask to the modal's content instead of the modal's context.
+- 型別：`RouteMask[]`
+- 選填
+- 將用於遮罩路由樹中路由的路由遮罩陣列。路由遮罩是指您在與其配置匹配的路徑不同的路徑上顯示路由，例如共享時將解除遮罩到模態內容而不是模態上下文的模態彈出視窗。
 
-### `unmaskOnReload` property
+### `unmaskOnReload` 屬性
 
-- Type: `boolean`
-- Optional
-- Defaults to `false`
-- If `true`, route masks will, by default, be removed when the page is reloaded. This can be overridden on a per-mask basis by setting the `unmaskOnReload` option on the mask, or on a per-navigation basis by setting the `unmaskOnReload` option in the `Navigate` options.
+- 型別：`boolean`
+- 選填
+- 預設為 `false`
+- 如果為 `true`，預設情況下，當頁面重新載入時，路由遮罩將被移除。這可以通過在遮罩上設定 `unmaskOnReload` 選項來按遮罩覆蓋，或通過在 `Navigate` 選項中設定 `unmaskOnReload` 選項來按導航覆蓋。
 
-### `Wrap` property
+### `Wrap` 屬性
 
-- Type: `React.Component`
-- Optional
-- A component that will be used to wrap the entire router. This is useful for providing a context to the entire router. Only non-DOM-rendering components like providers should be used, anything else will cause a hydration error.
+- 型別：`React.Component`
+- 選填
+- 將用於包裝整個路由器的元件。這對於向整個路由器提供上下文很有用。應僅使用不渲染 DOM 的元件，如 providers，否則將導致水合錯誤。
 
-**Example**
+**範例**
 
 ```tsx
 import { createRouter } from '@tanstack/react-router'
@@ -229,13 +229,13 @@ const router = createRouter({
 })
 ```
 
-### `InnerWrap` property
+### `InnerWrap` 屬性
 
-- Type: `React.Component`
-- Optional
-- A component that will be used to wrap the inner contents of the router. This is useful for providing a context to the inner contents of the router where you also need access to the router context and hooks. Only non-DOM-rendering components like providers should be used, anything else will cause a hydration error.
+- 型別：`React.Component`
+- 選填
+- 將用於包裝路由器內部內容的元件。這對於向路由器的內部內容提供上下文很有用，其中您還需要訪問路由器上下文和 hooks。應僅使用不渲染 DOM 的元件，如 providers，否則將導致水合錯誤。
 
-**Example**
+**範例**
 
 ```tsx
 import { createRouter } from '@tanstack/react-router'
@@ -254,44 +254,44 @@ const router = createRouter({
 })
 ```
 
-### `notFoundMode` property
+### `notFoundMode` 屬性
 
-- Type: `'root' | 'fuzzy'`
-- Optional
-- Defaults to `'fuzzy'`
-- This property controls how TanStack Router will handle scenarios where it cannot find a route to match the current location. See the [Not Found Errors guide](../../../guide/not-found-errors.md) for more information.
+- 型別：`'root' | 'fuzzy'`
+- 選填
+- 預設為 `'fuzzy'`
+- 此屬性控制 TanStack Router 如何處理無法找到路由來匹配當前位置的場景。有關更多資訊，請參閱 [Not Found Errors 指南](../../../guide/not-found-errors.md)。
 
-### `notFoundRoute` property
+### `notFoundRoute` 屬性
 
-- **Deprecated**
-- Type: `NotFoundRoute`
-- Optional
-- A route that will be used as the default not found route for every branch of the route tree. This can be overridden on a per-branch basis by providing a not found route to the `NotFoundRoute` option on the root route of the branch.
+- **已廢棄**
+- 型別：`NotFoundRoute`
+- 選填
+- 將用作路由樹每個分支的預設未找到路由的路由。這可以通過在分支的根路由上向 `NotFoundRoute` 選項提供未找到路由來按分支覆蓋。
 
-### `trailingSlash` property
+### `trailingSlash` 屬性
 
-- Type: `'always' | 'never' | 'preserve'`
-- Optional
-- Defaults to `never`
-- Configures how trailing slashes are treated. `'always'` will add a trailing slash if not present, `'never'` will remove the trailing slash if present and `'preserve'` will not modify the trailing slash.
+- 型別：`'always' | 'never' | 'preserve'`
+- 選填
+- 預設為 `never`
+- 配置如何處理尾部斜線。`'always'` 將在不存在時新增尾部斜線，`'never'` 將在存在時移除尾部斜線，`'preserve'` 將不修改尾部斜線。
 
-### `pathParamsAllowedCharacters` property
+### `pathParamsAllowedCharacters` 屬性
 
-- Type: `Array<';' | ':' | '@' | '&' | '=' | '+' | '$' | ','>`
-- Optional
-- Configures which URI characters are allowed in path params that would ordinarily be escaped by encodeURIComponent.
+- 型別：`Array<';' | ':' | '@' | '&' | '=' | '+' | '$' | ','>`
+- 選填
+- 配置路徑參數中允許使用哪些 URI 字元，這些字元通常會被 encodeURIComponent 轉義。
 
-### `defaultStructuralSharing` property
+### `defaultStructuralSharing` 屬性
 
-- Type: `boolean`
-- Optional
-- Defaults to `false`
-- Configures whether structural sharing is enabled by default for fine-grained selectors.
-- See the [Render Optimizations guide](../../../guide/render-optimizations.md) for more information.
+- 型別：`boolean`
+- 選填
+- 預設為 `false`
+- 配置細粒度選擇器是否預設啟用結構共享。
+- 有關更多資訊，請參閱[渲染最佳化指南](../../../guide/render-optimizations.md)。
 
-### `defaultRemountDeps` property
+### `defaultRemountDeps` 屬性
 
-- Type:
+- 型別：
 
 ```tsx
 type defaultRemountDeps = (opts: RemountDepsOptions) => any
@@ -309,13 +309,13 @@ interface RemountDepsOptions<
 }
 ```
 
-- Optional
-- A default function that will be called to determine whether a route component shall be remounted after navigation. If this function returns a different value than previously, it will remount.
-- The return value needs to be JSON serializable.
-- By default, a route component will not be remounted if it stays active after a navigation
+- 選填
+- 將呼叫以確定導航後是否應重新掛載路由元件的預設函式。如果此函式回傳的值與先前不同，則會重新掛載。
+- 回傳值需要是 JSON 可序列化的。
+- 預設情況下，如果路由元件在導航後保持活動狀態，則不會重新掛載
 
-Example:  
-If you want to configure to remount all route components upon `params` change, use:
+範例：
+如果您想要配置在 `params` 變更時重新掛載所有路由元件，請使用：
 
 ```tsx
 remountDeps: ({ params }) => params

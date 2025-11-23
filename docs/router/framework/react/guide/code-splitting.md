@@ -1,80 +1,80 @@
 ---
-title: Code Splitting
+title: 程式碼分割
 ---
 
-Code splitting and lazy loading is a powerful technique for improving the bundle size and load performance of an application.
+程式碼分割和延遲載入是一種強大的技術，可以改善應用程式的打包大小和載入效能。
 
-- Reduces the amount of code that needs to be loaded on initial page load
-- Code is loaded on-demand when it is needed
-- Results in more chunks that are smaller in size that can be cached more easily by the browser.
+- 減少初始頁面載入時需要載入的程式碼量
+- 程式碼在需要時才按需載入
+- 產生更多較小的程式碼區塊，瀏覽器可以更容易快取
 
-## How does TanStack Router split code?
+## TanStack Router 如何分割程式碼？
 
-TanStack Router separates code into two categories:
+TanStack Router 將程式碼分為兩類：
 
-- **Critical Route Configuration** - The code that is required to render the current route and kick off the data loading process as early as possible.
-  - Path Parsing/Serialization
-  - Search Param Validation
-  - Loaders, Before Load
-  - Route Context
-  - Static Data
-  - Links
-  - Scripts
-  - Styles
-  - All other route configuration not listed below
+- **關鍵路由設定** - 渲染當前路由並盡早啟動資料載入流程所需的程式碼。
+  - 路徑解析/序列化
+  - 搜尋參數驗證
+  - 載入器、Before Load
+  - 路由上下文
+  - 靜態資料
+  - 連結
+  - 腳本
+  - 樣式
+  - 其他未列出的所有路由設定
 
-- **Non-Critical/Lazy Route Configuration** - The code that is not required to match the route, and can be loaded on-demand.
-  - Route Component
-  - Error Component
-  - Pending Component
-  - Not-found Component
+- **非關鍵/延遲路由設定** - 匹配路由時不需要的程式碼，可以按需載入。
+  - 路由元件
+  - 錯誤元件
+  - 等待中元件
+  - 找不到元件
 
-> 🧠 **Why is the loader not split?**
+> 🧠 **為什麼不分割載入器？**
 >
-> - The loader is already an asynchronous boundary, so you pay double to both get the chunk _and_ wait for the loader to execute.
-> - Categorically, it is less likely to contribute to a large bundle size than a component.
-> - The loader is one of the most important preloadable assets for a route, especially if you're using a default preload intent, like hovering over a link, so it's important for the loader to be available without any additional async overhead.
+> - 載入器本身已經是一個非同步邊界，因此你需要雙倍的代價來獲取程式碼區塊_並且_等待載入器執行。
+> - 分類來說，載入器比元件更不可能造成較大的打包大小。
+> - 載入器是路由最重要的可預載資源之一，特別是當你使用預設的預載意圖（例如懸停在連結上）時，因此載入器必須在沒有額外非同步開銷的情況下可用。
 >
->   Knowing the disadvantages of splitting the loader, if you still want to go ahead with it, head over to the [Data Loader Splitting](#data-loader-splitting) section.
+>   了解分割載入器的缺點後，如果你仍然想這麼做，請前往[資料載入器分割](#data-loader-splitting)章節。
 
-## Encapsulating a route's files into a directory
+## 將路由檔案封裝到目錄中
 
-Since TanStack Router's file-based routing system is designed to support both flat and nested file structures, it's possible to encapsulate a route's files into a single directory without any additional configuration.
+由於 TanStack Router 的檔案型路由系統設計為支援扁平和巢狀檔案結構，因此可以將路由檔案封裝到單一目錄中，而無需任何額外設定。
 
-To encapsulate a route's files into a directory, move the route file itself into a `.route` file within a directory with the same name as the route file.
+要將路由檔案封裝到目錄中，請將路由檔案本身移動到與路由檔案同名的目錄中的 `.route` 檔案。
 
-For example, if you have a route file named `posts.tsx`, you would create a new directory named `posts` and move the `posts.tsx` file into that directory, renaming it to `route.tsx`.
+例如，如果你有一個名為 `posts.tsx` 的路由檔案，你需要建立一個名為 `posts` 的新目錄，並將 `posts.tsx` 檔案移動到該目錄中，並將其重新命名為 `route.tsx`。
 
-**Before**
+**之前**
 
 - `posts.tsx`
 
-**After**
+**之後**
 
 - `posts`
   - `route.tsx`
 
-## Approaches to code splitting
+## 程式碼分割的方法
 
-TanStack Router supports multiple approaches to code splitting. If you are using code-based routing, skip to the [Code-Based Splitting](#code-based-splitting) section.
+TanStack Router 支援多種程式碼分割方法。如果你使用的是程式碼型路由，請跳到[程式碼型分割](#code-based-splitting)章節。
 
-When you are using file-based routing, you can use the following approaches to code splitting:
+當你使用檔案型路由時，可以使用以下方法進行程式碼分割：
 
-- [Using automatic code-splitting ✨](#using-automatic-code-splitting)
-- [Using the `.lazy.tsx` suffix](#using-the-lazytsx-suffix)
-- [Using Virtual Routes](#using-virtual-routes)
+- [使用自動程式碼分割 ✨](#using-automatic-code-splitting)
+- [使用 `.lazy.tsx` 後綴](#using-the-lazytsx-suffix)
+- [使用虛擬路由](#using-virtual-routes)
 
-## Using automatic code-splitting✨
+## 使用自動程式碼分割✨
 
-This is the easiest and most powerful way to code split your route files.
+這是分割路由檔案最簡單且最強大的方法。
 
-When using the `autoCodeSplitting` feature, TanStack Router will automatically code split your route files based on the non-critical route configuration mentioned above.
+使用 `autoCodeSplitting` 功能時，TanStack Router 會根據上述非關鍵路由設定自動分割你的路由檔案。
 
 > [!IMPORTANT]
-> The automatic code-splitting feature is **ONLY** available when you are using file-based routing with one of our [supported bundlers](../../routing/file-based-routing.md#getting-started-with-file-based-routing).
-> This will **NOT** work if you are **only** using the CLI (`@tanstack/router-cli`).
+> 自動程式碼分割功能**僅**在你使用檔案型路由搭配我們的[支援的打包工具](../../routing/file-based-routing.md#getting-started-with-file-based-routing)時可用。
+> 如果你**僅**使用 CLI（`@tanstack/router-cli`），這**不會**起作用。
 
-To enable automatic code-splitting, you just need to add the following to the configuration of your TanStack Router Bundler Plugin:
+要啟用自動程式碼分割，你只需要在 TanStack Router 打包工具外掛的設定中加入以下內容：
 
 ```ts
 // vite.config.ts
@@ -88,36 +88,36 @@ export default defineConfig({
       // ...
       autoCodeSplitting: true,
     }),
-    react(), // Make sure to add this plugin after the TanStack Router Bundler plugin
+    react(), // 確保在 TanStack Router 打包工具外掛之後加入此外掛
   ],
 })
 ```
 
-That's it! TanStack Router will automatically code-split all your route files by their critical and non-critical route configurations.
+就這樣！TanStack Router 會根據關鍵和非關鍵路由設定自動分割所有路由檔案。
 
-If you want more control over the code-splitting process, head over to the [Automatic Code Splitting](../automatic-code-splitting.md) guide to learn more about the options available.
+如果你想要更多對程式碼分割流程的控制，請前往[自動程式碼分割](../automatic-code-splitting.md)指南以了解更多可用選項。
 
-## Using the `.lazy.tsx` suffix
+## 使用 `.lazy.tsx` 後綴
 
-If you are not able to use the automatic code-splitting feature, you can still code-split your route files using the `.lazy.tsx` suffix. It is **as easy as moving your code into a separate file with a `.lazy.tsx` suffix** and using the `createLazyFileRoute` function instead of `createFileRoute`.
+如果你無法使用自動程式碼分割功能，仍然可以使用 `.lazy.tsx` 後綴來分割路由檔案。這**就像將程式碼移動到帶有 `.lazy.tsx` 後綴的獨立檔案中**，並使用 `createLazyFileRoute` 函式而不是 `createFileRoute` 一樣簡單。
 
 > [!IMPORTANT]
-> The `__root.tsx` route file, using either `createRootRoute` or `createRootRouteWithContext`, does not support code splitting, since it's always rendered regardless of the current route.
+> `__root.tsx` 路由檔案（無論使用 `createRootRoute` 還是 `createRootRouteWithContext`）不支援程式碼分割，因為無論當前路由如何，它始終會被渲染。
 
-These are the only options that `createLazyFileRoute` supports:
+以下是 `createLazyFileRoute` 支援的唯一選項：
 
-| Export Name         | Description                                                           |
-| ------------------- | --------------------------------------------------------------------- |
-| `component`         | The component to render for the route.                                |
-| `errorComponent`    | The component to render when an error occurs while loading the route. |
-| `pendingComponent`  | The component to render while the route is loading.                   |
-| `notFoundComponent` | The component to render if a not-found error gets thrown.             |
+| 匯出名稱              | 說明                                   |
+| ------------------- | ------------------------------------- |
+| `component`         | 為路由渲染的元件。                          |
+| `errorComponent`    | 載入路由時發生錯誤時渲染的元件。                   |
+| `pendingComponent`  | 路由載入時渲染的元件。                         |
+| `notFoundComponent` | 拋出找不到錯誤時渲染的元件。                     |
 
-### Example code splitting with `.lazy.tsx`
+### 使用 `.lazy.tsx` 的程式碼分割範例
 
-When you are using `.lazy.tsx` you can split your route into two files to enable code splitting:
+當你使用 `.lazy.tsx` 時，可以將路由分割成兩個檔案以啟用程式碼分割：
 
-**Before (Single File)**
+**之前（單一檔案）**
 
 ```tsx
 // src/routes/posts.tsx
@@ -134,9 +134,9 @@ function Posts() {
 }
 ```
 
-**After (Split into two files)**
+**之後（分割成兩個檔案）**
 
-This file would contain the critical route configuration:
+此檔案將包含關鍵路由設定：
 
 ```tsx
 // src/routes/posts.tsx
@@ -149,7 +149,7 @@ export const Route = createFileRoute('/posts')({
 })
 ```
 
-With the non-critical route configuration going into the file with the `.lazy.tsx` suffix:
+非關鍵路由設定放入帶有 `.lazy.tsx` 後綴的檔案中：
 
 ```tsx
 // src/routes/posts.lazy.tsx
@@ -164,11 +164,11 @@ function Posts() {
 }
 ```
 
-## Using Virtual Routes
+## 使用虛擬路由
 
-You might run into a situation where you end up splitting out everything from a route file, leaving it empty! In this case, simply **delete the route file entirely**! A virtual route will automatically be generated for you to serve as an anchor for your code split files. This virtual route will live directly in the generated route tree file.
+你可能會遇到從路由檔案中分割出所有內容，導致檔案為空的情況！在這種情況下，只需**完全刪除路由檔案**！系統會自動為你生成一個虛擬路由，作為程式碼分割檔案的錨點。此虛擬路由將直接存在於生成的路由樹檔案中。
 
-**Before (Virtual Routes)**
+**之前（虛擬路由）**
 
 ```tsx
 // src/routes/posts.tsx
@@ -192,7 +192,7 @@ function Posts() {
 }
 ```
 
-**After (Virtual Routes)**
+**之後（虛擬路由）**
 
 ```tsx
 // src/routes/posts.lazy.tsx
@@ -207,13 +207,13 @@ function Posts() {
 }
 ```
 
-Tada! 🎉
+完成！🎉
 
-## Code-Based Splitting
+## 程式碼型分割
 
-If you are using code-based routing, you can still code-split your routes using the `Route.lazy()` method and the `createLazyRoute` function. You'll need to split your route configuration into two parts:
+如果你使用的是程式碼型路由，仍然可以使用 `Route.lazy()` 方法和 `createLazyRoute` 函式來分割路由。你需要將路由設定分成兩部分：
 
-Create a lazy route using the `createLazyRoute` function.
+使用 `createLazyRoute` 函式建立延遲路由。
 
 ```tsx
 // src/posts.lazy.tsx
@@ -226,7 +226,7 @@ function MyComponent() {
 }
 ```
 
-Then, call the `.lazy` method on the route definition in your `app.tsx` to import the lazy/code-split route with the non-critical route configuration.
+然後，在 `app.tsx` 中的路由定義上呼叫 `.lazy` 方法，以匯入帶有非關鍵路由設定的延遲/程式碼分割路由。
 
 ```tsx
 // src/app.tsx
@@ -236,13 +236,13 @@ const postsRoute = createRoute({
 }).lazy(() => import('./posts.lazy').then((d) => d.Route))
 ```
 
-## Data Loader Splitting
+## 資料載入器分割
 
-**Be warned!!!** Splitting a route loader is a dangerous game.
+**警告！！！** 分割路由載入器是一個危險的做法。
 
-It can be a powerful tool to reduce bundle size, but it comes with a cost as mentioned in the [How does TanStack Router split code?](#how-does-tanstack-router-split-code) section.
+它可以是減少打包大小的強大工具，但如[TanStack Router 如何分割程式碼？](#how-does-tanstack-router-split-code)章節所述，這是有代價的。
 
-You can code split your data loading logic using the Route's `loader` option. While this process makes it difficult to maintain type-safety with the parameters passed to your loader, you can always use the generic `LoaderContext` type to get you most of the way there:
+你可以使用路由的 `loader` 選項來分割資料載入邏輯。雖然此過程使得很難維護傳遞給載入器的參數的型別安全，但你始終可以使用通用的 `LoaderContext` 型別來實現大部分功能：
 
 ```tsx
 import { lazyFn } from '@tanstack/react-router'
@@ -253,17 +253,17 @@ const route = createRoute({
   loader: lazyFn(() => import('./loader'), 'loader'),
 })
 
-// In another file...a
+// 在另一個檔案中...
 export const loader = async (context: LoaderContext) => {
   /// ...
 }
 ```
 
-If you are using file-based routing, you'll only be able to split your `loader` if you are using [Automatic Code Splitting](#using-automatic-code-splitting) with customized bundling options.
+如果你使用的是檔案型路由，只有在使用具有自訂打包選項的[自動程式碼分割](#using-automatic-code-splitting)時，才能分割 `loader`。
 
-## Manually accessing Route APIs in other files with the `getRouteApi` helper
+## 使用 `getRouteApi` 輔助函式在其他檔案中手動存取路由 API
 
-As you might have guessed, placing your component code in a separate file than your route can make it difficult to consume the route itself. To help with this, TanStack Router exports a handy `getRouteApi` function that you can use to access a route's type-safe APIs in a file without importing the route itself.
+如你所料，將元件程式碼放在與路由不同的檔案中可能會使使用路由本身變得困難。為了解決這個問題，TanStack Router 匯出了一個方便的 `getRouteApi` 函式，你可以使用它在檔案中存取路由的型別安全 API，而無需匯入路由本身。
 
 - `my-route.tsx`
 
@@ -295,7 +295,7 @@ export function MyComponent() {
 }
 ```
 
-The `getRouteApi` function is useful for accessing other type-safe APIs:
+`getRouteApi` 函式對於存取其他型別安全的 API 非常有用：
 
 - `useLoaderData`
 - `useLoaderDeps`

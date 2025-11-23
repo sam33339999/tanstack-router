@@ -1,15 +1,15 @@
 ---
 id: RouteApiType
-title: RouteApi Type
+title: RouteApi 型別
 ---
 
-The `RouteApi` describes an instance that provides type-safe versions of common hooks like `useParams`, `useSearch`, `useRouteContext`, `useNavigate`, `useLoaderData`, and `useLoaderDeps` that are pre-bound to a specific route ID and corresponding registered route types.
+`RouteApi` 描述了一個實例，該實例提供常用 Hook 的型別安全版本，如 `useParams`、`useSearch`、`useRouteContext`、`useNavigate`、`useLoaderData` 和 `useLoaderDeps`，這些 Hook 已預先綁定到特定的路由 ID 和相應的已註冊路由型別。
 
-## `RouteApi` properties and methods
+## `RouteApi` 屬性和方法
 
-The `RouteApi` has the following properties and methods:
+`RouteApi` 具有以下屬性和方法：
 
-### `useMatch` method
+### `useMatch` 方法
 
 ```tsx
   useMatch<TSelected = TAllContext>(opts?: {
@@ -17,22 +17,22 @@ The `RouteApi` has the following properties and methods:
   }): TSelected
 ```
 
-- A type-safe version of the [`useMatch`](../useMatchHook.md) hook that is pre-bound to the route ID that the `RouteApi` instance was created with.
-- Options
+- [`useMatch`](../useMatchHook.md) Hook 的型別安全版本，已預先綁定到建立 `RouteApi` 實例時使用的路由 ID。
+- 選項
   - `opts.select`
-    - Optional
+    - 可選的
     - `(match: RouteMatch) => TSelected`
-    - If supplied, this function will be called with the route match and the return value will be returned from `useMatch`. This value will also be used to determine if the hook should re-render its parent component using shallow equality checks.
+    - 如果提供，此函式將使用路由匹配來呼叫，回傳值將從 `useMatch` 返回。此值還將用於使用淺層相等性檢查來確定 Hook 是否應重新渲染其父元件。
   - `opts.structuralSharing`
-    - Optional
+    - 可選的
     - `boolean`
-    - Configures whether structural sharing is enabled for the value returned by `select`.
-    - See the [Render Optimizations guide](../../../guide/render-optimizations.md) for more information.
-- Returns
-  - If a `select` function is provided, the return value of the `select` function.
-  - If no `select` function is provided, the `RouteMatch` object or a loosened version of the `RouteMatch` object if `opts.strict` is `false`.
+    - 配置是否為 `select` 返回的值啟用結構共享。
+    - 更多資訊請參閱[渲染最佳化指南](../../../guide/render-optimizations.md)。
+- 回傳值
+  - 如果提供了 `select` 函式，則返回 `select` 函式的回傳值。
+  - 如果沒有提供 `select` 函式，則返回 `RouteMatch` 物件，或如果 `opts.strict` 為 `false`，則返回 `RouteMatch` 物件的寬鬆版本。
 
-### `useRouteContext` method
+### `useRouteContext` 方法
 
 ```tsx
   useRouteContext<TSelected = TAllContext>(opts?: {
@@ -40,17 +40,17 @@ The `RouteApi` has the following properties and methods:
   }): TSelected
 ```
 
-- A type-safe version of the [`useRouteContext`](../useRouteContextHook.md) hook that is pre-bound to the route ID that the `RouteApi` instance was created with.
-- Options
+- [`useRouteContext`](../useRouteContextHook.md) Hook 的型別安全版本，已預先綁定到建立 `RouteApi` 實例時使用的路由 ID。
+- 選項
   - `opts.select`
-    - Optional
+    - 可選的
     - `(match: RouteContext) => TSelected`
-    - If supplied, this function will be called with the route match and the return value will be returned from `useRouteContext`. This value will also be used to determine if the hook should re-render its parent component using shallow equality checks.
-- Returns
-  - If a `select` function is provided, the return value of the `select` function.
-  - If no `select` function is provided, the `RouteContext` object or a loosened version of the `RouteContext` object if `opts.strict` is `false`.
+    - 如果提供，此函式將使用路由匹配來呼叫，回傳值將從 `useRouteContext` 返回。此值還將用於使用淺層相等性檢查來確定 Hook 是否應重新渲染其父元件。
+- 回傳值
+  - 如果提供了 `select` 函式，則返回 `select` 函式的回傳值。
+  - 如果沒有提供 `select` 函式，則返回 `RouteContext` 物件，或如果 `opts.strict` 為 `false`，則返回 `RouteContext` 物件的寬鬆版本。
 
-### `useSearch` method
+### `useSearch` 方法
 
 ```tsx
   useSearch<TSelected = TFullSearchSchema>(opts?: {
@@ -58,22 +58,22 @@ The `RouteApi` has the following properties and methods:
   }): TSelected
 ```
 
-- A type-safe version of the [`useSearch`](../useSearchHook.md) hook that is pre-bound to the route ID that the `RouteApi` instance was created with.
-- Options
+- [`useSearch`](../useSearchHook.md) Hook 的型別安全版本，已預先綁定到建立 `RouteApi` 實例時使用的路由 ID。
+- 選項
   - `opts.select`
-    - Optional
+    - 可選的
     - `(match: TFullSearchSchema) => TSelected`
-    - If supplied, this function will be called with the route match and the return value will be returned from `useSearch`. This value will also be used to determine if the hook should re-render its parent component using shallow equality checks.
+    - 如果提供，此函式將使用路由匹配來呼叫，回傳值將從 `useSearch` 返回。此值還將用於使用淺層相等性檢查來確定 Hook 是否應重新渲染其父元件。
   - `opts.structuralSharing`
-    - Optional
+    - 可選的
     - `boolean`
-    - Configures whether structural sharing is enabled for the value returned by `select`.
-    - See the [Render Optimizations guide](../../../guide/render-optimizations.md) for more information.
-- Returns
-  - If a `select` function is provided, the return value of the `select` function.
-  - If no `select` function is provided, the `TFullSearchSchema` object or a loosened version of the `TFullSearchSchema` object if `opts.strict` is `false`.
+    - 配置是否為 `select` 返回的值啟用結構共享。
+    - 更多資訊請參閱[渲染最佳化指南](../../../guide/render-optimizations.md)。
+- 回傳值
+  - 如果提供了 `select` 函式，則返回 `select` 函式的回傳值。
+  - 如果沒有提供 `select` 函式，則返回 `TFullSearchSchema` 物件，或如果 `opts.strict` 為 `false`，則返回 `TFullSearchSchema` 物件的寬鬆版本。
 
-### `useParams` method
+### `useParams` 方法
 
 ```tsx
   useParams<TSelected = TAllParams>(opts?: {
@@ -81,22 +81,22 @@ The `RouteApi` has the following properties and methods:
   }): TSelected
 ```
 
-- A type-safe version of the [`useParams`](../useParamsHook.md) hook that is pre-bound to the route ID that the `RouteApi` instance was created with.
-- Options
+- [`useParams`](../useParamsHook.md) Hook 的型別安全版本，已預先綁定到建立 `RouteApi` 實例時使用的路由 ID。
+- 選項
   - `opts.select`
-    - Optional
+    - 可選的
     - `(match: TAllParams) => TSelected`
-    - If supplied, this function will be called with the route match and the return value will be returned from `useParams`. This value will also be used to determine if the hook should re-render its parent component using shallow equality checks.
+    - 如果提供，此函式將使用路由匹配來呼叫，回傳值將從 `useParams` 返回。此值還將用於使用淺層相等性檢查來確定 Hook 是否應重新渲染其父元件。
   - `opts.structuralSharing`
-    - Optional
+    - 可選的
     - `boolean`
-    - Configures whether structural sharing is enabled for the value returned by `select`.
-    - See the [Render Optimizations guide](../../../guide/render-optimizations.md) for more information.
-- Returns
-  - If a `select` function is provided, the return value of the `select` function.
-  - If no `select` function is provided, the `TAllParams` object or a loosened version of the `TAllParams` object if `opts.strict` is `false`.
+    - 配置是否為 `select` 返回的值啟用結構共享。
+    - 更多資訊請參閱[渲染最佳化指南](../../../guide/render-optimizations.md)。
+- 回傳值
+  - 如果提供了 `select` 函式，則返回 `select` 函式的回傳值。
+  - 如果沒有提供 `select` 函式，則返回 `TAllParams` 物件，或如果 `opts.strict` 為 `false`，則返回 `TAllParams` 物件的寬鬆版本。
 
-### `useLoaderData` method
+### `useLoaderData` 方法
 
 ```tsx
   useLoaderData<TSelected = TLoaderData>(opts?: {
@@ -104,22 +104,22 @@ The `RouteApi` has the following properties and methods:
   }): TSelected
 ```
 
-- A type-safe version of the [`useLoaderData`](../useLoaderDataHook.md) hook that is pre-bound to the route ID that the `RouteApi` instance was created with.
-- Options
+- [`useLoaderData`](../useLoaderDataHook.md) Hook 的型別安全版本，已預先綁定到建立 `RouteApi` 實例時使用的路由 ID。
+- 選項
   - `opts.select`
-    - Optional
+    - 可選的
     - `(match: TLoaderData) => TSelected`
-    - If supplied, this function will be called with the route match and the return value will be returned from `useLoaderData`. This value will also be used to determine if the hook should re-render its parent component using shallow equality checks.
+    - 如果提供，此函式將使用路由匹配來呼叫，回傳值將從 `useLoaderData` 返回。此值還將用於使用淺層相等性檢查來確定 Hook 是否應重新渲染其父元件。
   - `opts.structuralSharing`
-    - Optional
+    - 可選的
     - `boolean`
-    - Configures whether structural sharing is enabled for the value returned by `select`.
-    - See the [Render Optimizations guide](../../../guide/render-optimizations.md) for more information.
-- Returns
-  - If a `select` function is provided, the return value of the `select` function.
-  - If no `select` function is provided, the `TLoaderData` object or a loosened version of the `TLoaderData` object if `opts.strict` is `false`.
+    - 配置是否為 `select` 返回的值啟用結構共享。
+    - 更多資訊請參閱[渲染最佳化指南](../../../guide/render-optimizations.md)。
+- 回傳值
+  - 如果提供了 `select` 函式，則返回 `select` 函式的回傳值。
+  - 如果沒有提供 `select` 函式，則返回 `TLoaderData` 物件，或如果 `opts.strict` 為 `false`，則返回 `TLoaderData` 物件的寬鬆版本。
 
-### `useLoaderDeps` method
+### `useLoaderDeps` 方法
 
 ```tsx
   useLoaderDeps<TSelected = TLoaderDeps>(opts?: {
@@ -127,25 +127,25 @@ The `RouteApi` has the following properties and methods:
   }): TSelected
 ```
 
-- A type-safe version of the [`useLoaderDeps`](../useLoaderDepsHook.md) hook that is pre-bound to the route ID that the `RouteApi` instance was created with.
-- Options
+- [`useLoaderDeps`](../useLoaderDepsHook.md) Hook 的型別安全版本，已預先綁定到建立 `RouteApi` 實例時使用的路由 ID。
+- 選項
   - `opts.select`
-    - Optional
+    - 可選的
     - `(match: TLoaderDeps) => TSelected`
-    - If supplied, this function will be called with the route match and the return value will be returned from `useLoaderDeps`.
+    - 如果提供，此函式將使用路由匹配來呼叫，回傳值將從 `useLoaderDeps` 返回。
   - `opts.structuralSharing`
-    - Optional
+    - 可選的
     - `boolean`
-    - Configures whether structural sharing is enabled for the value returned by `select`.
-    - See the [Render Optimizations guide](../../../guide/render-optimizations.md) for more information.
-- Returns
-  - If a `select` function is provided, the return value of the `select` function.
-  - If no `select` function is provided, the `TLoaderDeps` object.
+    - 配置是否為 `select` 返回的值啟用結構共享。
+    - 更多資訊請參閱[渲染最佳化指南](../../../guide/render-optimizations.md)。
+- 回傳值
+  - 如果提供了 `select` 函式，則返回 `select` 函式的回傳值。
+  - 如果沒有提供 `select` 函式，則返回 `TLoaderDeps` 物件。
 
-### `useNavigate` method
+### `useNavigate` 方法
 
 ```tsx
-  useNavigate(): // navigate function
+  useNavigate(): // 導航函式
 ```
 
-- A type-safe version of [`useNavigate`](../useNavigateHook.md) that is pre-bound to the route ID that the `RouteApi` instance was created with.
+- [`useNavigate`](../useNavigateHook.md) 的型別安全版本，已預先綁定到建立 `RouteApi` 實例時使用的路由 ID。

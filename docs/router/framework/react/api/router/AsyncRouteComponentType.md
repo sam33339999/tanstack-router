@@ -1,9 +1,9 @@
 ---
 id: AsyncRouteComponentType
-title: AsyncRouteComponent type
+title: AsyncRouteComponent 型別
 ---
 
-The `AsyncRouteComponent` type is used to describe a code-split route component that can be preloaded using a `component.preload()` method.
+`AsyncRouteComponent` 型別用於描述可以使用 `component.preload()` 方法進行預載入的程式碼分割路由元件。
 
 ```tsx
 type AsyncRouteComponent<TProps> = SyncRouteComponent<TProps> & {

@@ -1,13 +1,13 @@
 ---
 id: type-utilities
-title: Type Utilities
+title: 型別工具
 ---
 
-Most types exposed by TanStack Router are internal, subject to breaking changes and not always easy to use. That is why TanStack Router has a subset of exposed types focused on ease of use with the intension to be used externally. These types provide the same type safe experience from TanStack Router's runtime concepts on the type level, with flexibility of where to provide type checking
+TanStack Router 公開的大多數型別都是內部的，可能會有破壞性變更，並且不總是易於使用。這就是為什麼 TanStack Router 有一個專注於易用性的公開型別子集，旨在供外部使用。這些型別在型別層級上提供了與 TanStack Router 執行時概念相同的型別安全體驗，並具有提供型別檢查位置的靈活性。
 
-## Type checking Link options with `ValidateLinkOptions`
+## 使用 `ValidateLinkOptions` 進行連結選項的型別檢查
 
-`ValidateLinkOptions` type checks object literal types to ensure they conform to `Link` options at inference sites. For example, you may have a generic `HeadingLink` component which accepts a `title` prop along with `linkOptions`, the idea being this component can be re-used for any navigation.
+`ValidateLinkOptions` 對物件字面量型別進行型別檢查，以確保它們在推斷站點符合 `Link` 選項。例如，你可能有一個通用的 `HeadingLink` 元件，它接受 `title` prop 以及 `linkOptions`，這個想法是這個元件可以重複用於任何導航。
 
 ```tsx
 export interface HeaderLinkProps<
@@ -31,20 +31,20 @@ export function HeadingLink(props: HeaderLinkProps): React.ReactNode {
 }
 ```
 
-A more permissive overload of `HeadingLink` is used to avoid type assertions you would otherwise have to do with the generic signature. Using a looser signature without type parameters is an easy way to avoid type assertions in the implementation of `HeadingLink`
+使用 `HeadingLink` 的更寬鬆的重載是為了避免你在使用通用簽名時必須進行的型別斷言。使用不帶型別參數的較寬鬆簽名是避免在 `HeadingLink` 實作中進行型別斷言的簡單方法。
 
-All type parameters for utilities are optional but for the best TypeScript performance `TRouter` should always be specified for the public facing signature. And `TOptions` should always be used at inference sites like `HeadingLink` to infer the `linkOptions` to correctly narrow `params` and `search`
+所有工具的型別參數都是可選的，但為了獲得最佳 TypeScript 效能，`TRouter` 應該始終為公開的簽名指定。並且 `TOptions` 應該始終在推斷站點（如 `HeadingLink`）使用，以推斷 `linkOptions` 來正確縮小 `params` 和 `search`。
 
-The result of this is that `linkOptions` in the following is completely type-safe
+結果是以下內容中的 `linkOptions` 是完全型別安全的
 
 ```tsx
 <HeadingLink title="Posts" linkOptions={{ to: '/posts' }} />
 <HeadingLink title="Post" linkOptions={{ to: '/posts/$postId', params: {postId: 'postId'} }} />
 ```
 
-## Type checking an array of Link options with `ValidateLinkOptionsArray`
+## 使用 `ValidateLinkOptionsArray` 進行連結選項陣列的型別檢查
 
-All navigation type utilities have an array variant. `ValidateLinkOptionsArray` enables type checking of an array of `Link` options. For example, you might have a generic `Menu` component where each item is a `Link`.
+所有導航型別工具都有一個陣列變體。`ValidateLinkOptionsArray` 啟用 `Link` 選項陣列的型別檢查。例如，你可能有一個通用的 `Menu` 元件，其中每個項目都是一個 `Link`。
 
 ```tsx
 export interface MenuProps<
@@ -71,7 +71,7 @@ export function Menu(props: MenuProps): React.ReactNode {
 }
 ```
 
-This of course allows the following `items` prop to be completely type-safe
+這當然允許以下 `items` prop 完全型別安全
 
 ```tsx
 <Menu
@@ -82,7 +82,7 @@ This of course allows the following `items` prop to be completely type-safe
 />
 ```
 
-It is also possible to fix `from` for each `Link` options in the array. This would allow all `Menu` items to navigate relative to `from`. Additional type checking of `from` can be provided by the `ValidateFromPath` utility
+也可以為陣列中的每個 `Link` 選項修正 `from`。這將允許所有 `Menu` 項目相對於 `from` 導航。可以透過 `ValidateFromPath` 工具提供 `from` 的額外型別檢查
 
 ```tsx
 export interface MenuProps<
@@ -112,7 +112,7 @@ export function Menu(props: MenuProps): React.ReactNode {
 }
 ```
 
-`ValidateLinkOptionsArray` allows you to fix `from` by providing an extra type parameter. The result is a type safe array of `Link` options providing navigation relative to `from`
+`ValidateLinkOptionsArray` 允許你透過提供額外的型別參數來修正 `from`。結果是一個型別安全的 `Link` 選項陣列，提供相對於 `from` 的導航
 
 ```tsx
 <Menu
@@ -121,9 +121,9 @@ export function Menu(props: MenuProps): React.ReactNode {
 />
 ```
 
-## Type checking redirect options with `ValidateRedirectOptions`
+## 使用 `ValidateRedirectOptions` 進行重新導向選項的型別檢查
 
-`ValidateRedirectOptions` type checks object literal types to ensure they conform to redirect options at inference sites. For example, you may need a generic `fetchOrRedirect` function which accepts a `url` along with `redirectOptions`, the idea being this function will redirect when the `fetch` fails.
+`ValidateRedirectOptions` 對物件字面量型別進行型別檢查，以確保它們在推斷站點符合重新導向選項。例如，你可能需要一個通用的 `fetchOrRedirect` 函式，它接受 `url` 以及 `redirectOptions`，這個想法是這個函式在 `fetch` 失敗時會重新導向。
 
 ```tsx
 export async function fetchOrRedirect<
@@ -147,15 +147,15 @@ export async function fetchOrRedirect(
 }
 ```
 
-The result is that `redirectOptions` passed to `fetchOrRedirect` is completely type-safe
+結果是傳遞給 `fetchOrRedirect` 的 `redirectOptions` 是完全型別安全的
 
 ```tsx
 fetchOrRedirect('http://example.com/', { to: '/login' })
 ```
 
-## Type checking navigate options with `ValidateNavigateOptions`
+## 使用 `ValidateNavigateOptions` 進行導航選項的型別檢查
 
-`ValidateNavigateOptions` type checks object literal types to ensure they conform to navigate options at inference sites. For example, you may want to write a custom hook to enable/disable navigation.
+`ValidateNavigateOptions` 對物件字面量型別進行型別檢查，以確保它們在推斷站點符合導航選項。例如，你可能想要編寫一個自訂 hook 來啟用/停用導航。
 
 [//]: # 'TypeCheckingNavigateOptionsWithValidateNavigateOptionsImpl'
 
@@ -191,7 +191,7 @@ export function useConditionalNavigate(
 
 [//]: # 'TypeCheckingNavigateOptionsWithValidateNavigateOptionsImpl'
 
-The result of this is that `navigateOptions` passed to `useConditionalNavigate` is completely type-safe and we can enable/disable navigation based on react state
+結果是傳遞給 `useConditionalNavigate` 的 `navigateOptions` 是完全型別安全的，我們可以基於 react 狀態啟用/停用導航
 
 ```tsx
 const { enable, disable, navigate } = useConditionalNavigate({

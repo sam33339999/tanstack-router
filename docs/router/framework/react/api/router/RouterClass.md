@@ -1,29 +1,29 @@
 ---
 id: RouterClass
-title: Router Class
+title: Router 類別
 ---
 
 > [!CAUTION]
-> This class has been deprecated and will be removed in the next major version of TanStack Router.
-> Please use the [`createRouter`](../createRouterFunction.md) function instead.
+> 此類別已被廢棄，並將在 TanStack Router 的下一個主要版本中移除。
+> 請改用 [`createRouter`](../createRouterFunction.md) 函式。
 
-The `Router` class is used to instantiate a new router instance.
+`Router` 類別用於實例化一個新的路由器實例。
 
-## `Router` constructor
+## `Router` 建構函式
 
-The `Router` constructor accepts a single argument: the `options` that will be used to configure the router instance.
+`Router` 建構函式接受一個參數：用於配置路由器實例的 `options`。
 
-### Constructor options
+### 建構函式選項
 
-- Type: [`RouterOptions`](../RouterOptionsType.md)
-- Required
-- The options that will be used to configure the router instance.
+- 型別：[`RouterOptions`](../RouterOptionsType.md)
+- 必填
+- 將用於配置路由器實例的選項。
 
-### Constructor returns
+### 建構函式回傳值
 
-- An instance of the [`Router`](../RouterType.md).
+- 一個 [`Router`](../RouterType.md) 的實例。
 
-## Examples
+## 範例
 
 ```tsx
 import { Router, RouterProvider } from '@tanstack/react-router'

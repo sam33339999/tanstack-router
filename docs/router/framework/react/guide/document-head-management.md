@@ -1,23 +1,23 @@
 ---
-title: Document Head Management
+title: 文件 Head 管理
 ---
 
-Document head management is the process of managing the head, title, meta, link, and script tags of a document and TanStack Router provides a robust way to manage the document head for full-stack applications that use Start and for single-page applications that use `@tanstack/react-router`. It provides:
+文件 head 管理是管理文件的 head、title、meta、link 和 script 標籤的過程，TanStack Router 為使用 Start 的全端應用程式以及使用 `@tanstack/react-router` 的單頁應用程式提供了一種強大的文件 head 管理方式。它提供：
 
-- Automatic deduping of `title` and `meta` tags
-- Automatic loading/unloading of tags based on route visibility
-- A composable way to merge `title` and `meta` tags from nested routes
+- 自動去重 `title` 和 `meta` 標籤
+- 基於路由可見性自動載入/卸載標籤
+- 一種可組合的方式來合併來自巢狀路由的 `title` 和 `meta` 標籤
 
-For full-stack applications that use Start, and even for single-page applications that use `@tanstack/react-router`, managing the document head is a crucial part of any application for the following reasons:
+對於使用 Start 的全端應用程式，甚至對於使用 `@tanstack/react-router` 的單頁應用程式，管理文件 head 是任何應用程式的關鍵部分，原因如下：
 
 - SEO
-- Social media sharing
-- Analytics
-- CSS and JS loading/unloading
+- 社群媒體分享
+- 分析
+- CSS 和 JS 的載入/卸載
 
-To manage the document head, it's required that you render both the `<HeadContent />` and `<Scripts />` components and use the `routeOptions.head` property to manage the head of a route, which returns an object with `title`, `meta`, `links`, `styles`, and `scripts` properties.
+要管理文件 head，你需要渲染 `<HeadContent />` 和 `<Scripts />` 元件，並使用 `routeOptions.head` 屬性來管理路由的 head，該屬性回傳一個包含 `title`、`meta`、`links`、`styles` 和 `scripts` 屬性的物件。
 
-## Managing the Document Head
+## 管理文件 Head
 
 ```tsx
 export const Route = createRootRoute({
@@ -55,20 +55,20 @@ export const Route = createRootRoute({
 })
 ```
 
-### Deduping
+### 去重
 
-Out of the box, TanStack Router will dedupe `title` and `meta` tags, preferring the **last** occurrence of each tag found in nested routes.
+預設情況下，TanStack Router 會去重 `title` 和 `meta` 標籤，優先使用在巢狀路由中找到的每個標籤的**最後**一個。
 
-- `title` tags defined in nested routes will override a `title` tag defined in a parent route (but you can compose them together, which is covered in a future section of this guide)
-- `meta` tags with the same `name` or `property` will be overridden by the last occurrence of that tag found in nested routes
+- 在巢狀路由中定義的 `title` 標籤將覆蓋在父路由中定義的 `title` 標籤（但你可以將它們組合在一起，這將在本指南的後續章節中介紹）
+- 具有相同 `name` 或 `property` 的 `meta` 標籤將被在巢狀路由中找到的該標籤的最後一個覆蓋
 
 ### `<HeadContent />`
 
-The `<HeadContent />` component is **required** to render the head, title, meta, link, and head-related script tags of a document.
+`<HeadContent />` 元件是**必需**的，用於渲染文件的 head、title、meta、link 和與 head 相關的 script 標籤。
 
-It should be **rendered either in the `<head>` tag of your root layout or as high up in the component tree as possible** if your application doesn't or can't manage the `<head>` tag.
+它應該**在根佈局的 `<head>` 標籤中渲染，或者如果你的應用程式無法管理 `<head>` 標籤，則應盡可能高地在元件樹中渲染**。
 
-### Start/Full-Stack Applications
+### Start/全端應用程式
 
 ```tsx
 import { HeadContent } from '@tanstack/react-router'
@@ -87,9 +87,9 @@ export const Route = createRootRoute({
 })
 ```
 
-### Single-Page Applications
+### 單頁應用程式
 
-First, remove the `<title>` tag from the the index.html if you have set any.
+首先，如果你在 index.html 中設定了 `<title>` 標籤，請將其移除。
 
 ```tsx
 import { HeadContent } from '@tanstack/react-router'
@@ -104,14 +104,14 @@ const rootRoute = createRootRoute({
 })
 ```
 
-## Managing Body Scripts
+## 管理 Body 腳本
 
-In addition to scripts that can be rendered in the `<head>` tag, you can also render scripts in the `<body>` tag using the `routeOptions.scripts` property. This is useful for loading scripts (even inline scripts) that require the DOM to be loaded, but before the main entry point of your application (which includes hydration if you're using Start or a full-stack implementation of TanStack Router).
+除了可以在 `<head>` 標籤中渲染的腳本外，你還可以使用 `routeOptions.scripts` 屬性在 `<body>` 標籤中渲染腳本。這對於載入需要 DOM 載入的腳本（甚至是內嵌腳本）很有用，但在應用程式的主入口點之前（如果你使用 Start 或 TanStack Router 的全端實作，則包括 hydration）。
 
-To do this, you must:
+要做到這一點，你必須：
 
-- Use the `scripts` property of the `routeOptions` object
-- [Render the `<Scripts />` component](#scripts)
+- 使用 `routeOptions` 物件的 `scripts` 屬性
+- [渲染 `<Scripts />` 元件](#scripts)
 
 ```tsx
 export const Route = createRootRoute({
@@ -125,9 +125,9 @@ export const Route = createRootRoute({
 
 ### `<Scripts />`
 
-The `<Scripts />` component is **required** to render the body scripts of a document. It should be rendered either in the `<body>` tag of your root layout or as high up in the component tree as possible if your application doesn't or can't manage the `<body>` tag.
+`<Scripts />` 元件是**必需**的，用於渲染文件的 body 腳本。它應該在根佈局的 `<body>` 標籤中渲染，或者如果你的應用程式無法管理 `<body>` 標籤，則應盡可能高地在元件樹中渲染。
 
-### Example
+### 範例
 
 ```tsx
 import { createFileRoute, Scripts } from '@tanstack/react-router'

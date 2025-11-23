@@ -1,12 +1,12 @@
 ---
-title: Static Route Data
+title: 靜態路由資料
 ---
 
-When creating routes, you can optionally specify a `staticData` property in the route's options. This object can literally contain anything you want as long as it's synchronously available when you create your route.
+在建立路由時，你可以選擇在路由的選項中指定一個 `staticData` 屬性。這個物件可以包含任何你想要的內容，只要它在你建立路由時是同步可用的。
 
-In addition to being able to access this data from the route itself, you can also access it from any match under the `match.staticData` property.
+除了能夠從路由本身存取此資料外，你還可以從 `match.staticData` 屬性下的任何比對中存取它。
 
-## Example
+## 範例
 
 - `posts.tsx`
 
@@ -20,7 +20,7 @@ export const Route = createFileRoute('/posts')({
 })
 ```
 
-You can then access this data anywhere you have access to your routes, including matches that can be mapped back to their routes.
+然後你可以在任何可以存取路由的地方存取此資料，包括可以映射回其路由的比對。
 
 - `__root.tsx`
 
@@ -42,9 +42,9 @@ export const Route = createRootRoute({
 })
 ```
 
-## Enforcing Static Data
+## 強制執行靜態資料
 
-If you want to enforce that a route has static data, you can use declaration merging to add a type to the route's static option:
+如果你想強制執行路由具有靜態資料，你可以使用宣告合併來為路由的靜態選項新增型別：
 
 ```tsx
 declare module '@tanstack/react-router' {
@@ -54,7 +54,7 @@ declare module '@tanstack/react-router' {
 }
 ```
 
-Now, if you try to create a route without the `customData` property, you'll get a type error:
+現在，如果你嘗試建立一個沒有 `customData` 屬性的路由，你將得到一個型別錯誤：
 
 ```tsx
 import { createFileRoute } from '@tanstack/react-router'
@@ -66,9 +66,9 @@ export const Route = createFileRoute('/posts')({
 })
 ```
 
-## Optional Static Data
+## 可選靜態資料
 
-If you want to make static data optional, simply add a `?` to the property:
+如果你想讓靜態資料成為可選的，只需在屬性上新增一個 `?`：
 
 ```tsx
 declare module '@tanstack/react-router' {
@@ -78,4 +78,4 @@ declare module '@tanstack/react-router' {
 }
 ```
 
-As long as there are any required properties on the `StaticDataRouteOption`, you'll be required to pass in an object.
+只要 `StaticDataRouteOption` 上有任何必需的屬性，你就需要傳入一個物件。

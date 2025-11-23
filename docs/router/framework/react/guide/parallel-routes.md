@@ -1,5 +1,5 @@
 ---
-title: Parallel Routes
+title: 平行路由
 ---
 
-We haven't covered this yet. Stay tuned!
+我們還沒有涵蓋這個主題。敬請期待！

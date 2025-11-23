@@ -1,25 +1,25 @@
 ---
 id: getRouteApiFunction
-title: getRouteApi function
+title: getRouteApi 函式
 ---
 
-The `getRouteApi` function provides type-safe version of common hooks like `useParams`, `useSearch`, `useRouteContext`, `useNavigate`, `useLoaderData`, and `useLoaderDeps` that are pre-bound to a specific route ID and corresponding registered route types.
+`getRouteApi` 函式提供常用 Hook 的型別安全版本，如 `useParams`、`useSearch`、`useRouteContext`、`useNavigate`、`useLoaderData` 和 `useLoaderDeps`，這些 Hook 已預先綁定到特定的路由 ID 和相應的已註冊路由型別。
 
-## getRouteApi options
+## getRouteApi 選項
 
-The `getRouteApi` function accepts a single argument, a `routeId` string literal.
+`getRouteApi` 函式接受單一參數，一個 `routeId` 字串字面量。
 
-### `routeId` option
+### `routeId` 選項
 
-- Type: `string`
-- Required
-- The route ID to which the [`RouteApi`](../RouteApiClass.md) instance will be bound
+- 型別：`string`
+- 必要的
+- [`RouteApi`](../RouteApiClass.md) 實例將綁定到的路由 ID
 
-## getRouteApi returns
+## getRouteApi 回傳值
 
-- An instance of the [`RouteApi`](../RouteApiType.md) that is pre-bound to the route ID that the `getRouteApi` function was called with.
+- 一個 [`RouteApi`](../RouteApiType.md) 實例，已預先綁定到呼叫 `getRouteApi` 函式時使用的路由 ID。
 
-## Examples
+## 範例
 
 ```tsx
 import { getRouteApi } from '@tanstack/react-router'

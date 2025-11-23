@@ -1,96 +1,96 @@
 ---
 id: RouteOptionsType
-title: RouteOptions type
+title: RouteOptions 型別
 ---
 
-The `RouteOptions` type is used to describe the options that can be used when creating a route.
+`RouteOptions` 型別用於描述建立路由時可以使用的選項。
 
-## RouteOptions properties
+## RouteOptions 屬性
 
-The `RouteOptions` type accepts an object with the following properties:
+`RouteOptions` 型別接受一個具有以下屬性的物件：
 
-### `getParentRoute` method
+### `getParentRoute` 方法
 
-- Type: `() => TParentRoute`
-- Required
-- A function that returns the parent route of the route being created. This is required to provide full type safety to child route configurations and to ensure that the route tree is built correctly.
+- 型別：`() => TParentRoute`
+- 必填
+- 回傳正在建立的路由的父路由的函式。這是為子路由配置提供完整型別安全性並確保路由樹正確建構所必需的。
 
-### `path` property
+### `path` 屬性
 
-- Type: `string`
-- Required, unless an `id` is provided to configure the route as a pathless layout route
-- The path segment that will be used to match the route.
+- 型別：`string`
+- 必填，除非提供 `id` 以將路由配置為無路徑佈局路由
+- 將用於匹配路由的路徑區段。
 
-### `id` property
+### `id` 屬性
 
-- Type: `string`
-- Optional, but required if a `path` is not provided
-- The unique identifier for the route if it is to be configured as a pathless layout route. If provided, the route will not match against the location pathname and its routes will be flattened into its parent route for matching.
+- 型別：`string`
+- 選填，但如果未提供 `path` 則為必填
+- 如果要將路由配置為無路徑佈局路由，則為路由的唯一識別符。如果提供，路由將不會與位置路徑名匹配，其路由將被展平到其父路由中進行匹配。
 
-### `component` property
+### `component` 屬性
 
-- Type: `RouteComponent` or `LazyRouteComponent`
-- Optional - Defaults to `<Outlet />`
-- The content to be rendered when the route is matched.
+- 型別：`RouteComponent` 或 `LazyRouteComponent`
+- 選填 - 預設為 `<Outlet />`
+- 當路由匹配時要渲染的內容。
 
-### `errorComponent` property
+### `errorComponent` 屬性
 
-- Type: `RouteComponent` or `LazyRouteComponent`
-- Optional - Defaults to `routerOptions.defaultErrorComponent`
-- The content to be rendered when the route encounters an error.
+- 型別：`RouteComponent` 或 `LazyRouteComponent`
+- 選填 - 預設為 `routerOptions.defaultErrorComponent`
+- 當路由遇到錯誤時要渲染的內容。
 
-### `pendingComponent` property
+### `pendingComponent` 屬性
 
-- Type: `RouteComponent` or `LazyRouteComponent`
-- Optional - Defaults to `routerOptions.defaultPendingComponent`
-- The content to be rendered if and when the route is pending and has reached its pendingMs threshold.
+- 型別：`RouteComponent` 或 `LazyRouteComponent`
+- 選填 - 預設為 `routerOptions.defaultPendingComponent`
+- 如果路由處於待處理狀態且已達到其 pendingMs 閾值時要渲染的內容。
 
-### `notFoundComponent` property
+### `notFoundComponent` 屬性
 
-- Type: `NotFoundRouteComponent` or `LazyRouteComponent`
-- Optional - Defaults to `routerOptions.defaultNotFoundComponent`
-- The content to be rendered when the route is not found.
+- 型別：`NotFoundRouteComponent` 或 `LazyRouteComponent`
+- 選填 - 預設為 `routerOptions.defaultNotFoundComponent`
+- 當找不到路由時要渲染的內容。
 
-### `validateSearch` method
+### `validateSearch` 方法
 
-- Type: `(rawSearchParams: unknown) => TSearchSchema`
-- Optional
-- A function that will be called when this route is matched and passed the raw search params from the current location and return valid parsed search params. If this function throws, the route will be put into an error state and the error will be thrown during render. If this function does not throw, its return value will be used as the route's search params and the return type will be inferred into the rest of the router.
-- Optionally, the parameter type can be tagged with the `SearchSchemaInput` type like this: `(searchParams: TSearchSchemaInput & SearchSchemaInput) => TSearchSchema`. If this tag is present, `TSearchSchemaInput` will be used to type the `search` property of `<Link />` and `navigate()` **instead of** `TSearchSchema`. The difference between `TSearchSchemaInput` and `TSearchSchema` can be useful, for example, to express optional search parameters.
+- 型別：`(rawSearchParams: unknown) => TSearchSchema`
+- 選填
+- 當此路由匹配時將呼叫的函式，會傳入當前位置的原始搜尋參數並回傳有效的已解析搜尋參數。如果此函式拋出錯誤，路由將進入錯誤狀態，錯誤將在渲染期間拋出。如果此函式不拋出錯誤，其回傳值將用作路由的搜尋參數，回傳型別將被推斷到路由器的其餘部分。
+- 可選地，參數型別可以使用 `SearchSchemaInput` 型別標記，如下所示：`(searchParams: TSearchSchemaInput & SearchSchemaInput) => TSearchSchema`。如果存在此標記，`TSearchSchemaInput` 將用於型別化 `<Link />` 和 `navigate()` 的 `search` 屬性，**而不是** `TSearchSchema`。`TSearchSchemaInput` 和 `TSearchSchema` 之間的差異可能很有用，例如，用於表達選填搜尋參數。
 
-### `search.middlewares` property
+### `search.middlewares` 屬性
 
-- Type: `(({search: TSearchSchema, next: (newSearch: TSearchSchema) => TSearchSchema}) => TSearchSchema)[]`
-- Optional
-- Search middlewares are functions that transform the search parameters when generating new links for a route or its descendants.
-- A search middleware is passed in the current search (if it is the first middleware to run) or is invoked by the previous middleware calling `next`.
+- 型別：`(({search: TSearchSchema, next: (newSearch: TSearchSchema) => TSearchSchema}) => TSearchSchema)[]`
+- 選填
+- 搜尋中介軟體是在為路由或其後代生成新連結時轉換搜尋參數的函式。
+- 搜尋中介軟體會傳入當前搜尋（如果是第一個執行的中介軟體）或由前一個中介軟體呼叫 `next` 來調用。
 
-### `parseParams` method (⚠️ deprecated, use `params.parse` instead)
+### `parseParams` 方法（⚠️ 已廢棄，請改用 `params.parse`）
 
-- Type: `(rawParams: Record<string, string>) => TParams`
-- Optional
-- A function that will be called when this route is matched and passed the raw params from the current location and return valid parsed params. If this function throws, the route will be put into an error state and the error will be thrown during render. If this function does not throw, its return value will be used as the route's params and the return type will be inferred into the rest of the router.
+- 型別：`(rawParams: Record<string, string>) => TParams`
+- 選填
+- 當此路由匹配時將呼叫的函式，會傳入當前位置的原始參數並回傳有效的已解析參數。如果此函式拋出錯誤，路由將進入錯誤狀態，錯誤將在渲染期間拋出。如果此函式不拋出錯誤，其回傳值將用作路由的參數，回傳型別將被推斷到路由器的其餘部分。
 
-### `stringifyParams` method (⚠️ deprecated, use `params.stringify` instead)
+### `stringifyParams` 方法（⚠️ 已廢棄，請改用 `params.stringify`）
 
-- Type: `(params: TParams) => Record<string, string>`
-- Required if `parseParams` is provided
-- A function that will be called when this route's parsed params are being used to build a location. This function should return a valid object of `Record<string, string>` mapping.
+- 型別：`(params: TParams) => Record<string, string>`
+- 如果提供 `parseParams` 則為必填
+- 當使用此路由的已解析參數來建構位置時將呼叫的函式。此函式應回傳 `Record<string, string>` 對映的有效物件。
 
-### `params.parse` method
+### `params.parse` 方法
 
-- Type: `(rawParams: Record<string, string>) => TParams`
-- Optional
-- A function that will be called when this route is matched and passed the raw params from the current location and return valid parsed params. If this function throws, the route will be put into an error state and the error will be thrown during render. If this function does not throw, its return value will be used as the route's params and the return type will be inferred into the rest of the router.
+- 型別：`(rawParams: Record<string, string>) => TParams`
+- 選填
+- 當此路由匹配時將呼叫的函式，會傳入當前位置的原始參數並回傳有效的已解析參數。如果此函式拋出錯誤，路由將進入錯誤狀態，錯誤將在渲染期間拋出。如果此函式不拋出錯誤，其回傳值將用作路由的參數，回傳型別將被推斷到路由器的其餘部分。
 
-### `params.stringify` method
+### `params.stringify` 方法
 
-- Type: `(params: TParams) => Record<string, string>`
-- A function that will be called when this route's parsed params are being used to build a location. This function should return a valid object of `Record<string, string>` mapping.
+- 型別：`(params: TParams) => Record<string, string>`
+- 當使用此路由的已解析參數來建構位置時將呼叫的函式。此函式應回傳 `Record<string, string>` 對映的有效物件。
 
-### `beforeLoad` method
+### `beforeLoad` 方法
 
-- Type:
+- 型別：
 
 ```tsx
 type beforeLoad = (
@@ -108,18 +108,18 @@ type beforeLoad = (
 ) => Promise<TRouteContext> | TRouteContext | void
 ```
 
-- Optional
+- 選填
 - [`ParsedLocation`](../ParsedLocationType.md)
-- This async function is called before a route is loaded. If an error is thrown here, the route's loader will not be called and the route will not render. If thrown during a navigation, the navigation will be canceled and the error will be passed to the `onError` function. If thrown during a preload event, the error will be logged to the console and the preload will fail.
-- If this function returns a promise, the route will be put into a pending state and cause rendering to suspend until the promise resolves. If this route's pendingMs threshold is reached, the `pendingComponent` will be shown until it resolves. If the promise rejects, the route will be put into an error state and the error will be thrown during render.
-- If this function returns a `TRouteContext` object, that object will be merged into the route's context and be made available in the `loader` and other related route components/methods.
-- It's common to use this function to check if a user is authenticated and redirect them to a login page if they are not. To do this, you can either return or throw a `redirect` object from this function.
+- 此非同步函式在載入路由之前被呼叫。如果在這裡拋出錯誤，路由的載入器將不會被呼叫，路由也不會渲染。如果在導航期間拋出錯誤，導航將被取消，錯誤將被傳遞給 `onError` 函式。如果在預載入事件期間拋出錯誤，錯誤將被記錄到控制台，預載入將失敗。
+- 如果此函式回傳一個 promise，路由將進入待處理狀態，並導致渲染暫停直到 promise 解析。如果達到此路由的 pendingMs 閾值，`pendingComponent` 將顯示直到它解析。如果 promise 被拒絕，路由將進入錯誤狀態，錯誤將在渲染期間拋出。
+- 如果此函式回傳 `TRouteContext` 物件，該物件將合併到路由的上下文中，並在 `loader` 和其他相關路由元件/方法中可用。
+- 通常使用此函式來檢查使用者是否已驗證，如果未驗證則將其重定向到登入頁面。要做到這一點，您可以從此函式回傳或拋出 `redirect` 物件。
 
-> 🚧 `opts.navigate` has been deprecated and will be removed in the next major release. Use `throw redirect({ to: '/somewhere' })` instead. Read more about the `redirect` function [here](../redirectFunction.md).
+> 🚧 `opts.navigate` 已被廢棄，將在下一個主要版本中移除。請改用 `throw redirect({ to: '/somewhere' })`。閱讀更多關於 `redirect` 函式的資訊[在這裡](../redirectFunction.md)。
 
-### `loader` method
+### `loader` 方法
 
-- Type:
+- 型別：
 
 ```tsx
 type loader = (
@@ -138,140 +138,140 @@ type loader = (
 ) => Promise<TLoaderData> | TLoaderData | void
 ```
 
-- Optional
+- 選填
 - [`ParsedLocation`](../ParsedLocationType.md)
-- This async function is called when a route is matched and passed the route's match object. If an error is thrown here, the route will be put into an error state and the error will be thrown during render. If thrown during a navigation, the navigation will be canceled and the error will be passed to the `onError` function. If thrown during a preload event, the error will be logged to the console and the preload will fail.
-- If this function returns a promise, the route will be put into a pending state and cause rendering to suspend until the promise resolves. If this route's pendingMs threshold is reached, the `pendingComponent` will be shown until it resolves. If the promise rejects, the route will be put into an error state and the error will be thrown during render.
-- If this function returns a `TLoaderData` object, that object will be stored on the route match until the route match is no longer active. It can be accessed using the `useLoaderData` hook in any component that is a child of the route match before another `<Outlet />` is rendered.
-- Deps must be returned by your `loaderDeps` function in order to appear.
+- 當路由匹配時會呼叫此非同步函式，並傳遞路由的匹配物件。如果在這裡拋出錯誤，路由將進入錯誤狀態，錯誤將在渲染期間拋出。如果在導航期間拋出錯誤，導航將被取消，錯誤將被傳遞給 `onError` 函式。如果在預載入事件期間拋出錯誤，錯誤將被記錄到控制台，預載入將失敗。
+- 如果此函式回傳一個 promise，路由將進入待處理狀態，並導致渲染暫停直到 promise 解析。如果達到此路由的 pendingMs 閾值，`pendingComponent` 將顯示直到它解析。如果 promise 被拒絕，路由將進入錯誤狀態，錯誤將在渲染期間拋出。
+- 如果此函式回傳 `TLoaderData` 物件，該物件將儲存在路由匹配上，直到路由匹配不再處於活動狀態。可以在路由匹配的任何子元件中使用 `useLoaderData` hook 來訪問它，在渲染另一個 `<Outlet />` 之前。
+- Deps 必須由您的 `loaderDeps` 函式回傳才能出現。
 
-> 🚧 `opts.navigate` has been deprecated and will be removed in the next major release. Use `throw redirect({ to: '/somewhere' })` instead. Read more about the `redirect` function [here](../redirectFunction.md).
+> 🚧 `opts.navigate` 已被廢棄，將在下一個主要版本中移除。請改用 `throw redirect({ to: '/somewhere' })`。閱讀更多關於 `redirect` 函式的資訊[在這裡](../redirectFunction.md)。
 
-### `loaderDeps` method
+### `loaderDeps` 方法
 
-- Type:
+- 型別：
 
 ```tsx
 type loaderDeps = (opts: { search: TFullSearchSchema }) => Record<string, any>
 ```
 
-- Optional
-- A function that will be called before this route is matched to provide additional unique identification to the route match and serve as a dependency tracker for when the match should be reloaded. It should return any serializable value that can uniquely identify the route match from navigation to navigation.
-- By default, path params are already used to uniquely identify a route match, so it's unnecessary to return these here.
-- If your route match relies on search params for unique identification, it's required that you return them here so they can be made available in the `loader`'s `deps` argument.
+- 選填
+- 在匹配此路由之前將呼叫的函式，以向路由匹配提供額外的唯一識別，並作為匹配應何時重新載入的依賴追蹤器。它應回傳任何可序列化的值，可以從一次導航到另一次導航唯一識別路由匹配。
+- 預設情況下，路徑參數已用於唯一識別路由匹配，因此在這裡回傳這些參數是不必要的。
+- 如果您的路由匹配依賴搜尋參數進行唯一識別，則需要在這裡回傳它們，以便它們可以在 `loader` 的 `deps` 參數中使用。
 
-### `staleTime` property
+### `staleTime` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to `routerOptions.defaultStaleTime`, which defaults to `0`
-- The amount of time in milliseconds that a route match's loader data will be considered fresh. If a route match is matched again within this time frame, its loader data will not be reloaded.
+- 型別：`number`
+- 選填
+- 預設為 `routerOptions.defaultStaleTime`，其預設為 `0`
+- 路由匹配的載入器資料將被視為新鮮的時間量（毫秒）。如果在此時間範圍內再次匹配路由，則不會重新載入其載入器資料。
 
-### `preloadStaleTime` property
+### `preloadStaleTime` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to `routerOptions.defaultPreloadStaleTime`, which defaults to `30_000` ms (30 seconds)
-- The amount of time in milliseconds that a route match's loader data will be considered fresh when preloading. If a route match is preloaded again within this time frame, its loader data will not be reloaded. If a route match is loaded (for navigation) within this time frame, the normal `staleTime` is used instead.
+- 型別：`number`
+- 選填
+- 預設為 `routerOptions.defaultPreloadStaleTime`，其預設為 `30_000` 毫秒（30 秒）
+- 預載入時，路由匹配的載入器資料將被視為新鮮的時間量（毫秒）。如果在此時間範圍內再次預載入路由匹配，則不會重新載入其載入器資料。如果在此時間範圍內載入（用於導航）路由匹配，則改用正常的 `staleTime`。
 
-### `gcTime` property
+### `gcTime` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to `routerOptions.defaultGcTime`, which defaults to 30 minutes.
-- The amount of time in milliseconds that a route match's loader data will be kept in memory after a preload or it is no longer in use.
+- 型別：`number`
+- 選填
+- 預設為 `routerOptions.defaultGcTime`，其預設為 30 分鐘。
+- 路由匹配的載入器資料在預載入或不再使用後將在記憶體中保留的時間量（毫秒）。
 
-### `shouldReload` property
+### `shouldReload` 屬性
 
-- Type: `boolean | ((args: LoaderArgs) => boolean)`
-- Optional
-- If `false` or returns `false`, the route match's loader data will not be reloaded on subsequent matches.
-- If `true` or returns `true`, the route match's loader data will be reloaded on subsequent matches.
-- If `undefined` or returns `undefined`, the route match's loader data will adhere to the default stale-while-revalidate behavior.
+- 型別：`boolean | ((args: LoaderArgs) => boolean)`
+- 選填
+- 如果為 `false` 或回傳 `false`，路由匹配的載入器資料將不會在後續匹配時重新載入。
+- 如果為 `true` 或回傳 `true`，路由匹配的載入器資料將在後續匹配時重新載入。
+- 如果為 `undefined` 或回傳 `undefined`，路由匹配的載入器資料將遵守預設的過期-同時-重新驗證行為。
 
-### `caseSensitive` property
+### `caseSensitive` 屬性
 
-- Type: `boolean`
-- Optional
-- If `true`, this route will be matched as case-sensitive.
+- 型別：`boolean`
+- 選填
+- 如果為 `true`，此路由將作為大小寫敏感進行匹配。
 
-### `wrapInSuspense` property
+### `wrapInSuspense` 屬性
 
-- Type: `boolean`
-- Optional
-- If `true`, this route will be forcefully wrapped in a suspense boundary, regardless if a reason is found to do so from inspecting its provided components.
+- 型別：`boolean`
+- 選填
+- 如果為 `true`，此路由將被強制包裝在 suspense 邊界中，無論從檢查其提供的元件是否找到這樣做的理由。
 
-### `pendingMs` property
+### `pendingMs` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to `routerOptions.defaultPendingMs`, which defaults to `1000`
-- The threshold in milliseconds that a route must be pending before its `pendingComponent` is shown.
+- 型別：`number`
+- 選填
+- 預設為 `routerOptions.defaultPendingMs`，其預設為 `1000`
+- 路由在顯示其 `pendingComponent` 之前必須處於待處理狀態的閾值（毫秒）。
 
-### `pendingMinMs` property
+### `pendingMinMs` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to `routerOptions.defaultPendingMinMs` which defaults to `500`
-- The minimum amount of time in milliseconds that the pending component will be shown for if it is shown. This is useful to prevent the pending component from flashing on the screen for a split second.
+- 型別：`number`
+- 選填
+- 預設為 `routerOptions.defaultPendingMinMs`，其預設為 `500`
+- 如果顯示待處理元件，它將顯示的最小時間量（毫秒）。這對於防止待處理元件在螢幕上閃爍一瞬間很有用。
 
-### `preloadMaxAge` property
+### `preloadMaxAge` 屬性
 
-- Type: `number`
-- Optional
-- Defaults to `30_000` ms (30 seconds)
-- The maximum amount of time in milliseconds that a route's preloaded route data will be cached for. If a route is not matched within this time frame, its loader data will be discarded.
+- 型別：`number`
+- 選填
+- 預設為 `30_000` 毫秒（30 秒）
+- 路由的預載入路由資料將被快取的最大時間量（毫秒）。如果在此時間範圍內未匹配路由，其載入器資料將被丟棄。
 
-### `preSearchFilters` property (⚠️ deprecated, use `search.middlewares` instead)
+### `preSearchFilters` 屬性（⚠️ 已廢棄，請改用 `search.middlewares`）
 
-- Type: `((search: TFullSearchSchema) => TFullSearchSchema)[]`
-- Optional
-- An array of functions that will be called when generating any new links to this route or its grandchildren.
-- Each function will be called with the current search params and should return a new search params object that will be used to generate the link.
-- It has a `pre` prefix because it is called before the user-provided function that is passed to `navigate`/`Link` etc has a chance to modify the search params.
+- 型別：`((search: TFullSearchSchema) => TFullSearchSchema)[]`
+- 選填
+- 在生成到此路由或其後代的任何新連結時將呼叫的函式陣列。
+- 每個函式將使用當前搜尋參數呼叫，並應回傳將用於生成連結的新搜尋參數物件。
+- 它有一個 `pre` 前綴，因為它在傳遞給 `navigate`/`Link` 等的使用者提供的函式有機會修改搜尋參數之前被呼叫。
 
-### `postSearchFilters` property (⚠️ deprecated, use `search.middlewares` instead)
+### `postSearchFilters` 屬性（⚠️ 已廢棄，請改用 `search.middlewares`）
 
-- Type: `((search: TFullSearchSchema) => TFullSearchSchema)[]`
-- Optional
-- An array of functions that will be called when generating any new links to this route or its grandchildren.
-- Each function will be called with the current search params and should return a new search params object that will be used to generate the link.
-- It has a `post` prefix because it is called after the user-provided function that is passed to `navigate`/`Link` etc has modified the search params.
+- 型別：`((search: TFullSearchSchema) => TFullSearchSchema)[]`
+- 選填
+- 在生成到此路由或其後代的任何新連結時將呼叫的函式陣列。
+- 每個函式將使用當前搜尋參數呼叫，並應回傳將用於生成連結的新搜尋參數物件。
+- 它有一個 `post` 前綴，因為它在傳遞給 `navigate`/`Link` 等的使用者提供的函式修改搜尋參數之後被呼叫。
 
-### `onError` property
+### `onError` 屬性
 
-- Type: `(error: any) => void`
-- Optional
-- A function that will be called when an error is thrown during a navigation or preload event.
-- If this function throws a [`redirect`](../redirectFunction.md), then the router will process and apply the redirect immediately.
+- 型別：`(error: any) => void`
+- 選填
+- 當在導航或預載入事件期間拋出錯誤時將呼叫的函式。
+- 如果此函式拋出 [`redirect`](../redirectFunction.md)，則路由器將立即處理並應用重定向。
 
-### `onEnter` property
+### `onEnter` 屬性
 
-- Type: `(match: RouteMatch) => void`
-- Optional
-- A function that will be called when a route is matched and loaded after not being matched in the previous location.
+- 型別：`(match: RouteMatch) => void`
+- 選填
+- 當路由在先前位置未匹配後被匹配並載入時將呼叫的函式。
 
-### `onStay` property
+### `onStay` 屬性
 
-- Type: `(match: RouteMatch) => void`
-- Optional
-- A function that will be called when a route is matched and loaded after being matched in the previous location.
+- 型別：`(match: RouteMatch) => void`
+- 選填
+- 當路由在先前位置已匹配後被匹配並載入時將呼叫的函式。
 
-### `onLeave` property
+### `onLeave` 屬性
 
-- Type: `(match: RouteMatch) => void`
-- Optional
-- A function that will be called when a route is no longer matched after being matched in the previous location.
+- 型別：`(match: RouteMatch) => void`
+- 選填
+- 當路由在先前位置已匹配後不再匹配時將呼叫的函式。
 
-### `onCatch` property
+### `onCatch` 屬性
 
-- Type: `(error: Error, errorInfo: ErrorInfo) => void`
-- Optional - Defaults to `routerOptions.defaultOnCatch`
-- A function that will be called when errors are caught when the route encounters an error.
+- 型別：`(error: Error, errorInfo: ErrorInfo) => void`
+- 選填 - 預設為 `routerOptions.defaultOnCatch`
+- 當路由遇到錯誤時捕獲錯誤時將呼叫的函式。
 
-### `remountDeps` method
+### `remountDeps` 方法
 
-- Type:
+- 型別：
 
 ```tsx
 type remountDeps = (opts: RemountDepsOptions) => any
@@ -289,21 +289,21 @@ interface RemountDepsOptions<
 }
 ```
 
-- Optional
-- A function that will be called to determine whether a route component shall be remounted after navigation. If this function returns a different value than previously, it will remount.
-- The return value needs to be JSON serializable.
-- By default, a route component will not be remounted if it stays active after a navigation.
+- 選填
+- 將呼叫以確定導航後是否應重新掛載路由元件的函式。如果此函式回傳的值與先前不同，則會重新掛載。
+- 回傳值需要是 JSON 可序列化的。
+- 預設情況下，如果路由元件在導航後保持活動狀態，則不會重新掛載。
 
-Example:
-If you want to configure to remount a route component upon `params` change, use:
+範例：
+如果您想要配置在 `params` 變更時重新掛載路由元件，請使用：
 
 ```tsx
 remountDeps: ({ params }) => params
 ```
 
-### `headers` method
+### `headers` 方法
 
-- Type:
+- 型別：
 
 ```tsx
 type headers = (opts: {
@@ -314,12 +314,12 @@ type headers = (opts: {
 }) => Promise<Record<string, string>> | Record<string, string>
 ```
 
-- Optional
-- Allows you to specify custom HTTP headers to be sent when this route is rendered during SSR. The function receives the current match context and should return a plain object of header name/value pairs.
+- 選填
+- 允許您指定在 SSR 期間渲染此路由時要發送的自訂 HTTP 標頭。該函式接收當前匹配上下文，並應回傳標頭名稱/值對的純物件。
 
-### `head` method
+### `head` 方法
 
-- Type:
+- 型別：
 
 ```tsx
 type head = (ctx: {
@@ -342,12 +342,12 @@ type head = (ctx: {
     }
 ```
 
-- Optional
-- Returns additional elements to inject into the document `<head>` for this route. Use it to add route-level SEO metadata, preload links, inline styles, or custom scripts.
+- 選填
+- 回傳要注入到此路由的文件 `<head>` 中的其他元素。使用它來新增路由級別的 SEO 中繼資料、預載入連結、內聯樣式或自訂腳本。
 
-### `scripts` method
+### `scripts` 方法
 
-- Type:
+- 型別：
 
 ```tsx
 type scripts = (ctx: {
@@ -358,11 +358,11 @@ type scripts = (ctx: {
 }) => Promise<RouteMatch['scripts']> | RouteMatch['scripts']
 ```
 
-- Optional
-- A shorthand helper to return only `<script>` elements. Equivalent to returning the `scripts` field from the `head` method.
+- 選填
+- 僅回傳 `<script>` 元素的簡寫助手。等同於從 `head` 方法回傳 `scripts` 欄位。
 
-### `codeSplitGroupings` property
+### `codeSplitGroupings` 屬性
 
-- Type: `Array<Array<'loader' | 'component' | 'pendingComponent' | 'notFoundComponent' | 'errorComponent'>>`
-- Optional
-- Fine-grained control over how the router groups lazy-loaded pieces of a route into chunks. Each inner array represents a group of assets that will be placed into the same bundle during code-splitting.
+- 型別：`Array<Array<'loader' | 'component' | 'pendingComponent' | 'notFoundComponent' | 'errorComponent'>>`
+- 選填
+- 對路由器如何將路由的延遲載入部分分組到區塊中的細粒度控制。每個內部陣列代表一組在程式碼分割期間將被放置到同一個打包檔中的資源。

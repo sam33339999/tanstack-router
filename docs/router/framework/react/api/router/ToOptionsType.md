@@ -1,9 +1,9 @@
 ---
 id: ToOptionsType
-title: ToOptions type
+title: ToOptions 型別
 ---
 
-The `ToOptions` type contains several properties that can be used to describe a router destination.
+`ToOptions` 型別包含可用於描述路由器目標的幾個屬性。
 
 ```tsx
 type ToOptions = {

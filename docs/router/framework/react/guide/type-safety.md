@@ -1,22 +1,22 @@
 ---
-title: Type Safety
+title: 型別安全
 ---
 
-TanStack Router is built to be as type-safe as possible within the limits of the TypeScript compiler and runtime. This means that it's not only written in TypeScript, but that it also **fully infers the types it's provided and tenaciously pipes them through the entire routing experience**.
+TanStack Router 的設計目標是在 TypeScript 編譯器和執行時期的限制內，達到最大程度的型別安全。這意味著它不僅是用 TypeScript 撰寫的，而且還能**完整推論所提供的型別，並堅定地將它們傳遞到整個路由體驗中**。
 
-Ultimately, this means that you write **less types as a developer** and have **more confidence in your code** as it evolves.
+最終，這意味著你可以**撰寫更少的型別**，並且在程式碼演進過程中**更有信心**。
 
-## Route Definitions
+## 路由定義
 
-### File-based Routing
+### 檔案式路由
 
-Routes are hierarchical, and so are their definitions. If you're using file-based routing, much of the type-safety is already taken care of for you.
+路由是階層式的，它們的定義也是如此。如果你使用檔案式路由，大部分的型別安全已經為你處理好了。
 
-### Code-based Routing
+### 程式碼式路由
 
-If you're using the `Route` class directly, you'll need to be aware of how to ensure your routes are typed properly using the `Route`'s `getParentRoute` option. This is because child routes need to be aware of **all** of their parent routes types. Without this, those precious search params you parsed out of your _layout_ and _pathless layout_ routes, 3 levels up, would be lost to the JS void.
+如果你直接使用 `Route` 類別，你需要了解如何使用 `Route` 的 `getParentRoute` 選項來確保路由的型別正確。這是因為子路由需要知道**所有**父路由的型別。否則，你從上 3 層的 _layout_ 和 _pathless layout_ 路由中解析出來的珍貴搜尋參數，將會消失在 JS 的虛空中。
 
-So, don't forget to pass the parent route to your child routes!
+所以，別忘了將父路由傳遞給子路由！
 
 ```tsx
 const parentRoute = createRoute({
@@ -24,9 +24,9 @@ const parentRoute = createRoute({
 })
 ```
 
-## Exported Hooks, Components, and Utilities
+## 匯出的 Hook、元件和工具
 
-For the types of your router to work with top-level exports like `Link`, `useNavigate`, `useParams`, etc. they must permeate the TypeScript module boundary and be registered right into the library. To do this, we use declaration merging on the exported `Register` interface.
+為了讓路由器的型別能與頂層匯出如 `Link`、`useNavigate`、`useParams` 等一起運作，它們必須穿透 TypeScript 模組邊界，並直接註冊到函式庫中。為此，我們在匯出的 `Register` 介面上使用宣告合併。
 
 ```ts
 const router = createRouter({
@@ -40,11 +40,11 @@ declare module '@tanstack/react-router' {
 }
 ```
 
-By registering your router with the module, you can now use the exported hooks, components, and utilities with your router's exact types.
+透過將路由器註冊到模組中，你現在可以使用匯出的 hook、元件和工具，並獲得路由器的精確型別。
 
-## Fixing the Component Context Problem
+## 修正元件上下文問題
 
-Component context is a wonderful tool in React and other frameworks for providing dependencies to components. However, if that context is changing types as it moves throughout your component hierarchy, it becomes impossible for TypeScript to know how to infer those changes. To get around this, context-based hooks and components require that you give them a hint on how and where they are being used.
+元件上下文在 React 和其他框架中是一個很棒的工具，用於向元件提供依賴項。然而，如果上下文在元件階層中移動時型別會改變，TypeScript 就無法知道如何推論這些變化。為了解決這個問題，基於上下文的 hook 和元件需要你給它們一個提示，說明它們在哪裡以及如何被使用。
 
 ```tsx
 export const Route = createFileRoute('/posts')({
@@ -52,32 +52,32 @@ export const Route = createFileRoute('/posts')({
 })
 
 function PostsComponent() {
-  // Each route has type-safe versions of most of the built-in hooks from TanStack Router
+  // 每個路由都有來自 TanStack Router 的大多數內建 hook 的型別安全版本
   const params = Route.useParams()
   const search = Route.useSearch()
 
-  // Some hooks require context from the *entire* router, not just the current route. To achieve type-safety here,
-  // we must pass the `from` param to tell the hook our relative position in the route hierarchy.
+  // 某些 hook 需要來自*整個*路由器的上下文，而不僅僅是當前路由。為了在這裡實現型別安全，
+  // 我們必須傳遞 `from` 參數來告訴 hook 我們在路由階層中的相對位置。
   const navigate = useNavigate({ from: Route.fullPath })
-  // ... etc
+  // ... 等等
 }
 ```
 
-Every hook and component that requires a context hint will have a `from` param where you can pass the ID or path of the route you are rendering within.
+每個需要上下文提示的 hook 和元件都會有一個 `from` 參數，你可以在其中傳遞你正在渲染的路由的 ID 或路徑。
 
-> 🧠 Quick tip: If your component is code-split, you can use the [getRouteApi function](../code-splitting.md#manually-accessing-route-apis-in-other-files-with-the-getrouteapi-helper) to avoid having to pass in the `Route.fullPath` to get access to the typed `useParams()` and `useSearch()` hooks.
+> 🧠 快速提示：如果你的元件是程式碼分割的，你可以使用 [getRouteApi 函式](../code-splitting.md#manually-accessing-route-apis-in-other-files-with-the-getrouteapi-helper) 來避免必須傳遞 `Route.fullPath` 以存取型別化的 `useParams()` 和 `useSearch()` hook。
 
-### What if I don't know the route? What if it's a shared component?
+### 如果我不知道路由怎麼辦？如果它是共用元件怎麼辦？
 
-The `from` property is optional, which means if you don't pass it, you'll get the router's best guess on what types will be available. Usually, that means you'll get a union of all of the types of all of the routes in the router.
+`from` 屬性是可選的，這意味著如果你不傳遞它，你將獲得路由器對可用型別的最佳猜測。通常，這意味著你將獲得路由器中所有路由的所有型別的聯合。
 
-### What if I pass the wrong `from` path?
+### 如果我傳遞了錯誤的 `from` 路徑怎麼辦？
 
-It's technically possible to pass a `from` that satisfies TypeScript, but may not match the actual route you are rendering within at runtime. In this case, each hook and component that supports `from` will detect if your expectations don't match the actual route you are rendering within, and will throw a runtime error.
+技術上可能傳遞一個滿足 TypeScript 的 `from`，但在執行時期可能與你正在渲染的實際路由不符。在這種情況下，每個支援 `from` 的 hook 和元件都會檢測你的預期是否與你正在渲染的實際路由不符，並會拋出執行時期錯誤。
 
-### What if I don't know the route, or it's a shared component, and I can't pass `from`?
+### 如果我不知道路由，或者它是共用元件，而且我不能傳遞 `from` 怎麼辦？
 
-If you are rendering a component that is shared across multiple routes, or you are rendering a component that is not within a route, you can pass `strict: false` instead of a `from` option. This will not only silence the runtime error, but will also give you relaxed, but accurate types for the potential hook you are calling. A good example of this is calling `useSearch` from a shared component:
+如果你正在渲染一個跨多個路由共用的元件，或者你正在渲染一個不在路由內的元件，你可以傳遞 `strict: false` 而不是 `from` 選項。這不僅會消除執行時期錯誤，還會為你正在呼叫的潛在 hook 提供寬鬆但準確的型別。一個很好的例子是從共用元件呼叫 `useSearch`：
 
 ```tsx
 function MyComponent() {
@@ -85,13 +85,13 @@ function MyComponent() {
 }
 ```
 
-In this case, the `search` variable will be typed as a union of all possible search params from all routes in the router.
+在這種情況下，`search` 變數將被型別化為路由器中所有路由的所有可能搜尋參數的聯合。
 
-## Router Context
+## 路由器上下文
 
-Router context is so extremely useful as it's the ultimate hierarchical dependency injection. You can supply context to the router and to each and every route it renders. As you build up this context, TanStack Router will merge it down with the hierarchy of routes, so that each route has access to the context of all of its parents.
+路由器上下文非常有用，因為它是終極的階層式依賴注入。你可以向路由器以及它渲染的每一個路由提供上下文。當你建立這個上下文時，TanStack Router 會將它與路由階層向下合併，使每個路由都能存取其所有父路由的上下文。
 
-The `createRootRouteWithContext` factory creates a new router with the instantiated type, which then creates a requirement for you to fulfill the same type contract to your router, and will also ensure that your context is properly typed throughout the entire route tree.
+`createRootRouteWithContext` 工廠會建立一個具有實例化型別的新路由器，這會要求你向路由器履行相同的型別契約，並且還會確保你的上下文在整個路由樹中都被正確地型別化。
 
 ```tsx
 const rootRoute = createRootRouteWithContext<{ whateverYouWant: true }>()({
@@ -99,25 +99,25 @@ const rootRoute = createRootRouteWithContext<{ whateverYouWant: true }>()({
 })
 
 const routeTree = rootRoute.addChildren([
-  // ... all child routes will have access to `whateverYouWant` in their context
+  // ... 所有子路由都可以在其上下文中存取 `whateverYouWant`
 ])
 
 const router = createRouter({
   routeTree,
   context: {
-    // This will be required to be passed now
+    // 現在需要傳遞這個
     whateverYouWant: true,
   },
 })
 ```
 
-## Performance Recommendations
+## 效能建議
 
-As your application scales, TypeScript check times will naturally increase. There are a few things to keep in mind when your application scales to keep your TS check times down.
+隨著應用程式規模的擴大，TypeScript 檢查時間自然會增加。當你的應用程式規模擴大時，有一些事情要記住，以降低 TS 檢查時間。
 
-### Only infer types you need
+### 只推論你需要的型別
 
-A great pattern with client side data caches (TanStack Query, etc.) is to prefetch data. For example with TanStack Query you might have a route which calls `queryClient.ensureQueryData` in a `loader`.
+客戶端資料快取（TanStack Query 等）的一個很好的模式是預先載入資料。例如，使用 TanStack Query，你可能有一個在 `loader` 中呼叫 `queryClient.ensureQueryData` 的路由。
 
 ```tsx
 export const Route = createFileRoute('/posts/$postId/deep')({
@@ -134,7 +134,7 @@ function PostDeepComponent() {
 }
 ```
 
-This may look fine and for small route trees and you may not notice any TS performance issues. However in this case TS has to infer the loader's return type, despite it never being used in your route. If the loader data is a complex type with many routes that prefetch in this manner, it can slow down editor performance. In this case, the change is quite simple and let typescript infer Promise<void>.
+這看起來可能沒問題，對於小型路由樹，你可能不會注意到任何 TS 效能問題。然而在這種情況下，TS 必須推論載入器的回傳型別，儘管它從未在你的路由中使用過。如果載入器資料是一個複雜的型別，並且有許多以這種方式預先載入的路由，它可能會降低編輯器效能。在這種情況下，改變非常簡單，讓 TypeScript 推論 Promise<void>。
 
 ```tsx
 export const Route = createFileRoute('/posts/$postId/deep')({
@@ -152,47 +152,47 @@ function PostDeepComponent() {
 }
 ```
 
-This way the loader data is never inferred and it moves the inference out of the route tree to the first time you use `useSuspenseQuery`.
+這樣載入器資料就永遠不會被推論，它將推論移出路由樹，到你第一次使用 `useSuspenseQuery` 時。
 
-### Narrow to relevant routes as much as you possibly can
+### 盡可能縮小到相關路由
 
-Consider the following usage of `Link`
+考慮以下 `Link` 的使用方式：
 
 ```tsx
 <Link to=".." search={{ page: 0 }} />
 <Link to="." search={{ page: 0 }} />
 ```
 
-**These examples are bad for TS performance**. That's because `search` resolves to a union of all `search` params for all routes and TS has to check whatever you pass to the `search` prop against this potentially big union. As your application grows, this check time will increase linearly to number of routes and search params. We have done our best to optimize for this case (TypeScript will typically do this work once and cache it) but the initial check against this large union is expensive. This also applies to `params` and other API's such as `useSearch`, `useParams`, `useNavigate` etc.
+**這些範例對 TS 效能不利**。這是因為 `search` 解析為所有路由的所有 `search` 參數的聯合，而 TS 必須檢查你傳遞給 `search` 屬性的任何內容是否符合這個可能很大的聯合。隨著應用程式的增長，這個檢查時間將與路由數量和搜尋參數的數量成線性增長。我們已經盡力為這種情況進行優化（TypeScript 通常會執行一次這項工作並快取它），但針對這個大型聯合的初始檢查是昂貴的。這也適用於 `params` 和其他 API，如 `useSearch`、`useParams`、`useNavigate` 等。
 
-Instead you should try to narrow to relevant routes with `from` or `to`.
+相反，你應該嘗試使用 `from` 或 `to` 縮小到相關路由。
 
 ```tsx
 <Link from={Route.fullPath} to=".." search={{page: 0}} />
 <Link from="/posts" to=".." search={{page: 0}} />
 ```
 
-Remember you can always pass a union to `to` or `from` to narrow the routes you're interested in.
+請記住，你總是可以將聯合傳遞給 `to` 或 `from` 來縮小你感興趣的路由。
 
 ```tsx
 const from: '/posts/$postId/deep' | '/posts/' = '/posts/'
 <Link from={from} to='..' />
 ```
 
-You can also pass branches to `from` to only resolve `search` or `params` to be from any descendants of that branch:
+你也可以將分支傳遞給 `from`，以僅將 `search` 或 `params` 解析為來自該分支的任何後代：
 
 ```tsx
 const from = '/posts'
 <Link from={from} to='..' />
 ```
 
-`/posts` could be a branch with many descendants which share the same `search` or `params`
+`/posts` 可以是一個具有許多後代的分支，這些後代共用相同的 `search` 或 `params`。
 
-### Consider using the object syntax of `addChildren`
+### 考慮使用 `addChildren` 的物件語法
 
-It's typical of routes to have `params` `search`, `loaders` or `context` that can even reference external dependencies which are also heavy on TS inference. For such applications, using objects for creating the route tree can be more performant than tuples.
+路由通常具有 `params`、`search`、`loaders` 或 `context`，甚至可以引用外部依賴項，這些依賴項在 TS 推論上也很繁重。對於這樣的應用程式，使用物件建立路由樹可能比元組更有效能。
 
-`createChildren` also can accept an object. For large route trees with complex routes and external libraries, objects can be much faster for TS to type check as opposed to large tuples. The performance gains depend on your project, what external dependencies you have and how the types for those libraries are written
+`createChildren` 也可以接受物件。對於具有複雜路由和外部函式庫的大型路由樹，物件可以比大型元組更快地進行 TS 型別檢查。效能提升取決於你的專案、你擁有的外部依賴項以及這些函式庫的型別的撰寫方式。
 
 ```tsx
 const routeTree = rootRoute.addChildren({
@@ -201,11 +201,11 @@ const routeTree = rootRoute.addChildren({
 })
 ```
 
-Note this syntax is more verbose but has better TS performance. With file based routing, the route tree is generated for you so a verbose route tree is not a concern
+請注意，這種語法更冗長，但具有更好的 TS 效能。使用檔案式路由時，路由樹會為你生成，因此冗長的路由樹不是問題。
 
-### Avoid internal types without narrowing
+### 避免在未縮小的情況下使用內部型別
 
-It's common you might want to re-use types exposed. For example you might be tempted to use `LinkProps` like so
+你可能想要重複使用公開的型別，這很常見。例如，你可能會想像這樣使用 `LinkProps`：
 
 ```tsx
 const props: LinkProps = {
@@ -217,9 +217,9 @@ return (
 )
 ```
 
-**This is VERY bad for TS Performance**. The problem here is `LinkProps` has no type arguments and is therefore an extremely large type. It includes `search` which is a union of all `search` params, it contains `params` which is a union of all `params`. When merging this object with `Link` it will do a structural comparison of this huge type.
+**這對 TS 效能非常不利**。這裡的問題是 `LinkProps` 沒有型別參數，因此是一個極大的型別。它包含 `search`，這是所有 `search` 參數的聯合，它包含 `params`，這是所有 `params` 的聯合。當將這個物件與 `Link` 合併時，它將對這個巨大的型別進行結構比較。
 
-Instead you can use `as const satisfies` to infer a precise type and not `LinkProps` directly to avoid the huge check
+相反，你可以使用 `as const satisfies` 來推論精確的型別，而不是直接使用 `LinkProps` 以避免巨大的檢查：
 
 ```tsx
 const props = {
@@ -231,7 +231,7 @@ return (
 )
 ```
 
-As `props` is not of type `LinkProps` and therefore this check is cheaper because the type is much more precise. You can also improve type checking further by narrowing `LinkProps`
+由於 `props` 不是 `LinkProps` 型別，因此這個檢查更便宜，因為型別更精確。你還可以透過縮小 `LinkProps` 來進一步改善型別檢查：
 
 ```tsx
 const props = {
@@ -243,9 +243,9 @@ return (
 )
 ```
 
-This is even faster as we're checking against the narrowed `LinkProps` type.
+這更快，因為我們正在檢查縮小的 `LinkProps` 型別。
 
-You can also use this to narrow the type of `LinkProps` to a specific type to be used as a prop or parameter to a function
+你也可以使用這個來縮小 `LinkProps` 的型別，以作為函式的屬性或參數：
 
 ```tsx
 export const myLinkProps = [
@@ -265,9 +265,9 @@ const MyComponent = (props: { linkProps: MyLinkProps }) => {
 }
 ```
 
-This is faster than using `LinkProps` directly in a component because `MyLinkProps` is a much more precise type
+這比在元件中直接使用 `LinkProps` 更快，因為 `MyLinkProps` 是一個更精確的型別。
 
-Another solution is not to use `LinkProps` and to provide inversion of control to render a `Link` component narrowed to a specific route. Render props are a good method of inverting control to the user of a component
+另一個解決方案是不使用 `LinkProps`，而是提供控制反轉來渲染一個縮小到特定路由的 `Link` 元件。渲染屬性是一種很好的方法，可以將控制反轉給元件的使用者：
 
 ```tsx
 export interface MyComponentProps {
@@ -283,5 +283,4 @@ const Page = () => {
 }
 ```
 
-This particular example is very fast as we've inverted control of where we're navigating to the user of the component. The `Link` is narrowed to the exact route
-we want to navigate to
+這個特定的範例非常快，因為我們已經將導航位置的控制反轉給了元件的使用者。`Link` 被縮小到我們想要導航到的確切路由。

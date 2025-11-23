@@ -1,44 +1,44 @@
 ---
 id: catchBoundaryComponent
-title: CatchBoundary component
+title: CatchBoundary 元件
 ---
 
-The `CatchBoundary` component is a component that catches errors thrown by its children, renders an error component and optionally calls the `onCatch` callback. It also accepts a `getResetKey` function that can be used to declaratively reset the component's state when the key changes.
+`CatchBoundary` 元件是一個捕獲其子元件拋出的錯誤、渲染錯誤元件並可選擇性地呼叫 `onCatch` 回呼的元件。它還接受一個 `getResetKey` 函式，可用於在鍵變更時以宣告方式重置元件的狀態。
 
-## CatchBoundary props
+## CatchBoundary 屬性
 
-The `CatchBoundary` component accepts the following props:
+`CatchBoundary` 元件接受以下屬性：
 
-### `props.getResetKey` prop
+### `props.getResetKey` 屬性
 
-- Type: `() => string`
-- Required
-- A function that returns a string that will be used to reset the component's state when the key changes.
+- 型別：`() => string`
+- 必要的
+- 一個返回字串的函式，當鍵變更時將用於重置元件的狀態。
 
-### `props.children` prop
+### `props.children` 屬性
 
-- Type: `React.ReactNode`
-- Required
-- The component's children to render when there is no error
+- 型別：`React.ReactNode`
+- 必要的
+- 當沒有錯誤時要渲染的元件子元素
 
-### `props.errorComponent` prop
+### `props.errorComponent` 屬性
 
-- Type: `React.ReactNode`
-- Optional - [`default: ErrorComponent`](../errorComponentComponent.md)
-- The component to render when there is an error.
+- 型別：`React.ReactNode`
+- 可選的 - [`預設：ErrorComponent`](../errorComponentComponent.md)
+- 當發生錯誤時要渲染的元件。
 
-### `props.onCatch` prop
+### `props.onCatch` 屬性
 
-- Type: `(error: any) => void`
-- Optional
-- A callback that will be called with the error that was thrown by the component's children.
+- 型別：`(error: any) => void`
+- 可選的
+- 一個回呼，將使用元件子元素拋出的錯誤來呼叫。
 
-## CatchBoundary returns
+## CatchBoundary 回傳值
 
-- Returns the component's children if there is no error.
-- Returns the `errorComponent` if there is an error.
+- 如果沒有錯誤，則返回元件的子元素。
+- 如果有錯誤，則返回 `errorComponent`。
 
-## Examples
+## 範例
 
 ```tsx
 import { CatchBoundary } from '@tanstack/react-router'

@@ -1,93 +1,93 @@
 ---
 id: RouterType
-title: Router type
+title: Router 型別
 ---
 
-The `Router` type is used to describe a router instance.
+`Router` 型別用於描述路由器實例。
 
-## `Router` properties and methods
+## `Router` 屬性和方法
 
-An instance of the `Router` has the following properties and methods:
+`Router` 實例具有以下屬性和方法：
 
-### `.update` method
+### `.update` 方法
 
-- Type: `(newOptions: RouterOptions) => void`
-- Updates the router instance with new options.
+- 型別：`(newOptions: RouterOptions) => void`
+- 使用新選項更新路由器實例。
 
-### `state` property
+### `state` 屬性
 
-- Type: [`RouterState`](../RouterStateType.md)
-- The current state of the router.
+- 型別：[`RouterState`](../RouterStateType.md)
+- 路由器的當前狀態。
 
-> ⚠️⚠️⚠️ **`router.state` is always up to date, but NOT REACTIVE. If you use `router.state` in a component, the component will not re-render when the router state changes. To get a reactive version of the router state, use the [`useRouterState`](../useRouterStateHook.md) hook.**
+> ⚠️⚠️⚠️ **`router.state` 始終是最新的，但不是響應式的。如果你在元件中使用 `router.state`，當路由器狀態變更時，元件不會重新渲染。要獲取路由器狀態的響應式版本，請使用 [`useRouterState`](../useRouterStateHook.md) Hook。**
 
-### `.subscribe` method
+### `.subscribe` 方法
 
-- Type: `(eventType: TType, fn: ListenerFn<RouterEvents[TType]>) => (event: RouterEvent) => void`
-- Subscribes to a [`RouterEvent`](../RouterEventsType.md).
-- Returns a function that can be used to unsubscribe from the event.
-- The callback provided to the returned function will be called with the event that was emitted.
+- 型別：`(eventType: TType, fn: ListenerFn<RouterEvents[TType]>) => (event: RouterEvent) => void`
+- 訂閱 [`RouterEvent`](../RouterEventsType.md)。
+- 返回一個可用於取消訂閱事件的函式。
+- 提供給返回函式的回呼將使用發出的事件來呼叫。
 
-### `.matchRoutes` method
+### `.matchRoutes` 方法
 
-- Type: `(pathname: string, locationSearch?: Record<string, any>, opts?: { throwOnError?: boolean; }) => RouteMatch[]`
-- Matches a pathname and search params against the router's route tree and returns an array of route matches.
-- If `opts.throwOnError` is `true`, any errors that occur during the matching process will be thrown (in addition to being returned in the route match's `error` property).
+- 型別：`(pathname: string, locationSearch?: Record<string, any>, opts?: { throwOnError?: boolean; }) => RouteMatch[]`
+- 將路徑名稱和搜尋參數與路由器的路由樹進行匹配，並返回路由匹配陣列。
+- 如果 `opts.throwOnError` 為 `true`，在匹配過程中發生的任何錯誤都將被拋出（除了在路由匹配的 `error` 屬性中返回之外）。
 
-### `.cancelMatch` method
+### `.cancelMatch` 方法
 
-- Type: `(matchId: string) => void`
-- Cancels a route match that is currently pending by calling `match.abortController.abort()`.
+- 型別：`(matchId: string) => void`
+- 透過呼叫 `match.abortController.abort()` 取消當前待處理的路由匹配。
 
-### `.cancelMatches` method
+### `.cancelMatches` 方法
 
-- Type: `() => void`
-- Cancels all route matches that are currently pending by calling `match.abortController.abort()` on each one.
+- 型別：`() => void`
+- 透過對每個路由匹配呼叫 `match.abortController.abort()` 來取消所有當前待處理的路由匹配。
 
-### `.buildLocation` method
+### `.buildLocation` 方法
 
-Builds a new parsed location object that can be used later to navigate to a new location.
+建構一個新的已解析位置物件，可以稍後用於導航到新位置。
 
-- Type: `(opts: BuildNextOptions) => ParsedLocation`
-- Properties
+- 型別：`(opts: BuildNextOptions) => ParsedLocation`
+- 屬性
   - `from`
-    - Type: `string`
-    - Optional
-    - The path to navigate from. If not provided, the current path will be used.
+    - 型別：`string`
+    - 可選的
+    - 要從中導航的路徑。如果未提供，將使用當前路徑。
   - `to`
-    - Type: `string | number | null`
-    - Optional
-    - The path to navigate to. If `null`, the current path will be used.
+    - 型別：`string | number | null`
+    - 可選的
+    - 要導航到的路徑。如果為 `null`，將使用當前路徑。
   - `params`
-    - Type: `true | Updater<unknown>`
-    - Optional
-    - If `true`, the current params will be used. If a function is provided, it will be called with the current params and the return value will be used.
+    - 型別：`true | Updater<unknown>`
+    - 可選的
+    - 如果為 `true`，將使用當前參數。如果提供函式，將使用當前參數呼叫該函式，並使用回傳值。
   - `search`
-    - Type: `true | Updater<unknown>`
-    - Optional
-    - If `true`, the current search params will be used. If a function is provided, it will be called with the current search params and the return value will be used.
+    - 型別：`true | Updater<unknown>`
+    - 可選的
+    - 如果為 `true`，將使用當前搜尋參數。如果提供函式，將使用當前搜尋參數呼叫該函式，並使用回傳值。
   - `hash`
-    - Type: `true | Updater<string>`
-    - Optional
-    - If `true`, the current hash will be used. If a function is provided, it will be called with the current hash and the return value will be used.
+    - 型別：`true | Updater<string>`
+    - 可選的
+    - 如果為 `true`，將使用當前雜湊。如果提供函式，將使用當前雜湊呼叫該函式，並使用回傳值。
   - `state`
-    - Type: `true | NonNullableUpdater<ParsedHistoryState, HistoryState>`
-    - Optional
-    - If `true`, the current state will be used. If a function is provided, it will be called with the current state and the return value will be used.
+    - 型別：`true | NonNullableUpdater<ParsedHistoryState, HistoryState>`
+    - 可選的
+    - 如果為 `true`，將使用當前狀態。如果提供函式，將使用當前狀態呼叫該函式，並使用回傳值。
   - `mask`
-    - Type: `object`
-    - Optional
-    - Contains all of the same BuildNextOptions, with the addition of `unmaskOnReload`.
+    - 型別：`object`
+    - 可選的
+    - 包含所有相同的 BuildNextOptions，另外還有 `unmaskOnReload`。
     - `unmaskOnReload`
-      - Type: `boolean`
-      - Optional
-      - If `true`, the route mask will be removed when the page is reloaded. This can be overridden on a per-navigation basis by setting the `unmaskOnReload` option in the `Navigate` options.
+      - 型別：`boolean`
+      - 可選的
+      - 如果為 `true`，重新載入頁面時將移除路由遮罩。這可以透過在 `Navigate` 選項中設定 `unmaskOnReload` 選項來逐個導航覆寫。
 
-### `.commitLocation` method
+### `.commitLocation` 方法
 
-Commits a new location object to the browser history.
+將新的位置物件提交到瀏覽器歷史記錄。
 
-- Type
+- 型別
   ```tsx
   type commitLocation = (
     location: ParsedLocation & {
@@ -98,127 +98,127 @@ Commits a new location object to the browser history.
     },
   ) => Promise<void>
   ```
-- Properties
+- 屬性
   - `location`
-    - Type: [`ParsedLocation`](../ParsedLocationType.md)
-    - Required
-    - The location to commit to the browser history.
+    - 型別：[`ParsedLocation`](../ParsedLocationType.md)
+    - 必要的
+    - 要提交到瀏覽器歷史記錄的位置。
   - `replace`
-    - Type: `boolean`
-    - Optional
-    - Defaults to `false`.
-    - If `true`, the location will be committed to the browser history using `history.replace` instead of `history.push`.
+    - 型別：`boolean`
+    - 可選的
+    - 預設為 `false`。
+    - 如果為 `true`，將使用 `history.replace` 而不是 `history.push` 將位置提交到瀏覽器歷史記錄。
   - `resetScroll`
-    - Type: `boolean`
-    - Optional
-    - Defaults to `true` so that the scroll position will be reset to 0,0 after the location is committed to the browser history.
-    - If `false`, the scroll position will not be reset to 0,0 after the location is committed to history.
+    - 型別：`boolean`
+    - 可選的
+    - 預設為 `true`，以便在將位置提交到瀏覽器歷史記錄後將捲軸位置重置為 0,0。
+    - 如果為 `false`，將位置提交到歷史記錄後不會將捲軸位置重置為 0,0。
   - `hashScrollIntoView`
-    - Type: `boolean | ScrollIntoViewOptions`
-    - Optional
-    - Defaults to `true` so the element with an id matching the hash will be scrolled into view after the location is committed to history.
-    - If `false`, the element with an id matching the hash will not be scrolled into view after the location is committed to history.
-    - If an object is provided, it will be passed to the `scrollIntoView` method as options.
-    - See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView) for more information on `ScrollIntoViewOptions`.
+    - 型別：`boolean | ScrollIntoViewOptions`
+    - 可選的
+    - 預設為 `true`，以便在將位置提交到歷史記錄後，將 ID 與雜湊匹配的元素捲動到視圖中。
+    - 如果為 `false`，將位置提交到歷史記錄後，不會將 ID 與雜湊匹配的元素捲動到視圖中。
+    - 如果提供物件，它將作為選項傳遞給 `scrollIntoView` 方法。
+    - 更多有關 `ScrollIntoViewOptions` 的資訊，請參閱 [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView)。
   - `ignoreBlocker`
-    - Type: `boolean`
-    - Optional
-    - Defaults to `false`.
-    - If `true`, navigation will ignore any blockers that might prevent it.
+    - 型別：`boolean`
+    - 可選的
+    - 預設為 `false`。
+    - 如果為 `true`，導航將忽略任何可能阻止它的攔截器。
 
-### `.navigate` method
+### `.navigate` 方法
 
-Navigates to a new location.
+導航到新位置。
 
-- Type
+- 型別
   ```tsx
   type navigate = (options: NavigateOptions) => Promise<void>
   ```
 
-### `.invalidate` method
+### `.invalidate` 方法
 
-Invalidates route matches by forcing their `beforeLoad` and `load` functions to be called again.
+透過強制再次呼叫它們的 `beforeLoad` 和 `load` 函式來使路由匹配失效。
 
-- Type: `(opts?: {filter?: (d: MakeRouteMatchUnion<TRouter>) => boolean, sync?: boolean, forcePending?: boolean }) => Promise<void>`
-- This is useful any time your loader data might be out of date or stale. For example, if you have a route that displays a list of posts, and you have a loader function that fetches the list of posts from an API, you might want to invalidate the route matches for that route any time a new post is created so that the list of posts is always up-to-date.
-- if `filter` is not supplied, all matches will be invalidated
-- if `filter` is supplied, only matches for which `filter` returns `true` will be invalidated.
-- if `sync` is true, the promise returned by this function will only resolve once all loaders have finished.
-- if `forcePending` is true, the invalidated matches will be put into `'pending'` state regardless whether they are in `'error'` state or not.
-- You might also want to invalidate the Router if you imperatively `reset` the router's `CatchBoundary` to trigger loaders again.
+- 型別：`(opts?: {filter?: (d: MakeRouteMatchUnion<TRouter>) => boolean, sync?: boolean, forcePending?: boolean }) => Promise<void>`
+- 每當你的載入器資料可能過期或陳舊時，這都很有用。例如，如果你有一個顯示文章列表的路由，並且你有一個從 API 取得文章列表的載入器函式，你可能希望在建立新文章時使該路由的路由匹配失效，以便文章列表始終保持最新。
+- 如果未提供 `filter`，所有匹配都將失效
+- 如果提供了 `filter`，只有 `filter` 返回 `true` 的匹配才會失效。
+- 如果 `sync` 為 true，此函式返回的 Promise 將僅在所有載入器完成後解析。
+- 如果 `forcePending` 為 true，失效的匹配將被置於 `'pending'` 狀態，無論它們是否處於 `'error'` 狀態。
+- 如果你強制 `reset` 路由器的 `CatchBoundary` 以再次觸發載入器，你可能還想使路由器失效。
 
-### `.clearCache` method
+### `.clearCache` 方法
 
-Remove cached route matches.
+移除快取的路由匹配。
 
-- Type: `(opts?: {filter?: (d: MakeRouteMatchUnion<TRouter>) => boolean}) => void`
-- if `filter` is not supplied, all cached matches will be removed
-- if `filter` is supplied, only matches for which `filter` returns `true` will be removed.
+- 型別：`(opts?: {filter?: (d: MakeRouteMatchUnion<TRouter>) => boolean}) => void`
+- 如果未提供 `filter`，所有快取的匹配都將被移除
+- 如果提供了 `filter`，只有 `filter` 返回 `true` 的匹配才會被移除。
 
-### `.load` method
+### `.load` 方法
 
-Loads all of the currently matched route matches and resolves when they are all loaded and ready to be rendered.
+載入所有當前匹配的路由匹配，並在它們全部載入並準備好渲染時解析。
 
-> ⚠️⚠️⚠️ **`router.load()` respects `route.staleTime` and will not forcefully reload a route match if it is still fresh. If you need to forcefully reload a route match, use `router.invalidate()` instead.**
+> ⚠️⚠️⚠️ **`router.load()` 遵守 `route.staleTime`，如果路由匹配仍然是新的，則不會強制重新載入。如果你需要強制重新載入路由匹配，請改用 `router.invalidate()`。**
 
-- Type: `(opts?: {sync?: boolean}) => Promise<void>`
-- if `sync` is true, the promise returned by this function will only resolve once all loaders have finished.
-- The most common use case for this method is to call it when doing SSR to ensure that all of the critical data for the current route is loaded before attempting to stream or render the application to the client.
+- 型別：`(opts?: {sync?: boolean}) => Promise<void>`
+- 如果 `sync` 為 true，此函式返回的 Promise 將僅在所有載入器完成後解析。
+- 此方法最常見的使用情況是在執行 SSR 時呼叫它，以確保在嘗試將應用程式串流或渲染給客戶端之前，載入當前路由的所有關鍵資料。
 
-### `.preloadRoute` method
+### `.preloadRoute` 方法
 
-Preloads all of the matches that match the provided `NavigateOptions`.
+預載入與提供的 `NavigateOptions` 匹配的所有匹配。
 
-> ⚠️⚠️⚠️ **Preloaded route matches are not stored long-term in the router state. They are only stored until the next attempted navigation action.**
+> ⚠️⚠️⚠️ **預載入的路由匹配不會長期儲存在路由器狀態中。它們只儲存到下一次嘗試的導航動作。**
 
-- Type: `(opts?: NavigateOptions) => Promise<RouteMatch[]>`
-- Properties
+- 型別：`(opts?: NavigateOptions) => Promise<RouteMatch[]>`
+- 屬性
   - `opts`
-    - Type: `NavigateOptions`
-    - Optional, defaults to the current location.
-    - The options that will be used to determine which route matches to preload.
-- Returns
-  - A promise that resolves with an array of all of the route matches that were preloaded.
+    - 型別：`NavigateOptions`
+    - 可選的，預設為當前位置。
+    - 將用於確定要預載入哪些路由匹配的選項。
+- 回傳值
+  - 一個 Promise，解析為所有已預載入的路由匹配陣列。
 
-### `.loadRouteChunk` method
+### `.loadRouteChunk` 方法
 
-Loads the JS chunk of the route.
+載入路由的 JS 程式碼塊。
 
-- Type: `(route: AnyRoute) => Promise<void>`
+- 型別：`(route: AnyRoute) => Promise<void>`
 
-### `.matchRoute` method
+### `.matchRoute` 方法
 
-Matches a pathname and search params against the router's route tree and returns a route match's params or false if no match was found.
+將路徑名稱和搜尋參數與路由器的路由樹進行匹配，如果找到匹配則返回路由匹配的參數，否則返回 false。
 
-- Type: `(dest: ToOptions, matchOpts?: MatchRouteOptions) => RouteMatch['params'] | false`
-- Properties
+- 型別：`(dest: ToOptions, matchOpts?: MatchRouteOptions) => RouteMatch['params'] | false`
+- 屬性
   - `dest`
-    - Type: `ToOptions`
-    - Required
-    - The destination to match against.
+    - 型別：`ToOptions`
+    - 必要的
+    - 要匹配的目標。
   - `matchOpts`
-    - Type: `MatchRouteOptions`
-    - Optional
-    - Options that will be used to match the destination.
-- Returns
-  - A route match's params if a match was found.
-  - `false` if no match was found.
+    - 型別：`MatchRouteOptions`
+    - 可選的
+    - 將用於匹配目標的選項。
+- 回傳值
+  - 如果找到匹配，則返回路由匹配的參數。
+  - 如果未找到匹配，則返回 `false`。
 
-### `.dehydrate` method
+### `.dehydrate` 方法
 
-Dehydrates the router's critical state into a serializable object that can be sent to the client in an initial request.
+將路由器的關鍵狀態脫水為可序列化的物件，可以在初始請求中發送給客戶端。
 
-- Type: `() => DehydratedRouter`
-- Returns
-  - A serializable object that contains the router's critical state.
+- 型別：`() => DehydratedRouter`
+- 回傳值
+  - 包含路由器關鍵狀態的可序列化物件。
 
-### `.hydrate` method
+### `.hydrate` 方法
 
-Hydrates the router's critical state from a serializable object that was sent from the server in an initial request.
+從伺服器在初始請求中發送的可序列化物件中水合路由器的關鍵狀態。
 
-- Type: `(dehydrated: DehydratedRouter) => void`
-- Properties
+- 型別：`(dehydrated: DehydratedRouter) => void`
+- 屬性
   - `dehydrated`
-    - Type: `DehydratedRouter`
-    - Required
-    - The dehydrated router state that was sent from the server.
+    - 型別：`DehydratedRouter`
+    - 必要的
+    - 從伺服器發送的脫水路由器狀態。

@@ -1,84 +1,84 @@
 ---
-title: Not Found Errors
+title: 找不到頁面的錯誤處理
 ---
 
-> ⚠️ This page covers the newer `notFound` function and `notFoundComponent` API for handling not found errors. The `NotFoundRoute` route is deprecated and will be removed in a future release. See [Migrating from `NotFoundRoute`](#migrating-from-notfoundroute) for more information.
+> ⚠️ 本頁介紹較新的 `notFound` 函式和 `notFoundComponent` API 來處理找不到頁面的錯誤。`NotFoundRoute` 路由已被棄用，並將在未來版本中移除。更多資訊請參閱[從 `NotFoundRoute` 遷移](#migrating-from-notfoundroute)。
 
-## Overview
+## 概述
 
-There are 2 uses for not-found errors in TanStack Router:
+在 TanStack Router 中，找不到頁面的錯誤有兩種用途：
 
-- **Non-matching route paths**: When a path does not match any known route matching pattern **OR** when it partially matches a route, but with extra path segments
-  - The **router** will automatically throw a not-found error when a path does not match any known route matching pattern
-  - If the router's `notFoundMode` is set to `fuzzy`, the nearest parent route with a `notFoundComponent` will handle the error. If the router's `notFoundMode` is set to `root`, the root route will handle the error.
-  - Examples:
-    - Attempting to access `/users` when there is no `/users` route
-    - Attempting to access `/posts/1/edit` when the route tree only handles `/posts/$postId`
-- **Missing resources**: When a resource cannot be found, such as a post with a given ID or any asynchronous data that is not available or does not exist
-  - **You, the developer** must throw a not-found error when a resource cannot be found. This can be done in the `beforeLoad` or `loader` functions using the `notFound` utility.
-  - Will be handled by the nearest parent route with a `notFoundComponent` (when `notFound` is called within `loader`) or the root route.
-  - Examples:
-    - Attempting to access `/posts/1` when the post with ID 1 does not exist
-    - Attempting to access `/docs/path/to/document` when the document does not exist
+- **不符合的路由路徑**：當路徑不符合任何已知的路由匹配模式**或**部分符合路由但帶有額外的路徑段時
+  - 當路徑不符合任何已知的路由匹配模式時，**router** 會自動拋出找不到頁面的錯誤
+  - 如果 router 的 `notFoundMode` 設定為 `fuzzy`，則最近的具有 `notFoundComponent` 的父路由將處理該錯誤。如果 router 的 `notFoundMode` 設定為 `root`，則根路由將處理該錯誤。
+  - 範例：
+    - 嘗試存取 `/users` 但不存在 `/users` 路由
+    - 嘗試存取 `/posts/1/edit` 但路由樹只處理 `/posts/$postId`
+- **缺少資源**：當找不到資源時，例如具有指定 ID 的文章或任何不可用或不存在的非同步資料
+  - **您，也就是開發者**必須在找不到資源時拋出找不到頁面的錯誤。這可以在 `beforeLoad` 或 `loader` 函式中使用 `notFound` 工具來完成。
+  - 將由最近的具有 `notFoundComponent` 的父路由（當在 `loader` 中呼叫 `notFound` 時）或根路由處理。
+  - 範例：
+    - 嘗試存取 `/posts/1` 但 ID 為 1 的文章不存在
+    - 嘗試存取 `/docs/path/to/document` 但文件不存在
 
-Under the hood, both of these cases are implemented using the same `notFound` function and `notFoundComponent` API.
+在底層實作中，這兩種情況都是使用相同的 `notFound` 函式和 `notFoundComponent` API 來實現的。
 
-## The `notFoundMode` option
+## `notFoundMode` 選項
 
-When TanStack Router encounters a **pathname** that doesn't match any known route pattern **OR** partially matches a route pattern but with extra trailing pathname segments, it will automatically throw a not-found error.
+當 TanStack Router 遇到不符合任何已知路由模式**或**部分符合路由模式但帶有額外尾隨路徑段的**路徑名稱**時，它會自動拋出找不到頁面的錯誤。
 
-Depending on the `notFoundMode` option, the router will handle these automatic errors differently::
+根據 `notFoundMode` 選項，router 將以不同方式處理這些自動錯誤：
 
-- ["fuzzy" mode](#notfoundmode-fuzzy) (default): The router will intelligently find the closest matching suitable route and display the `notFoundComponent`.
-- ["root" mode](#notfoundmode-root): All not-found errors will be handled by the root route's `notFoundComponent`, regardless of the nearest matching route.
+- ["fuzzy" 模式](#notfoundmode-fuzzy)（預設）：router 會智能地找到最接近的適合路由並顯示 `notFoundComponent`。
+- ["root" 模式](#notfoundmode-root)：所有找不到頁面的錯誤都將由根路由的 `notFoundComponent` 處理，無論最近的匹配路由為何。
 
 ### `notFoundMode: 'fuzzy'`
 
-By default, the router's `notFoundMode` is set to `fuzzy`, which indicates that if a pathname doesn't match any known route, the router will attempt to use the closest matching route with children/(an outlet) and a configured not found component.
+預設情況下，router 的 `notFoundMode` 設定為 `fuzzy`，這表示如果路徑名稱不符合任何已知路由，router 將嘗試使用最接近的具有子路由（或 outlet）和已設定找不到頁面元件的匹配路由。
 
-> **❓ Why is this the default?** Fuzzy matching to preserve as much parent layout as possible for the user gives them more context to navigate to a useful location based on where they thought they would arrive.
+> **❓ 為什麼這是預設設定？** 模糊匹配可以盡可能保留父層級的佈局給使用者，讓他們根據原本預期到達的位置獲得更多上下文，以便導航到有用的位置。
 
-The nearest suitable route is found using the following criteria:
+使用以下標準來找到最近的適合路由：
 
-- The route must have children and therefore an `Outlet` to render the `notFoundComponent`
-- The route must have a `notFoundComponent` configured or the router must have a `defaultNotFoundComponent` configured
+- 路由必須有子路由，因此有 `Outlet` 來渲染 `notFoundComponent`
+- 路由必須設定了 `notFoundComponent`，或 router 必須設定了 `defaultNotFoundComponent`
 
-For example, consider the following route tree:
+例如，考慮以下路由樹：
 
-- `__root__` (has a `notFoundComponent` configured)
-  - `posts` (has a `notFoundComponent` configured)
-    - `$postId` (has a `notFoundComponent` configured)
+- `__root__`（已設定 `notFoundComponent`）
+  - `posts`（已設定 `notFoundComponent`）
+    - `$postId`（已設定 `notFoundComponent`）
 
-If provided the path of `/posts/1/edit`, the following component structure will be rendered:
+如果提供路徑 `/posts/1/edit`，將會渲染以下元件結構：
 
 - `<Root>`
   - `<Posts>`
     - `<Posts.notFoundComponent>`
 
-The `notFoundComponent` of the `posts` route will be rendered because it is the **nearest suitable parent route with children (and therefore an outlet) and a `notFoundComponent` configured**.
+`posts` 路由的 `notFoundComponent` 將被渲染，因為它是**最近的具有子路由（因此有 outlet）和已設定 `notFoundComponent` 的適合父路由**。
 
 ### `notFoundMode: 'root'`
 
-When `notFoundMode` is set to `root`, all not-found errors will be handled by the root route's `notFoundComponent` instead of bubbling up from the nearest fuzzy-matched route.
+當 `notFoundMode` 設定為 `root` 時，所有找不到頁面的錯誤都將由根路由的 `notFoundComponent` 處理，而不是從最近的模糊匹配路由向上冒泡。
 
-For example, consider the following route tree:
+例如，考慮以下路由樹：
 
-- `__root__` (has a `notFoundComponent` configured)
-  - `posts` (has a `notFoundComponent` configured)
-    - `$postId` (has a `notFoundComponent` configured)
+- `__root__`（已設定 `notFoundComponent`）
+  - `posts`（已設定 `notFoundComponent`）
+    - `$postId`（已設定 `notFoundComponent`）
 
-If provided the path of `/posts/1/edit`, the following component structure will be rendered:
+如果提供路徑 `/posts/1/edit`，將會渲染以下元件結構：
 
 - `<Root>`
   - `<Root.notFoundComponent>`
 
-The `notFoundComponent` of the `__root__` route will be rendered because the `notFoundMode` is set to `root`.
+`__root__` 路由的 `notFoundComponent` 將被渲染，因為 `notFoundMode` 設定為 `root`。
 
-## Configuring a route's `notFoundComponent`
+## 設定路由的 `notFoundComponent`
 
-To handle both types of not-found errors, you can attach a `notFoundComponent` to a route. This component will be rendered when a not-found error is thrown.
+要處理兩種類型的找不到頁面錯誤，您可以將 `notFoundComponent` 附加到路由。當拋出找不到頁面的錯誤時，將渲染此元件。
 
-For example, configuring a `notFoundComponent` for a `/settings` route to handle non-existing settings pages:
+例如，為 `/settings` 路由設定 `notFoundComponent` 來處理不存在的設定頁面：
 
 ```tsx
 export const Route = createFileRoute('/settings')({
@@ -96,7 +96,7 @@ export const Route = createFileRoute('/settings')({
 })
 ```
 
-Or configuring a `notFoundComponent` for a `/posts/$postId` route to handle posts that don't exist:
+或者為 `/posts/$postId` 路由設定 `notFoundComponent` 來處理不存在的文章：
 
 ```tsx
 export const Route = createFileRoute('/posts/$postId')({
@@ -119,13 +119,13 @@ export const Route = createFileRoute('/posts/$postId')({
 })
 ```
 
-## Default Router-Wide Not Found Handling
+## 預設的全域找不到頁面處理
 
-You may want to provide a default not-found component for every route in your app with child routes.
+您可能希望為應用程式中所有具有子路由的路由提供一個預設的找不到頁面元件。
 
-> Why only routes with children? **Leaf-node routes (routes without children) will never render an `Outlet` and therefore are not able to handle not-found errors.**
+> 為什麼只針對有子路由的路由？**葉節點路由（沒有子路由的路由）永遠不會渲染 `Outlet`，因此無法處理找不到頁面的錯誤。**
 
-To do this, pass a `defaultNotFoundComponent` to the `createRouter` function:
+要做到這一點，請將 `defaultNotFoundComponent` 傳遞給 `createRouter` 函式：
 
 ```tsx
 const router = createRouter({
@@ -140,42 +140,42 @@ const router = createRouter({
 })
 ```
 
-## Throwing your own `notFound` errors
+## 拋出您自己的 `notFound` 錯誤
 
-You can manually throw not-found errors in loader methods and components using the `notFound` function. This is useful when you need to signal that a resource cannot be found.
+您可以在 loader 方法和元件中使用 `notFound` 函式手動拋出找不到頁面的錯誤。當您需要表示找不到資源時，這非常有用。
 
-The `notFound` function works in a similar fashion to the `redirect` function. To cause a not-found error, you can **throw a `notFound()`**.
+`notFound` 函式的運作方式類似於 `redirect` 函式。要造成找不到頁面的錯誤，您可以**拋出一個 `notFound()`**。
 
 ```tsx
 export const Route = createFileRoute('/posts/$postId')({
   loader: async ({ params: { postId } }) => {
-    // Returns `null` if the post doesn't exist
+    // 如果文章不存在則回傳 `null`
     const post = await getPost(postId)
     if (!post) {
       throw notFound()
-      // Alternatively, you can make the notFound function throw:
+      // 或者，您可以讓 notFound 函式拋出錯誤：
       // notFound({ throw: true })
     }
-    // Post is guaranteed to be defined here because we threw an error
+    // 在這裡保證 Post 已定義，因為我們拋出了錯誤
     return { post }
   },
 })
 ```
 
-The not-found error above will be handled by the same route or nearest parent route that has either a `notFoundComponent` route option or the `defaultNotFoundComponent` router option configured.
+上述的找不到頁面錯誤將由同一路由或最近的父路由處理，該路由必須設定了 `notFoundComponent` 路由選項或 `defaultNotFoundComponent` router 選項。
 
-If neither the route nor any suitable parent route is found to handle the error, the root route will handle it using TanStack Router's **extremely basic (and purposefully undesirable)** default not-found component that simply renders `<p>Not Found</p>`. It's highly recommended to either attach at least one `notFoundComponent` to the root route or configure a router-wide `defaultNotFoundComponent` to handle not-found errors.
+如果找不到路由或任何適合的父路由來處理錯誤，根路由將使用 TanStack Router 的**極其基本（且刻意不理想的）**預設找不到頁面元件來處理它，該元件只是簡單地渲染 `<p>Not Found</p>`。強烈建議至少在根路由上附加一個 `notFoundComponent`，或設定一個全域的 `defaultNotFoundComponent` 來處理找不到頁面的錯誤。
 
-> ⚠️ Throwing a notFound error in a beforeLoad method will always trigger the \_\_root notFoundComponent. Since beforeLoad methods are run prior to the route loader methods, there is no guarantee that any required data for layouts have successfully loaded before the error is thrown.
+> ⚠️ 在 beforeLoad 方法中拋出 notFound 錯誤將始終觸發 \_\_root 的 notFoundComponent。由於 beforeLoad 方法在路由 loader 方法之前執行，因此無法保證在拋出錯誤之前佈局所需的任何資料已成功載入。
 
-## Specifying Which Routes Handle Not Found Errors
+## 指定哪些路由處理找不到頁面的錯誤
 
-Sometimes you may want to trigger a not-found on a specific parent route and bypass the normal not-found component propagation. To do this, pass in a route id to the `route` option in the `notFound` function.
+有時您可能想在特定的父路由上觸發找不到頁面的錯誤，並繞過正常的找不到頁面元件傳播。要做到這一點，請將路由 ID 傳遞給 `notFound` 函式中的 `route` 選項。
 
 ```tsx
 // _pathlessLayout.tsx
 export const Route = createFileRoute('/_pathlessLayout')({
-  // This will render
+  // 這將會被渲染
   notFoundComponent: () => {
     return <p>Not found (in _pathlessLayout)</p>
   },
@@ -192,20 +192,20 @@ export const Route = createFileRoute('/_pathlessLayout')({
 // _pathlessLayout/route-a.tsx
 export const Route = createFileRoute('/_pathless/route-a')({
   loader: async () => {
-    // This will make LayoutRoute handle the not-found error
+    // 這將使 LayoutRoute 處理找不到頁面的錯誤
     throw notFound({ routeId: '/_pathlessLayout' })
-    //                      ^^^^^^^^^ This will autocomplete from the registered router
+    //                      ^^^^^^^^^ 這將從已註冊的 router 中自動完成
   },
-  // This WILL NOT render
+  // 這不會被渲染
   notFoundComponent: () => {
     return <p>Not found (in _pathlessLayout/route-a)</p>
   },
 })
 ```
 
-### Manually targeting the root route
+### 手動指定根路由
 
-You can also target the root route by passing the exported `rootRouteId` variable to the `notFound` function's `route` property:
+您也可以透過將匯出的 `rootRouteId` 變數傳遞給 `notFound` 函式的 `route` 屬性來指定根路由：
 
 ```tsx
 import { rootRouteId } from '@tanstack/react-router'
@@ -219,17 +219,17 @@ export const Route = createFileRoute('/posts/$postId')({
 })
 ```
 
-### Throwing Not Found Errors in Components
+### 在元件中拋出找不到頁面的錯誤
 
-You can also throw not-found errors in components. However, **it is recommended to throw not-found errors in loader methods instead of components in order to correctly type loader data and prevent flickering.**
+您也可以在元件中拋出找不到頁面的錯誤。然而，**建議在 loader 方法中拋出找不到頁面的錯誤，而不是在元件中，以便正確地型別化 loader 資料並防止閃爍。**
 
-TanStack Router exposes a `CatchNotFound` component similar to `CatchBoundary` that can be used to catch not-found errors in components and display UI accordingly.
+TanStack Router 公開了一個類似於 `CatchBoundary` 的 `CatchNotFound` 元件，可用於捕獲元件中的找不到頁面錯誤並相應地顯示 UI。
 
-### Data Loading Inside `notFoundComponent`
+### 在 `notFoundComponent` 中載入資料
 
-`notFoundComponent` is a special case when it comes to data loading. **`SomeRoute.useLoaderData` may not be defined depending on which route you are trying to access and where the not-found error gets thrown**. However, `Route.useParams`, `Route.useSearch`, `Route.useRouteContext`, etc. will return a defined value.
+`notFoundComponent` 在資料載入方面是一個特殊情況。**`SomeRoute.useLoaderData` 可能不會被定義，這取決於您嘗試存取的路由以及拋出找不到頁面錯誤的位置**。然而，`Route.useParams`、`Route.useSearch`、`Route.useRouteContext` 等將回傳一個已定義的值。
 
-**If you need to pass incomplete loader data to `notFoundComponent`,** pass the data via the `data` option in the `notFound` function and validate it in `notFoundComponent`.
+**如果您需要將不完整的 loader 資料傳遞給 `notFoundComponent`，**請透過 `notFound` 函式中的 `data` 選項傳遞資料，並在 `notFoundComponent` 中驗證它。
 
 ```tsx
 export const Route = createFileRoute('/posts/$postId')({
@@ -237,14 +237,14 @@ export const Route = createFileRoute('/posts/$postId')({
     const post = await getPost(postId)
     if (!post)
       throw notFound({
-        // Forward some data to the notFoundComponent
+        // 將一些資料轉發給 notFoundComponent
         // data: someIncompleteLoaderData
       })
     return { post }
   },
-  // `data: unknown` is passed to the component via the `data` option when calling `notFound`
+  // 當呼叫 `notFound` 時，透過 `data` 選項將 `data: unknown` 傳遞給元件
   notFoundComponent: ({ data }) => {
-    // ❌ useLoaderData is not valid here: const { post } = Route.useLoaderData()
+    // ❌ useLoaderData 在這裡無效：const { post } = Route.useLoaderData()
 
     // ✅:
     const { postId } = Route.useParams()
@@ -256,23 +256,23 @@ export const Route = createFileRoute('/posts/$postId')({
 })
 ```
 
-## Usage With SSR
+## 與 SSR 一起使用
 
-See [SSR guide](../ssr.md) for more information.
+更多資訊請參閱 [SSR 指南](../ssr.md)。
 
-## Migrating from `NotFoundRoute`
+## 從 `NotFoundRoute` 遷移
 
-The `NotFoundRoute` API is deprecated in favor of `notFoundComponent`. The `NotFoundRoute` API will be removed in a future release.
+`NotFoundRoute` API 已被棄用，改為使用 `notFoundComponent`。`NotFoundRoute` API 將在未來版本中移除。
 
-**The `notFound` function and `notFoundComponent` will not work when using `NotFoundRoute`.**
+**當使用 `NotFoundRoute` 時，`notFound` 函式和 `notFoundComponent` 將無法運作。**
 
-The main differences are:
+主要差異如下：
 
-- `NotFoundRoute` is a route that requires an `<Outlet>` on its parent route to render. `notFoundComponent` is a component that can be attached to any route.
-- When using `NotFoundRoute`, you can't use layouts. `notFoundComponent` can be used with layouts.
-- When using `notFoundComponent`, path matching is strict. This means that if you have a route at `/post/$postId`, a not-found error will be thrown if you try to access `/post/1/2/3`. With `NotFoundRoute`, `/post/1/2/3` would match the `NotFoundRoute` and only render it if there is an `<Outlet>`.
+- `NotFoundRoute` 是一個需要在其父路由上有 `<Outlet>` 才能渲染的路由。`notFoundComponent` 是一個可以附加到任何路由的元件。
+- 使用 `NotFoundRoute` 時，您無法使用佈局。`notFoundComponent` 可以與佈局一起使用。
+- 使用 `notFoundComponent` 時，路徑匹配是嚴格的。這意味著如果您有一個路由在 `/post/$postId`，當您嘗試存取 `/post/1/2/3` 時將拋出找不到頁面的錯誤。使用 `NotFoundRoute` 時，`/post/1/2/3` 將匹配 `NotFoundRoute`，並且只有在有 `<Outlet>` 時才會渲染它。
 
-To migrate from `NotFoundRoute` to `notFoundComponent`, you'll just need to make a few changes:
+要從 `NotFoundRoute` 遷移到 `notFoundComponent`，您只需要進行一些更改：
 
 ```tsx
 // router.tsx
@@ -296,8 +296,8 @@ export const Route = createRootRoute({
 })
 ```
 
-Important changes:
+重要更改：
 
-- A `notFoundComponent` is added to the root route for global not-found handling.
-  - You can also add a `notFoundComponent` to any other route in your route tree to handle not-found errors for that specific route.
-- The `notFoundComponent` does not support rendering an `<Outlet>`.
+- 在根路由上新增 `notFoundComponent` 以進行全域找不到頁面處理。
+  - 您也可以在路由樹中的任何其他路由上新增 `notFoundComponent`，以處理該特定路由的找不到頁面錯誤。
+- `notFoundComponent` 不支援渲染 `<Outlet>`。

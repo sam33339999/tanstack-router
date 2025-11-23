@@ -1,21 +1,21 @@
 ---
-title: Router Context
+title: 路由器上下文
 ---
 
-TanStack Router's router context is a very powerful tool that can be used for dependency injection among many other things. Aptly named, the router context is passed through the router and down through each matching route. At each route in the hierarchy, the context can be modified or added to. Here's a few ways you might use the router context practically:
+TanStack Router 的路由器上下文是一個非常強大的工具，可用於依賴注入等多種用途。顧名思義，路由器上下文會通過路由器傳遞，並向下傳遞到每個匹配的路由。在層級結構中的每個路由，上下文都可以被修改或新增內容。以下是一些實際使用路由器上下文的方式：
 
-- Dependency Injection
-  - You can supply dependencies (e.g. a loader function, a data fetching client, a mutation service) which the route and all child routes can access and use without importing or creating directly.
-- Breadcrumbs
-  - While the main context object for each route is merged as it descends, each route's unique context is also stored making it possible to attach breadcrumbs or methods to each route's context.
-- Dynamic meta tag management
-  - You can attach meta tags to each route's context and then use a meta tag manager to dynamically update the meta tags on the page as the user navigates the site.
+- 依賴注入
+  - 你可以提供依賴項（例如載入器函式、資料獲取客戶端、變更服務），讓路由和所有子路由可以存取和使用，而無需直接匯入或建立。
+- 麵包屑
+  - 雖然每個路由的主要上下文物件會在向下傳遞時合併，但每個路由獨特的上下文也會被儲存，這使得可以將麵包屑或方法附加到每個路由的上下文中。
+- 動態元標籤管理
+  - 你可以將元標籤附加到每個路由的上下文，然後使用元標籤管理器在使用者瀏覽網站時動態更新頁面上的元標籤。
 
-These are just suggested uses of the router context. You can use it for whatever you want!
+這些只是路由器上下文的建議用途。你可以將它用於任何你想要的用途！
 
-## Typed Router Context
+## 型別化路由器上下文
 
-Like everything else, the root router context is strictly typed. This type can be augmented via any route's `beforeLoad` option as it is merged down the route match tree. To constrain the type of the root router context, you must use the `createRootRouteWithContext<YourContextTypeHere>()(routeOptions)` function to create a new router context instead of the `createRootRoute()` function to create your root route. Here's an example:
+如同其他所有功能一樣，根路由器上下文是嚴格型別化的。當這個型別沿著路由匹配樹向下合併時，可以透過任何路由的 `beforeLoad` 選項來擴充。要限制根路由器上下文的型別，你必須使用 `createRootRouteWithContext<YourContextTypeHere>()(routeOptions)` 函式來建立新的路由器上下文，而不是使用 `createRootRoute()` 函式來建立根路由。以下是一個範例：
 
 ```tsx
 import {
@@ -27,7 +27,7 @@ interface MyRouterContext {
   user: User
 }
 
-// Use the routerContext to create your root route
+// 使用 routerContext 來建立根路由
 const rootRoute = createRootRouteWithContext<MyRouterContext>()({
   component: App,
 })
@@ -36,26 +36,26 @@ const routeTree = rootRoute.addChildren([
   // ...
 ])
 
-// Use the routerContext to create your router
+// 使用 routerContext 來建立路由器
 const router = createRouter({
   routeTree,
 })
 ```
 
 > [!TIP]
-> `MyRouterContext` only needs to contain content that will be passed directly to `createRouter` below. All other context added in `beforeLoad` will be inferred.
+> `MyRouterContext` 只需要包含將直接傳遞給下方 `createRouter` 的內容。所有在 `beforeLoad` 中新增的其他上下文都會被自動推斷。
 
-## Passing the initial Router Context
+## 傳遞初始路由器上下文
 
-The router context is passed to the router at instantiation time. You can pass the initial router context to the router via the `context` option:
+路由器上下文會在實例化時傳遞給路由器。你可以透過 `context` 選項將初始路由器上下文傳遞給路由器：
 
 > [!TIP]
-> If your context has any required properties, you will see a TypeScript error if you don't pass them in the initial router context. If all of your context properties are optional, you will not see a TypeScript error and passing the context will be optional. If you don't pass a router context, it defaults to `{}`.
+> 如果你的上下文有任何必要屬性，而你沒有在初始路由器上下文中傳遞它們，你將會看到 TypeScript 錯誤。如果你的所有上下文屬性都是可選的，你將不會看到 TypeScript 錯誤，傳遞上下文將是可選的。如果你不傳遞路由器上下文，它預設為 `{}`。
 
 ```tsx
 import { createRouter } from '@tanstack/react-router'
 
-// Use the routerContext you created to create your router
+// 使用你建立的 routerContext 來建立路由器
 const router = createRouter({
   routeTree,
   context: {
@@ -67,9 +67,9 @@ const router = createRouter({
 })
 ```
 
-### Invalidating the Router Context
+### 使路由器上下文失效
 
-If you need to invalidate the context state you are passing into the router, you can call the `invalidate` method to tell the router to recompute the context. This is useful when you need to update the context state and have the router recompute the context for all routes.
+如果你需要使傳遞給路由器的上下文狀態失效，你可以呼叫 `invalidate` 方法來告訴路由器重新計算上下文。當你需要更新上下文狀態並讓路由器為所有路由重新計算上下文時，這非常有用。
 
 ```tsx
 function useAuth() {
@@ -89,9 +89,9 @@ function useAuth() {
 }
 ```
 
-## Using the Router Context
+## 使用路由器上下文
 
-Once you have defined the router context type, you can use it in your route definitions:
+一旦你定義了路由器上下文型別，就可以在路由定義中使用它：
 
 ```tsx
 // src/routes/todos.tsx
@@ -101,9 +101,9 @@ export const Route = createFileRoute('/todos')({
 })
 ```
 
-You can even inject data fetching and mutation implementations themselves! In fact, this is highly recommended 😜
+你甚至可以注入資料獲取和變更的實作本身！事實上，這是非常推薦的做法 😜
 
-Let's try this with a simple function to fetch some todos:
+讓我們用一個簡單的函式來嘗試獲取一些待辦事項：
 
 ```tsx
 const fetchTodosByUserId = async ({ userId }) => {
@@ -121,7 +121,7 @@ const router = createRouter({
 })
 ```
 
-Then, in your route:
+然後，在你的路由中：
 
 ```tsx
 // src/routes/todos.tsx
@@ -131,7 +131,7 @@ export const Route = createFileRoute('/todos')({
 })
 ```
 
-### How about an external data fetching library?
+### 那麼外部資料獲取函式庫呢？
 
 ```tsx
 import {
@@ -157,7 +157,7 @@ const router = createRouter({
 })
 ```
 
-Then, in your route:
+然後，在你的路由中：
 
 ```tsx
 // src/routes/todos.tsx
@@ -172,18 +172,18 @@ export const Route = createFileRoute('/todos')({
 })
 ```
 
-## How about using React Context/Hooks?
+## 那麼使用 React Context/Hooks 呢？
 
-When trying to use React Context or Hooks in your route's `beforeLoad` or `loader` functions, it's important to remember React's [Rules of Hooks](https://react.dev/reference/rules/rules-of-hooks). You can't use hooks in a non-React function, so you can't use hooks in your `beforeLoad` or `loader` functions.
+當嘗試在路由的 `beforeLoad` 或 `loader` 函式中使用 React Context 或 Hooks 時，重要的是要記住 React 的 [Hooks 規則](https://react.dev/reference/rules/rules-of-hooks)。你不能在非 React 函式中使用 hooks，所以你不能在 `beforeLoad` 或 `loader` 函式中使用 hooks。
 
-So, how do we use React Context or Hooks in our route's `beforeLoad` or `loader` functions? We can use the router context to pass down the React Context or Hooks to our route's `beforeLoad` or `loader` functions.
+那麼，我們如何在路由的 `beforeLoad` 或 `loader` 函式中使用 React Context 或 Hooks 呢？我們可以使用路由器上下文將 React Context 或 Hooks 向下傳遞到路由的 `beforeLoad` 或 `loader` 函式中。
 
-Let's look at the setup for an example, where we pass down a `useNetworkStrength` hook to our route's `loader` function:
+讓我們來看一個設定範例，我們將 `useNetworkStrength` hook 向下傳遞到路由的 `loader` 函式中：
 
 - `src/routes/__root.tsx`
 
 ```tsx
-// First, make sure the context for the root route is typed
+// 首先，確保根路由的上下文已型別化
 import { createRootRouteWithContext } from '@tanstack/react-router'
 import { useNetworkStrength } from '@/hooks/useNetworkStrength'
 
@@ -196,7 +196,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 })
 ```
 
-In this example, we'd instantiate the hook before rendering the router using the `<RouterProvider />`. This way, the hook would be called in React-land, therefore adhering to the Rules of Hooks.
+在這個範例中，我們會在使用 `<RouterProvider />` 渲染路由器之前實例化 hook。這樣，hook 就會在 React 環境中被呼叫，從而遵守 Hooks 規則。
 
 - `src/router.tsx`
 
@@ -208,7 +208,7 @@ import { routeTree } from './routeTree.gen'
 export const router = createRouter({
   routeTree,
   context: {
-    networkStrength: undefined!, // We'll set this in React-land
+    networkStrength: undefined!, // 我們會在 React 環境中設定這個
   },
 })
 ```
@@ -223,14 +223,14 @@ import { useNetworkStrength } from '@/hooks/useNetworkStrength'
 
 function App() {
   const networkStrength = useNetworkStrength()
-  // Inject the returned value from the hook into the router context
+  // 將從 hook 返回的值注入到路由器上下文中
   return <RouterProvider router={router} context={{ networkStrength }} />
 }
 
 // ...
 ```
 
-So, now in our route's `loader` function, we can access the `networkStrength` hook from the router context:
+所以現在在我們路由的 `loader` 函式中，我們可以從路由器上下文存取 `networkStrength` hook：
 
 - `src/routes/posts.tsx`
 
@@ -241,15 +241,15 @@ export const Route = createFileRoute('/posts')({
   component: Posts,
   loader: ({ context }) => {
     if (context.networkStrength === 'STRONG') {
-      // Do something
+      // 做某些事情
     }
   },
 })
 ```
 
-## Modifying the Router Context
+## 修改路由器上下文
 
-The router context is passed down the route tree and is merged at each route. This means that you can modify the context at each route and the modifications will be available to all child routes. Here's an example:
+路由器上下文會沿著路由樹向下傳遞，並在每個路由合併。這意味著你可以在每個路由修改上下文，這些修改將可供所有子路由使用。以下是一個範例：
 
 - `src/routes/__root.tsx`
 
@@ -299,9 +299,9 @@ export const Route = createFileRoute('/todos')({
 })
 ```
 
-## Processing Accumulated Route Context
+## 處理累積的路由上下文
 
-Context, especially the isolated route `context` objects, make it trivial to accumulate and process the route context objects for all matched routes. Here's an example where we use all of the matched route contexts to generate a breadcrumb trail:
+上下文，尤其是獨立的路由 `context` 物件，使得為所有匹配的路由累積和處理路由上下文物件變得簡單。以下是一個範例，我們使用所有匹配的路由上下文來生成麵包屑導航：
 
 ```tsx
 // src/routes/__root.tsx
@@ -323,7 +323,7 @@ export const Route = createRootRoute({
 })
 ```
 
-Using that same route context, we could also generate a title tag for our page's `<head>`:
+使用相同的路由上下文，我們也可以為頁面的 `<head>` 生成標題標籤：
 
 ```tsx
 // src/routes/__root.tsx

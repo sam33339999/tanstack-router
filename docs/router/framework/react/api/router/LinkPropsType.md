@@ -1,9 +1,9 @@
 ---
 id: LinkPropsType
-title: LinkProps type
+title: LinkProps 型別
 ---
 
-The `LinkProps` type extends the [`ActiveLinkOptions`](../ActiveLinkOptionsType.md) and `React.AnchorHTMLAttributes<HTMLAnchorElement>` types and contains additional props specific to the `Link` component.
+`LinkProps` 型別擴展了 [`ActiveLinkOptions`](../ActiveLinkOptionsType.md) 和 `React.AnchorHTMLAttributes<HTMLAnchorElement>` 型別，並包含 `Link` 元件特有的其他屬性。
 
 ```tsx
 type LinkProps = ActiveLinkOptions &
@@ -14,13 +14,13 @@ type LinkProps = ActiveLinkOptions &
   }
 ```
 
-## LinkProps properties
+## LinkProps 屬性
 
-- All of the props from [`ActiveLinkOptions`](../ActiveLinkOptionsType.md)
-- All of the props from `React.AnchorHTMLAttributes<HTMLAnchorElement>`
+- 所有來自 [`ActiveLinkOptions`](../ActiveLinkOptionsType.md) 的屬性
+- 所有來自 `React.AnchorHTMLAttributes<HTMLAnchorElement>` 的屬性
 
 #### `children`
 
-- Type: `React.ReactNode | ((state: { isActive: boolean }) => React.ReactNode)`
-- Optional
-- The children that will be rendered inside of the anchor element. If a function is provided, it will be called with an object that contains the `isActive` boolean value that can be used to determine if the link is active.
+- 型別：`React.ReactNode | ((state: { isActive: boolean }) => React.ReactNode)`
+- 選填
+- 將在錨點元素內部渲染的子元素。如果提供函式，它將使用包含 `isActive` 布林值的物件呼叫，該值可用於確定連結是否處於活動狀態。

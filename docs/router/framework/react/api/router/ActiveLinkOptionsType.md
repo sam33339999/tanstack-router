@@ -1,9 +1,9 @@
 ---
 id: ActiveLinkOptionsType
-title: ActiveLinkOptions type
+title: ActiveLinkOptions 型別
 ---
 
-The `ActiveLinkOptions` type extends the [`LinkOptions`](../LinkOptionsType.md) type and contains additional options that can be used to describe how a link should be styled when it is active.
+`ActiveLinkOptions` 型別擴展了 [`LinkOptions`](../LinkOptionsType.md) 型別，包含可用於描述連結在啟用時應如何設定樣式的額外選項。
 
 ```tsx
 type ActiveLinkOptions = LinkOptions & {
@@ -16,18 +16,18 @@ type ActiveLinkOptions = LinkOptions & {
 }
 ```
 
-## ActiveLinkOptions properties
+## ActiveLinkOptions 屬性
 
-The `ActiveLinkOptions` object accepts/contains the following properties:
+`ActiveLinkOptions` 物件接受/包含以下屬性：
 
 ### `activeProps`
 
 - `React.AnchorHTMLAttributes<HTMLAnchorElement>`
-- Optional
-- The props that will be applied to the anchor element when the link is active
+- 可選的
+- 當連結處於啟用狀態時，將應用於錨點元素的屬性
 
 ### `inactiveProps`
 
-- Type: `React.AnchorHTMLAttributes<HTMLAnchorElement>`
-- Optional
-- The props that will be applied to the anchor element when the link is inactive
+- 型別：`React.AnchorHTMLAttributes<HTMLAnchorElement>`
+- 可選的
+- 當連結處於非啟用狀態時，將應用於錨點元素的屬性

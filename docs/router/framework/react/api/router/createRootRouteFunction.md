@@ -1,15 +1,15 @@
 ---
 id: createRootRouteFunction
-title: createRootRoute function
+title: createRootRoute 函式
 ---
 
-The `createRootRoute` function returns a new root route instance. A root route instance can then be used to create a route-tree.
+`createRootRoute` 函式返回一個新的根路由實例。根路由實例隨後可用於建立路由樹。
 
-## createRootRoute options
+## createRootRoute 選項
 
-The options that will be used to configure the root route instance.
+用於配置根路由實例的選項。
 
-- Type:
+- 型別：
 
 ```tsx
 Omit<
@@ -24,24 +24,24 @@ Omit<
 ```
 
 - [`RouteOptions`](../RouteOptionsType.md)
-- Optional
+- 可選的
 
-## createRootRoute returns
+## createRootRoute 回傳值
 
-A new [`Route`](../RouteType.md) instance.
+一個新的 [`Route`](../RouteType.md) 實例。
 
-## Examples
+## 範例
 
 ```tsx
 import { createRootRoute, createRouter, Outlet } from '@tanstack/react-router'
 
 const rootRoute = createRootRoute({
   component: () => <Outlet />,
-  // ... root route options
+  // ... 根路由選項
 })
 
 const routeTree = rootRoute.addChildren([
-  // ... other routes
+  // ... 其他路由
 ])
 
 const router = createRouter({

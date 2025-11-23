@@ -1,51 +1,51 @@
 ---
-title: Decisions on Developer Experience
+title: 開發者體驗的決策
 ---
 
-When people first start using TanStack Router, they often have a lot of questions that revolve around the following themes:
+當人們第一次開始使用 TanStack Router 時，他們經常會有很多圍繞以下主題的問題：
 
-> Why do I have to do things this way?
+> 為什麼我必須這樣做？
 
-> Why is it done this way? and not that way?
+> 為什麼要這樣做？而不是那樣做？
 
-> I'm used to doing it this way, why should I change?
+> 我習慣這樣做，為什麼我應該改變？
 
-And they are all valid questions. For the most part, people are used to using routing libraries that are very similar to each other. They all have a similar API, similar concepts, and similar ways of doing things.
+這些都是有效的問題。在大多數情況下，人們習慣使用彼此非常相似的路由函式庫。它們都有類似的 API、類似的概念和類似的做事方式。
 
-But TanStack Router is different. It's not your average routing library. It's not your average state management library. It's not your average anything.
+但 TanStack Router 是不同的。它不是你平常的路由函式庫。它不是你平常的狀態管理函式庫。它不是你平常的任何東西。
 
-## TanStack Router's origin story
+## TanStack Router 的起源故事
 
-It's important to remember that TanStack Router's origins stem from [Nozzle.io](https://nozzle.io)'s need for a client-side routing solution that offered a first-in-class _URL Search Parameters_ experience without compromising on the **_type-safety_** that was required to power its complex dashboards.
+重要的是要記住，TanStack Router 的起源源於 [Nozzle.io](https://nozzle.io) 對客戶端路由解決方案的需求，該解決方案提供了一流的 _URL 搜尋參數_ 體驗，同時不影響其複雜儀表板所需的**_型別安全性_**。
 
-And so, from TanStack Router's very inception, every facet of its design was meticulously thought out to ensure that its type-safety and developer experience were second to none.
+因此，從 TanStack Router 的最初構想開始，其設計的每個方面都經過精心思考，以確保其型別安全性和開發者體驗是首屈一指的。
 
-## How does TanStack Router achieve this?
+## TanStack Router 如何做到這一點？
 
-> TypeScript! TypeScript! TypeScript!
+> TypeScript！TypeScript！TypeScript！
 
-Every aspect of TanStack Router is designed to be as type-safe as possible, and this is achieved by leveraging TypeScript's type system to its fullest extent. This involves using some very advanced and complex types, type inference, and other features to ensure that the developer experience is as smooth as possible.
+TanStack Router 的每個方面都被設計為盡可能型別安全，這是透過充分利用 TypeScript 的型別系統來實現的。這涉及使用一些非常先進和複雜的型別、型別推斷和其他功能，以確保開發者體驗盡可能流暢。
 
-But to achieve this, we had to make some decisions that deviate from the norms in the routing world.
+但為了實現這一點，我們必須做出一些偏離路由世界規範的決策。
 
-1. [**Route configuration boilerplate?**](#why-is-the-routers-configuration-done-this-way): You have to define your routes in a way that allows TypeScript to infer the types of your routes as much as possible.
-2. [**TypeScript module declaration for the router?**](#declaring-the-router-instance-for-type-inference): You have to pass the `Router` instance to the rest of your application using TypeScript's module declaration.
-3. [**Why push for file-based routing over code-based?**](#why-is-file-based-routing-the-preferred-way-to-define-routes): We push for file-based routing as the preferred way to define your routes.
+1. [**路由配置樣板？**](#why-is-the-routers-configuration-done-this-way)：你必須以允許 TypeScript 盡可能推斷路由型別的方式定義路由。
+2. [**路由器的 TypeScript 模組宣告？**](#declaring-the-router-instance-for-type-inference)：你必須使用 TypeScript 的模組宣告將 `Router` 實例傳遞給應用程式的其餘部分。
+3. [**為什麼推薦基於檔案的路由而不是基於程式碼的路由？**](#why-is-file-based-routing-the-preferred-way-to-define-routes)：我們推薦基於檔案的路由作為定義路由的首選方式。
 
-> TLDR; All the design decisions in the developer experience of using TanStack Router are made so that you can have a best-in-class type-safety experience without compromising on the control, flexibility, and maintainability of your route configurations.
+> 簡而言之；在使用 TanStack Router 的開發者體驗中做出的所有設計決策，都是為了讓你能夠獲得一流的型別安全體驗，同時不影響路由配置的控制、靈活性和可維護性。
 
-## Why is the Router's configuration done this way?
+## 為什麼路由器的配置要這樣做？
 
-When you want to leverage the TypeScript's inference features to its fullest, you'll quickly realize that _Generics_ are your best friend. And so, TanStack Router uses Generics everywhere to ensure that the types of your routes are inferred as much as possible.
+當你想要充分利用 TypeScript 的推斷功能時，你會很快意識到_泛型_是你最好的朋友。因此，TanStack Router 在各處都使用泛型，以確保盡可能推斷路由的型別。
 
-This means that you have to define your routes in a way that allows TypeScript to infer the types of your routes as much as possible.
+這意味著你必須以允許 TypeScript 盡可能推斷路由型別的方式定義路由。
 
-> Can I use JSX to define my routes?
+> 我可以使用 JSX 來定義路由嗎？
 
-Using JSX for defining your routes is **out of the question**, as TypeScript will not be able to infer the route configuration types of your router.
+使用 JSX 來定義路由**完全不可行**，因為 TypeScript 將無法推斷路由器的路由配置型別。
 
 ```tsx
-// ⛔️ This is not possible
+// ⛔️ 這是不可能的
 function App() {
   return (
     <Router>
@@ -53,17 +53,17 @@ function App() {
       <Route path="/posts/$postId" component={PostIdPage} />
       {/* ... */}
     </Router>
-    // ^? TypeScript cannot infer the routes in this configuration
+    // ^? TypeScript 無法推斷此配置中的路由
   )
 }
 ```
 
-And since this would mean that you'd have to manually type the `to` prop of the `<Link>` component and wouldn't catch any errors until runtime, it's not a viable option.
+而且由於這意味著你必須手動輸入 `<Link>` 元件的 `to` prop，並且在執行時才能捕捉到任何錯誤，所以這不是一個可行的選項。
 
-> Maybe I could define my routes as a tree of nested objects?
+> 也許我可以將路由定義為巢狀物件的樹？
 
 ```tsx
-// ⛔️ This file will just keep growing and growing...
+// ⛔️ 這個檔案會不斷增長...
 const router = createRouter({
   routes: {
     posts: {
@@ -79,50 +79,50 @@ const router = createRouter({
 })
 ```
 
-At first glance, this seems like a good idea. It's easy to visualize the entire route hierarchy in one go. But this approach has a couple of big downsides that make it not ideal for large applications:
+乍一看，這似乎是個好主意。很容易一次性視覺化整個路由階層。但這種方法有幾個很大的缺點，使其不適合大型應用程式：
 
-- **It's not very scalable**: As your application grows, the tree will grow and become harder to manage. And since it's all defined in one file, it can become very hard to maintain.
-- **It's not great for code-splitting**: You'd have to manually code-split each component and then pass it into the `component` property of the route, further complicating the route configuration with an ever-growing route configuration file.
+- **它的可擴充性不是很好**：隨著應用程式的成長，樹會變得越來越大，越來越難以管理。而且由於它都定義在一個檔案中，維護起來會變得非常困難。
+- **它不太適合程式碼分割**：你必須手動對每個元件進行程式碼分割，然後將其傳遞到路由的 `component` 屬性中，這會進一步使路由配置變得複雜，因為路由配置檔案會不斷增長。
 
-This only gets worse as you begin to use more features of the router, such as nested context, loaders, search param validation, etc.
+當你開始使用路由器的更多功能時，例如巢狀上下文、載入器、搜尋參數驗證等，情況只會變得更糟。
 
-> So, what's the best way to define my routes?
+> 那麼，定義路由的最佳方式是什麼？
 
-What we found to be the best way to define your routes is to abstract the definition of the route configuration outside of the route-tree. Then stitch together your route configurations into a single cohesive route-tree that is then passed into the `createRouter` function.
+我們發現定義路由的最佳方式是將路由配置的定義抽象到路由樹之外。然後將路由配置拼接成一個單一的、連貫的路由樹，然後將其傳遞給 `createRouter` 函式。
 
-You can read more about [code-based routing](../routing/code-based-routing.md) to see how to define your routes in this way.
+你可以閱讀更多關於[基於程式碼的路由](../routing/code-based-routing.md)的資訊，了解如何以這種方式定義路由。
 
 > [!TIP]
-> Finding Code-based routing to be a bit too cumbersome? See why [file-based routing](#why-is-file-based-routing-the-preferred-way-to-define-routes) is the preferred way to define your routes.
+> 覺得基於程式碼的路由有點太麻煩了？看看為什麼[基於檔案的路由](#why-is-file-based-routing-the-preferred-way-to-define-routes)是定義路由的首選方式。
 
-## Declaring the Router instance for type inference
+## 為型別推斷宣告路由器實例
 
-> Why do I have to declare the `Router`?
+> 為什麼我必須宣告 `Router`？
 
-> This declaration stuff is way too complicated for me...
+> 這個宣告的東西對我來說太複雜了...
 
-Once you've constructed your routes into a tree and passed it into your Router instance (using `createRouter`) with all the generics working correctly, you then need to somehow pass this information to the rest of your application.
+一旦你將路由建構成樹並將其傳遞給路由器實例（使用 `createRouter`），並且所有泛型都正確運作後，你需要以某種方式將此資訊傳遞給應用程式的其餘部分。
 
-There were two approaches we considered for this:
+我們為此考慮了兩種方法：
 
-1. **Imports**: You could import the `Router` instance from the file where you created it and use it directly in your components.
+1. **匯入**：你可以從建立路由器實例的檔案中匯入 `Router` 實例，並直接在元件中使用它。
 
 ```tsx
 import { router } from '@/src/app'
 export const PostsIdLink = () => {
   return (
     <Link<typeof router> to="/posts/$postId" params={{ postId: '123' }}>
-      Go to post 123
+      前往文章 123
     </Link>
   )
 }
 ```
 
-A downside to this approach is that you'd have to import the entire `Router` instance into every file where you want to use it. This can lead to increased bundle sizes and can be cumbersome to manage, and only get worse as your application grows and you use more features of the router.
+這種方法的缺點是，你必須在想要使用它的每個檔案中匯入整個 `Router` 實例。這可能導致套件大小增加，並且管理起來很麻煩，隨著應用程式的成長和使用路由器的更多功能，情況只會變得更糟。
 
-2. **Module declaration**: You can use TypeScript's module declaration to declare the `Router` instance as a module that can be used for type inference anywhere in your application without having to import it.
+2. **模組宣告**：你可以使用 TypeScript 的模組宣告將 `Router` 實例宣告為一個模組，該模組可用於應用程式中任何地方的型別推斷，而無需匯入它。
 
-You'll do this once in your application.
+你將在應用程式中執行此操作一次。
 
 ```tsx
 // src/app.tsx
@@ -133,38 +133,38 @@ declare module '@tanstack/react-router' {
 }
 ```
 
-And then you can benefit from its auto-complete anywhere in your app without having to import it.
+然後你可以在應用程式中的任何地方受益於其自動完成功能，而無需匯入它。
 
 ```tsx
 export const PostsIdLink = () => {
   return (
     <Link
       to="/posts/$postId"
-      // ^? TypeScript will auto-complete this for you
-      params={{ postId: '123' }} // and this too!
+      // ^? TypeScript 會為你自動完成此項
+      params={{ postId: '123' }} // 這個也是！
     >
-      Go to post 123
+      前往文章 123
     </Link>
   )
 }
 ```
 
-We went with **module declaration**, as it is what we found to be the most scalable and maintainable approach with the least amount of overhead and boilerplate.
+我們選擇了**模組宣告**，因為我們發現這是最具可擴充性和可維護性的方法，並且具有最少的開銷和樣板。
 
-## Why is file-based routing the preferred way to define routes?
+## 為什麼基於檔案的路由是定義路由的首選方式？
 
-> Why are the docs pushing for file-based routing?
+> 為什麼文件推薦基於檔案的路由？
 
-> I'm used to defining my routes in a single file, why should I change?
+> 我習慣在單一檔案中定義路由，為什麼我應該改變？
 
-Something you'll notice (quite soon) in the TanStack Router documentation is that we push for **file-based routing** as the preferred method for defining your routes. This is because we've found that file-based routing is the most scalable and maintainable way to define your routes.
+你會（很快）在 TanStack Router 文件中注意到的一件事是，我們推薦**基於檔案的路由**作為定義路由的首選方法。這是因為我們發現基於檔案的路由是定義路由最具可擴充性和可維護性的方式。
 
 > [!TIP]
-> Before you continue, it's important you have a good understanding of [code-based routing](../routing/code-based-routing.md) and [file-based routing](../routing/file-based-routing.md).
+> 在繼續之前，重要的是你要對[基於程式碼的路由](../routing/code-based-routing.md)和[基於檔案的路由](../routing/file-based-routing.md)有良好的理解。
 
-As mentioned in the beginning, TanStack Router was designed for complex applications that require a high degree of type-safety and maintainability. And to achieve this, the configuration of the router has been done in a precise way that allows TypeScript to infer the types of your routes as much as possible.
+如前所述，TanStack Router 是為需要高度型別安全性和可維護性的複雜應用程式而設計的。為了實現這一點，路由器的配置已經以精確的方式完成，允許 TypeScript 盡可能推斷路由的型別。
 
-A key difference in the set-up of a _basic_ application with TanStack Router, is that your route configurations require a function to be provided to `getParentRoute`, that returns the parent route of the current route.
+使用 TanStack Router 設定_基本_應用程式的一個關鍵區別是，你的路由配置需要為 `getParentRoute` 提供一個函式，該函式返回當前路由的父路由。
 
 ```tsx
 import { createRoute } from '@tanstack/react-router'
@@ -176,13 +176,13 @@ export const postsIndexRoute = createRoute({
 })
 ```
 
-At this stage, this is done so the definition of `postsIndexRoute` can be aware of its location in the route tree and so that it can correctly infer the types of the `context`, `path params`, `search params` returned by the parent route. Incorrectly defining the `getParentRoute` function means that the properties of the parent route will not be correctly inferred by the child route.
+在這個階段，這樣做是為了讓 `postsIndexRoute` 的定義能夠知道它在路由樹中的位置，以便它能夠正確推斷父路由返回的 `context`、`path params`、`search params` 的型別。錯誤定義 `getParentRoute` 函式意味著父路由的屬性將無法被子路由正確推斷。
 
-As such, this is a critical part of the route configuration and a point of failure if not done correctly.
+因此，這是路由配置的關鍵部分，如果做得不正確，就會成為失敗點。
 
-But this is only one part of setting up a basic application. TanStack Router requires all the routes (including the root route) to be stitched into a **_route-tree_** so that it may be passed into the `createRouter` function before declaring the `Router` instance on the module for type inference. This is another critical part of the route configuration and a point of failure if not done correctly.
+但這只是設定基本應用程式的一部分。TanStack Router 要求將所有路由（包括根路由）拼接成一個**_路由樹_**，以便在模組上宣告 `Router` 實例以進行型別推斷之前，將其傳遞給 `createRouter` 函式。這是路由配置的另一個關鍵部分，如果做得不正確，就會成為失敗點。
 
-> 🤯 If this route-tree were in its own file for an application with ~40-50 routes, it can easily grow up to 700+ lines.
+> 🤯 如果這個路由樹在一個擁有約 40-50 個路由的應用程式中有自己的檔案，它可以輕鬆增長到 700 多行。
 
 ```tsx
 const routeTree = rootRoute.addChildren([
@@ -190,9 +190,9 @@ const routeTree = rootRoute.addChildren([
 ])
 ```
 
-This complexity only increases as you begin to use more features of the router, such as nested context, loaders, search param validation, etc. As such, it no longer becomes feasible to define your routes in a single file. And so, users end up building their own _semi consistent_ way of defining their routes across multiple files. This can lead to inconsistencies and errors in the route configuration.
+當你開始使用路由器的更多功能時，例如巢狀上下文、載入器、搜尋參數驗證等，這種複雜性只會增加。因此，在單一檔案中定義路由變得不再可行。因此，使用者最終會建立自己_半一致_的方式來跨多個檔案定義路由。這可能導致路由配置中的不一致和錯誤。
 
-Finally, comes the issue of code-splitting. As your application grows, you'll want to code-split your components to reduce the initial bundle size of your application. This can be a bit of a headache to manage when you're defining your routes in a single file or even across multiple files.
+最後，還有程式碼分割的問題。隨著應用程式的成長，你會希望對元件進行程式碼分割，以減少應用程式的初始套件大小。當你在單一檔案中定義路由，甚至跨多個檔案時，這可能會有點令人頭疼。
 
 ```tsx
 import { createRoute, lazyRouteComponent } from '@tanstack/react-router'
@@ -205,33 +205,33 @@ export const postsIndexRoute = createRoute({
 })
 ```
 
-All of this boilerplate, no matter how essential for providing a best-in-class type-inference experience, can be a bit overwhelming and can lead to inconsistencies and errors in the route configuration.
+所有這些樣板，無論對於提供一流的型別推斷體驗多麼重要，都可能有點令人不知所措，並可能導致路由配置中的不一致和錯誤。
 
-... and this example configuration is just for rendering a single codes-split route. Imagine having to do this for 40-50 routes. Now remember that you still haven't touched the `context`, `loaders`, `search param validation`, and other features of the router 🤕.
+...而且這個範例配置只是用於渲染單個程式碼分割的路由。想像一下，你必須為 40-50 個路由執行此操作。現在記住，你還沒有觸及路由器的 `context`、`loaders`、`search param validation` 和其他功能 🤕。
 
-> So, why's file-based routing the preferred way?
+> 那麼，為什麼基於檔案的路由是首選方式？
 
-TanStack Router's file-based routing is designed to solve all of these issues. It allows you to define your routes in a predictable way that is easy to manage and maintain, and is scalable as your application grows.
+TanStack Router 的基於檔案的路由旨在解決所有這些問題。它允許你以可預測的方式定義路由，易於管理和維護，並且隨著應用程式的成長而可擴充。
 
-The file-based routing approach is powered by the TanStack Router Bundler Plugin. It performs 3 essential tasks that solve the pain points in route configuration when using code-based routing:
+基於檔案的路由方法由 TanStack Router Bundler 外掛提供支援。它執行 3 個基本任務，解決使用基於程式碼的路由時路由配置中的痛點：
 
-1. **Route configuration boilerplate**: It generates the boilerplate for your route configurations.
-2. **Route tree stitching**: It stitches together your route configurations into a single cohesive route-tree. Also in the background, it correctly updates the route configurations to define the `getParentRoute` function match the routes with their parent routes.
-3. **Code-splitting**: It automatically code-splits your route content components and updates the route configurations with the correct component. Additionally, at runtime, it ensures that the correct component is loaded when the route is visited.
+1. **路由配置樣板**：它為你的路由配置生成樣板。
+2. **路由樹拼接**：它將你的路由配置拼接成一個單一的、連貫的路由樹。此外，在背景中，它會正確更新路由配置，以定義 `getParentRoute` 函式，將路由與其父路由配對。
+3. **程式碼分割**：它會自動對路由內容元件進行程式碼分割，並使用正確的元件更新路由配置。此外，在執行時，它確保在訪問路由時載入正確的元件。
 
-Let's take a look at how the route configuration for the previous example would look like with file-based routing.
+讓我們看看前面範例的路由配置在使用基於檔案的路由時會是什麼樣子。
 
 ```tsx
 // src/routes/posts/index.ts
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/posts/')({
-  component: () => 'Posts index component goes here!!!',
+  component: () => 'Posts 索引元件放在這裡!!!',
 })
 ```
 
-That's it! No need to worry about defining the `getParentRoute` function, stitching together the route-tree, or code-splitting your components. The TanStack Router Bundler Plugin handles all of this for you.
+就是這樣！無需擔心定義 `getParentRoute` 函式、拼接路由樹或對元件進行程式碼分割。TanStack Router Bundler 外掛會為你處理所有這些。
 
-At no point does the TanStack Router Bundler Plugin take away your control over your route configurations. It's designed to be as flexible as possible, allowing you to define your routes in a way that suits your application whilst reducing the boilerplate and complexity of the route configuration.
+TanStack Router Bundler 外掛在任何時候都不會奪走你對路由配置的控制權。它被設計為盡可能靈活，允許你以適合應用程式的方式定義路由，同時減少路由配置的樣板和複雜性。
 
-Check out the guides for [file-based routing](../routing/file-based-routing.md) and [code-splitting](../guide/code-splitting.md) for a more in-depth explanation of how they work in TanStack Router.
+查看[基於檔案的路由](../routing/file-based-routing.md)和[程式碼分割](../guide/code-splitting.md)的指南，以更深入地了解它們在 TanStack Router 中的運作方式。

@@ -1,80 +1,80 @@
 ---
-title: Comparison | TanStack Router & TanStack Start vs Next.js vs React Router / Remix
+title: 比較 | TanStack Router & TanStack Start vs Next.js vs React Router / Remix
 toc: false
 ---
 
-Choosing a routing solution? This side‑by‑side comparison highlights key features, trade‑offs, and common use cases to help you quickly evaluate how each option fits your project’s needs.
+正在選擇路由解決方案嗎？這個並排比較突顯了關鍵功能、取捨和常見使用案例，幫助你快速評估每個選項如何符合專案的需求。
 
-While we aim to provide an accurate and fair comparison, please note that this table may not capture every nuance or recent update of each library. We recommend reviewing the official documentation and trying out each solution to make the most informed decision for your specific use case.
+雖然我們致力於提供準確且公平的比較，但請注意，此表格可能無法涵蓋每個函式庫的所有細微差別或最新更新。我們建議查閱官方文件並試用每個解決方案，以便為你的特定使用案例做出最明智的決定。
 
-If you find any discrepancies or have suggestions for improvement, please don't hesitate to contribute via the "Edit this page on GitHub" link at the bottom of this page or open an issue in the [TanStack Router GitHub repository](https://github.com/TanStack/router).
+如果你發現任何差異或有改進建議，請不要猶豫，透過本頁底部的「在 GitHub 上編輯此頁」連結貢獻，或在 [TanStack Router GitHub 儲存庫](https://github.com/TanStack/router)中開啟一個 issue。
 
-Feature/Capability Key:
+功能/能力圖示說明：
 
-- ✅ 1st-class, built-in, and ready to use with no added configuration or code
-- 🟡 Partial Support (on a scale of 5)
-- 🟠 Supported via addon/community package
-- 🔶 Possible, but requires custom code/implementation/casting
-- 🛑 Not officially supported
+- ✅ 一流支援、內建功能，無需額外配置或程式碼即可使用
+- 🟡 部分支援（以 5 分為滿分）
+- 🟠 透過附加元件/社群套件支援
+- 🔶 可能實現，但需要自訂程式碼/實作/型別轉換
+- 🛑 官方不支援
 
-|                                                | TanStack Router / Start                          | React Router DOM [_(Website)_][router]                | Next.JS [_(Website)_][nextjs]                         |
+|                                                | TanStack Router / Start                          | React Router DOM [_(網站)_][router]                | Next.JS [_(網站)_][nextjs]                         |
 | ---------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------- | ----------------------------------------------------- |
-| Github Repo / Stars                            | [![][stars-tanstack-router]][gh-tanstack-router] | [![][stars-router]][gh-router]                        | [![][stars-nextjs]][gh-nextjs]                        |
-| Bundle Size                                    | [![][bp-tanstack-router]][bpl-tanstack-router]   | [![][bp-router]][bpl-router]                          | ❓                                                    |
-| History, Memory & Hash Routers                 | ✅                                               | ✅                                                    | 🛑                                                    |
-| Nested / Layout Routes                         | ✅                                               | ✅                                                    | 🟡                                                    |
-| Suspense-like Route Transitions                | ✅                                               | ✅                                                    | ✅                                                    |
-| Typesafe Routes                                | ✅                                               | 🟡 (1/5)                                              | 🟡                                                    |
-| Code-based Routes                              | ✅                                               | ✅                                                    | 🛑                                                    |
-| File-based Routes                              | ✅                                               | ✅                                                    | ✅                                                    |
-| Virtual/Programmatic File-based Routes         | ✅                                               | ✅                                                    | 🛑                                                    |
-| Router Loaders                                 | ✅                                               | ✅                                                    | ✅                                                    |
-| SWR Loader Caching                             | ✅                                               | 🛑                                                    | ✅                                                    |
-| Route Prefetching                              | ✅                                               | ✅                                                    | ✅                                                    |
-| Auto Route Prefetching                         | ✅                                               | ✅                                                    | ✅                                                    |
-| Route Prefetching Delay                        | ✅                                               | 🔶                                                    | 🛑                                                    |
-| Path Params                                    | ✅                                               | ✅                                                    | ✅                                                    |
-| Typesafe Path Params                           | ✅                                               | ✅                                                    | 🛑                                                    |
-| Typesafe Route Context                         | ✅                                               | 🛑                                                    | 🛑                                                    |
-| Path Param Validation                          | ✅                                               | 🛑                                                    | 🛑                                                    |
-| Custom Path Param Parsing/Serialization        | ✅                                               | 🛑                                                    | 🛑                                                    |
-| Ranked Routes                                  | ✅                                               | ✅                                                    | ✅                                                    |
-| Active Link Customization                      | ✅                                               | ✅                                                    | ✅                                                    |
-| Optimistic UI                                  | ✅                                               | ✅                                                    | 🔶                                                    |
-| Typesafe Absolute + Relative Navigation        | ✅                                               | 🟡 (1/5 via `buildHref` util)                         | 🟠 (IDE plugin)                                       |
-| Route Mount/Transition/Unmount Events          | ✅                                               | 🛑                                                    | 🛑                                                    |
-| Devtools                                       | ✅                                               | 🟠                                                    | 🛑                                                    |
-| Basic Search Params                            | ✅                                               | ✅                                                    | ✅                                                    |
-| Search Param Hooks                             | ✅                                               | ✅                                                    | ✅                                                    |
-| `<Link/>`/`useNavigate` Search Param API       | ✅                                               | 🟡 (search-string only via the `to`/`search` options) | 🟡 (search-string only via the `to`/`search` options) |
-| JSON Search Params                             | ✅                                               | 🔶                                                    | 🔶                                                    |
-| TypeSafe Search Params                         | ✅                                               | 🛑                                                    | 🛑                                                    |
-| Search Param Schema Validation                 | ✅                                               | 🛑                                                    | 🛑                                                    |
-| Search Param Immutability + Structural Sharing | ✅                                               | 🔶                                                    | 🛑                                                    |
-| Custom Search Param parsing/serialization      | ✅                                               | 🔶                                                    | 🛑                                                    |
-| Search Param Middleware                        | ✅                                               | 🛑                                                    | 🛑                                                    |
-| Suspense Route Elements                        | ✅                                               | ✅                                                    | ✅                                                    |
-| Route Error Elements                           | ✅                                               | ✅                                                    | ✅                                                    |
-| Route Pending Elements                         | ✅                                               | ✅                                                    | ✅                                                    |
-| `<Block>`/`useBlocker`                         | ✅                                               | 🔶 (no hard reloads or cross-origin navigation)       | 🛑                                                    |
-| Deferred Primitives                            | ✅                                               | ✅                                                    | ✅                                                    |
-| Navigation Scroll Restoration                  | ✅                                               | ✅                                                    | ❓                                                    |
-| ElementScroll Restoration                      | ✅                                               | 🛑                                                    | 🛑                                                    |
-| Async Scroll Restoration                       | ✅                                               | 🛑                                                    | 🛑                                                    |
-| Router Invalidation                            | ✅                                               | ✅                                                    | ✅                                                    |
-| Runtime Route Manipulation (Fog of War)        | 🛑                                               | ✅                                                    | ✅                                                    |
-| Parallel Routes                                | 🛑                                               | 🛑                                                    | ✅                                                    |
+| Github 儲存庫 / 星星數                            | [![][stars-tanstack-router]][gh-tanstack-router] | [![][stars-router]][gh-router]                        | [![][stars-nextjs]][gh-nextjs]                        |
+| 套件大小                                    | [![][bp-tanstack-router]][bpl-tanstack-router]   | [![][bp-router]][bpl-router]                          | ❓                                                    |
+| History、Memory 與 Hash 路由器                 | ✅                                               | ✅                                                    | 🛑                                                    |
+| 巢狀 / 版面路由                         | ✅                                               | ✅                                                    | 🟡                                                    |
+| Suspense 風格的路由轉換                | ✅                                               | ✅                                                    | ✅                                                    |
+| 型別安全路由                                | ✅                                               | 🟡 (1/5)                                              | 🟡                                                    |
+| 基於程式碼的路由                              | ✅                                               | ✅                                                    | 🛑                                                    |
+| 基於檔案的路由                              | ✅                                               | ✅                                                    | ✅                                                    |
+| 虛擬/程式化的檔案式路由         | ✅                                               | ✅                                                    | 🛑                                                    |
+| 路由載入器                                 | ✅                                               | ✅                                                    | ✅                                                    |
+| SWR 載入器快取                             | ✅                                               | 🛑                                                    | ✅                                                    |
+| 路由預載                              | ✅                                               | ✅                                                    | ✅                                                    |
+| 自動路由預載                         | ✅                                               | ✅                                                    | ✅                                                    |
+| 路由預載延遲                        | ✅                                               | 🔶                                                    | 🛑                                                    |
+| 路徑參數                                    | ✅                                               | ✅                                                    | ✅                                                    |
+| 型別安全的路徑參數                           | ✅                                               | ✅                                                    | 🛑                                                    |
+| 型別安全的路由上下文                         | ✅                                               | 🛑                                                    | 🛑                                                    |
+| 路徑參數驗證                          | ✅                                               | 🛑                                                    | 🛑                                                    |
+| 自訂路徑參數解析/序列化        | ✅                                               | 🛑                                                    | 🛑                                                    |
+| 排名路由                                  | ✅                                               | ✅                                                    | ✅                                                    |
+| 啟用連結客製化                      | ✅                                               | ✅                                                    | ✅                                                    |
+| 樂觀 UI                                  | ✅                                               | ✅                                                    | 🔶                                                    |
+| 型別安全的絕對 + 相對導航        | ✅                                               | 🟡 (1/5 透過 `buildHref` 工具)                         | 🟠 (IDE 外掛)                                       |
+| 路由掛載/轉換/卸載事件          | ✅                                               | 🛑                                                    | 🛑                                                    |
+| 開發者工具                                       | ✅                                               | 🟠                                                    | 🛑                                                    |
+| 基本搜尋參數                            | ✅                                               | ✅                                                    | ✅                                                    |
+| 搜尋參數 Hooks                             | ✅                                               | ✅                                                    | ✅                                                    |
+| `<Link/>`/`useNavigate` 搜尋參數 API       | ✅                                               | 🟡 (僅透過 `to`/`search` 選項支援搜尋字串) | 🟡 (僅透過 `to`/`search` 選項支援搜尋字串) |
+| JSON 搜尋參數                             | ✅                                               | 🔶                                                    | 🔶                                                    |
+| 型別安全的搜尋參數                         | ✅                                               | 🛑                                                    | 🛑                                                    |
+| 搜尋參數結構描述驗證                 | ✅                                               | 🛑                                                    | 🛑                                                    |
+| 搜尋參數不可變性 + 結構共享 | ✅                                               | 🔶                                                    | 🛑                                                    |
+| 自訂搜尋參數解析/序列化      | ✅                                               | 🔶                                                    | 🛑                                                    |
+| 搜尋參數中介軟體                        | ✅                                               | 🛑                                                    | 🛑                                                    |
+| Suspense 路由元素                        | ✅                                               | ✅                                                    | ✅                                                    |
+| 路由錯誤元素                           | ✅                                               | ✅                                                    | ✅                                                    |
+| 路由載入中元素                         | ✅                                               | ✅                                                    | ✅                                                    |
+| `<Block>`/`useBlocker`                         | ✅                                               | 🔶 (不支援硬重新載入或跨來源導航)       | 🛑                                                    |
+| 延遲原語                            | ✅                                               | ✅                                                    | ✅                                                    |
+| 導航捲動復原                  | ✅                                               | ✅                                                    | ❓                                                    |
+| 元素捲動復原                      | ✅                                               | 🛑                                                    | 🛑                                                    |
+| 非同步捲動復原                       | ✅                                               | 🛑                                                    | 🛑                                                    |
+| 路由失效                            | ✅                                               | ✅                                                    | ✅                                                    |
+| 執行時路由操作（戰爭迷霧）        | 🛑                                               | ✅                                                    | ✅                                                    |
+| 平行路由                                | 🛑                                               | 🛑                                                    | ✅                                                    |
 | --                                             | --                                               | --                                                    | --                                                    |
-| **Full Stack**                                 | --                                               | --                                                    | --                                                    |
+| **全端功能**                                 | --                                               | --                                                    | --                                                    |
 | SSR                                            | ✅                                               | ✅                                                    | ✅                                                    |
-| Streaming SSR                                  | ✅                                               | ✅                                                    | ✅                                                    |
-| Generic RPCs                                   | ✅                                               | 🛑                                                    | 🛑                                                    |
-| Generic RPC Middleware                         | ✅                                               | 🛑                                                    | 🛑                                                    |
+| 串流式 SSR                                  | ✅                                               | ✅                                                    | ✅                                                    |
+| 通用 RPC                                   | ✅                                               | 🛑                                                    | 🛑                                                    |
+| 通用 RPC 中介軟體                         | ✅                                               | 🛑                                                    | 🛑                                                    |
 | React Server Functions                         | ✅                                               | 🛑                                                    | ✅                                                    |
-| React Server Function Middleware               | ✅                                               | 🛑                                                    | 🛑                                                    |
-| API Routes                                     | ✅                                               | ✅                                                    | ✅                                                    |
-| API Middleware                                 | ✅                                               | ✅                                                    | ✅                                                    |
-| React Server Components                        | 🛑                                               | 🟡 (Experimental)                                     | ✅                                                    |
+| React Server Function 中介軟體               | ✅                                               | 🛑                                                    | 🛑                                                    |
+| API 路由                                     | ✅                                               | ✅                                                    | ✅                                                    |
+| API 中介軟體                                 | ✅                                               | ✅                                                    | ✅                                                    |
+| React Server Components                        | 🛑                                               | 🟡 (實驗性)                                     | ✅                                                    |
 | `<Form>` API                                   | 🛑                                               | ✅                                                    | ✅                                                    |
 
 [bp-tanstack-router]: https://badgen.net/bundlephobia/minzip/@tanstack/react-router

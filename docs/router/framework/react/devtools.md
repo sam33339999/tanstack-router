@@ -1,56 +1,56 @@
 ---
-title: Devtools
+title: 開發者工具
 ---
 
-> Link, take this sword... I mean Devtools!... to help you on your way!
+> Link，拿著這把劍...我是說開發者工具！...來幫助你的旅程！
 
-Wave your hands in the air and shout hooray because TanStack Router comes with dedicated devtools! 🥳
+舉起你的雙手在空中歡呼，因為 TanStack Router 附帶了專用的開發者工具！🥳
 
-When you begin your TanStack Router journey, you'll want these devtools by your side. They help visualize all of the inner workings of TanStack Router and will likely save you hours of debugging if you find yourself in a pinch!
+當你開始 TanStack Router 之旅時，你會希望這些開發者工具陪在你身邊。它們有助於視覺化 TanStack Router 的所有內部運作，如果你遇到困難，它們可能會為你節省數小時的除錯時間！
 
-## Installation
+## 安裝
 
-The devtools are a separate package that you need to install:
+開發者工具是一個需要單獨安裝的套件：
 
 ```sh
 npm install @tanstack/react-router-devtools
 ```
 
-or
+或
 
 ```sh
 pnpm add @tanstack/react-router-devtools
 ```
 
-or
+或
 
 ```sh
 yarn add @tanstack/react-router-devtools
 ```
 
-or
+或
 
 ```sh
 bun add @tanstack/react-router-devtools
 ```
 
-## Import the Devtools
+## 匯入開發者工具
 
 ```js
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 ```
 
-## Using Devtools in production
+## 在正式環境中使用開發者工具
 
-The Devtools, if imported as `TanStackRouterDevtools` will not be shown in production. If you want to have devtools in an environment with `process.env.NODE_ENV === 'production'`, use instead `TanStackRouterDevtoolsInProd`, which has all the same options:
+如果以 `TanStackRouterDevtools` 匯入，開發者工具在正式環境中不會顯示。如果你想在 `process.env.NODE_ENV === 'production'` 的環境中使用開發者工具，請改用 `TanStackRouterDevtoolsInProd`，它具有所有相同的選項：
 
 ```tsx
 import { TanStackRouterDevtoolsInProd } from '@tanstack/react-router-devtools'
 ```
 
-## Using inside of the `RouterProvider`
+## 在 `RouterProvider` 內使用
 
-The easiest way for the devtools to work is to render them inside of your root route (or any other route). This will automatically connect the devtools to the router instance.
+讓開發者工具運作的最簡單方法是在根路由（或任何其他路由）中渲染它們。這將自動將開發者工具連接到路由器實例。
 
 ```tsx
 const rootRoute = createRootRoute({
@@ -63,7 +63,7 @@ const rootRoute = createRootRoute({
 })
 
 const routeTree = rootRoute.addChildren([
-  // ... other routes
+  // ... 其他路由
 ])
 
 const router = createRouter({
@@ -75,9 +75,9 @@ function App() {
 }
 ```
 
-## Manually passing the Router Instance
+## 手動傳遞路由器實例
 
-If rendering the devtools inside of the `RouterProvider` isn't your cup of tea, a `router` prop for the devtools accepts the same `router` instance you pass to the `Router` component. This makes it possible to place the devtools anywhere on the page, not just inside the provider:
+如果在 `RouterProvider` 內渲染開發者工具不是你的菜，開發者工具的 `router` prop 接受與你傳遞給 `Router` 元件相同的 `router` 實例。這使得可以將開發者工具放置在頁面上的任何位置，而不僅僅是在 provider 內：
 
 ```tsx
 function App() {
@@ -90,11 +90,11 @@ function App() {
 }
 ```
 
-## Floating Mode
+## 浮動模式
 
-Floating Mode will mount the devtools as a fixed, floating element in your app and provide a toggle in the corner of the screen to show and hide the devtools. This toggle state will be stored and remembered in localStorage across reloads.
+浮動模式會將開發者工具作為固定的浮動元素掛載在你的應用程式中，並在螢幕角落提供一個切換按鈕來顯示和隱藏開發者工具。這個切換狀態會在重新載入時儲存並記住在 localStorage 中。
 
-Place the following code as high in your React app as you can. The closer it is to the root of the page, the better it will work!
+將以下程式碼盡可能放在 React 應用程式的高位置。越接近頁面根部，運作效果越好！
 
 ```js
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
@@ -109,38 +109,38 @@ function App() {
 }
 ```
 
-### Devtools Options
+### 開發者工具選項
 
 - `router: Router`
-  - The router instance to connect to.
+  - 要連接的路由器實例。
 - `initialIsOpen: Boolean`
-  - Set this `true` if you want the devtools to default to being open.
+  - 如果你希望開發者工具預設為開啟狀態，請將此設為 `true`。
 - `panelProps: PropsObject`
-  - Use this to add props to the panel. For example, you can add `className`, `style` (merge and override default style), etc.
+  - 用於將 props 新增到面板。例如，你可以新增 `className`、`style`（合併和覆蓋預設樣式）等。
 - `closeButtonProps: PropsObject`
-  - Use this to add props to the close button. For example, you can add `className`, `style` (merge and override default style), `onClick` (extend default handler), etc.
+  - 用於將 props 新增到關閉按鈕。例如，你可以新增 `className`、`style`（合併和覆蓋預設樣式）、`onClick`（擴充預設處理程序）等。
 - `toggleButtonProps: PropsObject`
-  - Use this to add props to the toggle button. For example, you can add `className`, `style` (merge and override default style), `onClick` (extend default handler), etc.
+  - 用於將 props 新增到切換按鈕。例如，你可以新增 `className`、`style`（合併和覆蓋預設樣式）、`onClick`（擴充預設處理程序）等。
 - `position?: "top-left" | "top-right" | "bottom-left" | "bottom-right"`
-  - Defaults to `bottom-left`.
-  - The position of the TanStack Router logo to open and close the devtools panel.
+  - 預設為 `bottom-left`。
+  - TanStack Router 標誌的位置，用於開啟和關閉開發者工具面板。
 - `shadowDOMTarget?: ShadowRoot`
-  - Specifies a Shadow DOM target for the devtools.
-  - By default, devtool styles are applied to the `<head>` tag of the main document (light DOM). When a `shadowDOMTarget` is provided, styles will be applied within this Shadow DOM instead.
+  - 為開發者工具指定 Shadow DOM 目標。
+  - 預設情況下，開發者工具樣式會套用到主文件（light DOM）的 `<head>` 標籤。當提供 `shadowDOMTarget` 時，樣式將改為套用在此 Shadow DOM 內。
 - `containerElement?: string | any`
-  - Use this to render the devtools inside a different type of container element for ally purposes.
-  - Any string which corresponds to a valid intrinsic JSX element is allowed.
-  - Defaults to 'footer'.
+  - 用於將開發者工具渲染在不同類型的容器元素內，以達到無障礙目的。
+  - 允許任何對應到有效內建 JSX 元素的字串。
+  - 預設為 'footer'。
 
-## Fixed Mode
+## 固定模式
 
-To control the position of the devtools, import the `TanStackRouterDevtoolsPanel`:
+要控制開發者工具的位置，請匯入 `TanStackRouterDevtoolsPanel`：
 
 ```js
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 ```
 
-It can then be attached to provided shadow DOM target:
+然後可以將其附加到提供的 shadow DOM 目標：
 
 ```js
 <TanStackRouterDevtoolsPanel
@@ -149,11 +149,11 @@ It can then be attached to provided shadow DOM target:
 />
 ```
 
-Click [here](https://tanstack.com/router/latest/docs/framework/react/examples/basic-devtools-panel) to see a live example of this in StackBlitz.
+點擊[這裡](https://tanstack.com/router/latest/docs/framework/react/examples/basic-devtools-panel)查看在 StackBlitz 中的實際範例。
 
-## Embedded Mode
+## 嵌入模式
 
-Embedded Mode will embed the devtools as a regular component in your application. You can style it however you'd like after that!
+嵌入模式會將開發者工具作為應用程式中的一般元件嵌入。之後你可以隨心所欲地為其設定樣式！
 
 ```js
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
@@ -172,20 +172,20 @@ function App() {
 }
 ```
 
-### DevtoolsPanel Options
+### DevtoolsPanel 選項
 
 - `router: Router`
-  - The router instance to connect to.
+  - 要連接的路由器實例。
 - `style: StyleObject`
-  - The standard React style object used to style a component with inline styles.
+  - 用於使用內嵌樣式來設定元件樣式的標準 React 樣式物件。
 - `className: string`
-  - The standard React className property used to style a component with classes.
+  - 用於使用類別來設定元件樣式的標準 React className 屬性。
 - `isOpen?: boolean`
-  - A boolean variable indicating whether the panel is open or closed.
+  - 一個布林變數，指示面板是開啟還是關閉。
 - `setIsOpen?: (isOpen: boolean) => void`
-  - A function that toggles the open and close state of the panel.
+  - 一個切換面板開啟和關閉狀態的函式。
 - `handleDragStart?: (e: any) => void`
-  - Handles the opening and closing the devtools panel.
+  - 處理開發者工具面板的開啟和關閉。
 - `shadowDOMTarget?: ShadowRoot`
-  - Specifies a Shadow DOM target for the devtools.
-  - By default, devtool styles are applied to the `<head>` tag of the main document (light DOM). When a `shadowDOMTarget` is provided, styles will be applied within this Shadow DOM instead.
+  - 為開發者工具指定 Shadow DOM 目標。
+  - 預設情況下，開發者工具樣式會套用到主文件（light DOM）的 `<head>` 標籤。當提供 `shadowDOMTarget` 時，樣式將改為套用在此 Shadow DOM 內。

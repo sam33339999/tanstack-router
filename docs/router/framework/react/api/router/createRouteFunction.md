@@ -1,21 +1,21 @@
 ---
 id: createRouteFunction
-title: createRoute function
+title: createRoute 函式
 ---
 
-The `createRoute` function implements returns a [`Route`](../RouteType.md) instance. A route instance can then be passed to a root route's children to create a route tree, which is then passed to the router.
+`createRoute` 函式實作返回一個 [`Route`](../RouteType.md) 實例。路由實例隨後可以傳遞給根路由的子路由以建立路由樹，然後傳遞給路由器。
 
-## createRoute options
+## createRoute 選項
 
-- Type: [`RouteOptions`](../RouteOptionsType.md)
-- Required
-- The options that will be used to configure the route instance
+- 型別：[`RouteOptions`](../RouteOptionsType.md)
+- 必要的
+- 用於配置路由實例的選項
 
-## createRoute returns
+## createRoute 回傳值
 
-A new [`Route`](../RouteType.md) instance.
+一個新的 [`Route`](../RouteType.md) 實例。
 
-## Examples
+## 範例
 
 ```tsx
 import { createRoute } from '@tanstack/react-router'

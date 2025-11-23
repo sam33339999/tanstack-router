@@ -1,38 +1,38 @@
 ---
 id: catchNotFoundComponent
-title: CatchNotFound Component
+title: CatchNotFound 元件
 ---
 
-The `CatchNotFound` component is a component that catches not-found errors thrown by its children, renders a fallback component and optionally calls the `onCatch` callback. It resets when the pathname changes.
+`CatchNotFound` 元件是一個捕獲其子元件拋出的找不到錯誤、渲染後備元件並可選擇性地呼叫 `onCatch` 回呼的元件。當路徑名稱變更時，它會重置。
 
-## CatchNotFound props
+## CatchNotFound 屬性
 
-The `CatchNotFound` component accepts the following props:
+`CatchNotFound` 元件接受以下屬性：
 
-### `props.children` prop
+### `props.children` 屬性
 
-- Type: `React.ReactNode`
-- Required
-- The component's children to render when there is no error
+- 型別：`React.ReactNode`
+- 必要的
+- 當沒有錯誤時要渲染的元件子元素
 
-### `props.fallback` prop
+### `props.fallback` 屬性
 
-- Type: `(error: NotFoundError) => React.ReactElement`
-- Optional
-- The component to render when there is an error
+- 型別：`(error: NotFoundError) => React.ReactElement`
+- 可選的
+- 當發生錯誤時要渲染的元件
 
-### `props.onCatch` prop
+### `props.onCatch` 屬性
 
-- Type: `(error: any) => void`
-- Optional
-- A callback that will be called with the error that was thrown by the component's children
+- 型別：`(error: any) => void`
+- 可選的
+- 一個回呼，將使用元件子元素拋出的錯誤來呼叫
 
-## CatchNotFound returns
+## CatchNotFound 回傳值
 
-- Returns the component's children if there is no error.
-- Returns the `fallback` if there is an error.
+- 如果沒有錯誤，則返回元件的子元素。
+- 如果有錯誤，則返回 `fallback`。
 
-## Examples
+## 範例
 
 ```tsx
 import { CatchNotFound } from '@tanstack/react-router'

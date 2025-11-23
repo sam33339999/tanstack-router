@@ -1,141 +1,141 @@
 ---
-title: Overview
+title: 概覽
 ---
 
-**TanStack Router is a router for building React and Solid applications**. Some of its features include:
+**TanStack Router 是一個用於建構 React 和 Solid 應用程式的路由器**。其功能包括：
 
-- 100% inferred TypeScript support
-- Typesafe navigation
-- Nested Routing and layout routes (with pathless layouts)
-- Built-in Route Loaders w/ SWR Caching
-- Designed for client-side data caches (TanStack Query, SWR, etc.)
-- Automatic route prefetching
-- Asynchronous route elements and error boundaries
-- File-based Route Generation
-- Typesafe JSON-first Search Params state management APIs
-- Path and Search Parameter Schema Validation
-- Search Param Navigation APIs
-- Custom Search Param parser/serializer support
-- Search param middleware
-- Route matching/loading middleware
+- 100% 推斷式 TypeScript 支援
+- 型別安全的導航
+- 巢狀路由和版面路由（支援無路徑版面）
+- 內建路由載入器，具備 SWR 快取功能
+- 專為客戶端資料快取設計（TanStack Query、SWR 等）
+- 自動路由預載
+- 非同步路由元素和錯誤邊界
+- 基於檔案的路由生成
+- 型別安全、JSON 優先的搜尋參數狀態管理 API
+- 路徑和搜尋參數的結構描述驗證
+- 搜尋參數導航 API
+- 自訂搜尋參數解析器/序列化器支援
+- 搜尋參數中介軟體
+- 路由比對/載入中介軟體
 
-To get started quickly, head to the next page. For a more lengthy explanation, buckle up while I bring you up to speed!
+想要快速開始，請前往下一頁。如果想要更詳細的說明，請繫好安全帶，讓我帶你快速上手！
 
-## "A Fork in the Route"
+## "路由的分岔點"
 
-Using a router to build applications is widely regarded as a must-have and is usually one of the first choices you’ll make in your tech stack.
+使用路由器來建構應用程式被廣泛認為是必備的，通常也是你在技術堆疊中首先要做的選擇之一。
 
-## Why TanStack Router?
+## 為什麼選擇 TanStack Router？
 
-TanStack Router delivers on the same fundamental expectations as other routers that you’ve come to expect:
+TanStack Router 提供了與其他路由器相同的基本功能，這些都是你所期望的：
 
-- Nested routes, layout routes, grouped routes
-- File-based Routing
-- Parallel data loading
-- Prefetching
-- URL Path Params
-- Error Boundaries and Handling
+- 巢狀路由、版面路由、群組路由
+- 基於檔案的路由
+- 平行資料載入
+- 預載
+- URL 路徑參數
+- 錯誤邊界和處理
 - SSR
-- Route Masking
+- 路由遮罩
 
-And it also delivers some new features that raise the bar:
+同時也提供了一些提升標準的新功能：
 
-- 100% inferred TypeScript support
-- Typesafe navigation
-- Built-in SWR Caching for loaders
-- Designed for client-side data caches (TanStack Query, SWR, etc.)
-- Typesafe JSON-first Search Params state management APIs
-- Path and Search Parameter Schema Validation
-- Search Parameter Navigation APIs
-- Custom Search Param parser/serializer support
-- Search param middleware
-- Inherited Route Context
-- Mixed file-based and code-based routing
+- 100% 推斷式 TypeScript 支援
+- 型別安全的導航
+- 內建的載入器 SWR 快取
+- 專為客戶端資料快取設計（TanStack Query、SWR 等）
+- 型別安全、JSON 優先的搜尋參數狀態管理 API
+- 路徑和搜尋參數的結構描述驗證
+- 搜尋參數導航 API
+- 自訂搜尋參數解析器/序列化器支援
+- 搜尋參數中介軟體
+- 繼承的路由上下文
+- 混合檔案式和程式碼式路由
 
-Let’s dive into some of the more important ones in more detail!
+讓我們更詳細地探討一些更重要的功能！
 
-## 100% Inferred TypeScript Support
+## 100% 推斷式 TypeScript 支援
 
-Everything these days is written “in Typescript” or at the very least offers type definitions that are veneered over runtime functionality, but too few packages in the ecosystem actually design their APIs with TypeScript in mind. So while I’m pleased that your router is auto-completing your option fields and catching a few property/method typos here and there, there is much more to be had.
+現在所有東西都是用 "TypeScript" 寫的，或者至少提供了覆蓋在執行時功能上的型別定義，但生態系統中真正在設計 API 時就考慮到 TypeScript 的套件卻太少了。因此，雖然你的路由器能自動完成選項欄位並捕捉一些屬性/方法的拼寫錯誤很不錯，但還有更多可以做到的。
 
-- TanStack Router is fully aware of all of your routes and their configuration at any given point in your code. This includes the path, path params, search params, context, and any other configuration you’ve provided. Ultimately this means that you can navigate to any route in your app with 100% type safety and confidence that your link or navigate call will succeed.
-- TanStack Router provides lossless type-inference. It uses countless generic type parameters to enforce and propagate any type information you give it throughout the rest of its API and ultimately your app. No other router offers this level of type safety and developer confidence.
+- TanStack Router 完全知道你程式碼中任何時刻的所有路由及其配置。這包括路徑、路徑參數、搜尋參數、上下文以及你提供的任何其他配置。這最終意味著你可以以 100% 的型別安全導航到應用程式中的任何路由，並確信你的連結或導航呼叫會成功。
+- TanStack Router 提供無損的型別推斷。它使用無數的泛型型別參數來強制執行並傳播你提供的任何型別資訊到其 API 的其餘部分，最終到達你的應用程式。沒有其他路由器提供這種等級的型別安全性和開發者信心。
 
-What does all of that mean for you?
+這對你意味著什麼？
 
-- Faster feature development with auto-completion and type hints
-- Safer and faster refactors
-- Confidence that your code will work as expected
+- 透過自動完成和型別提示加速功能開發
+- 更安全、更快速的重構
+- 對你的程式碼能按預期工作充滿信心
 
-## 1st Class Search Parameters
+## 一流的搜尋參數
 
-Search parameters are often an afterthought, treated like a black box of strings (or string) that you can parse and update, but not much else. Existing solutions are **not** type-safe either, adding to the caution that is required to deal with them. Even the most "modern" frameworks and routers leave it up to you to figure out how to manage this state. Sometimes they'll parse the search string into an object for you, or sometimes you're left to do it yourself with `URLSearchParams`.
+搜尋參數經常是事後才想到的，被視為一個字串（或多個字串）的黑盒，你可以解析和更新它，但僅此而已。現有的解決方案也**不是**型別安全的，這增加了處理它們時所需的謹慎。即使是最"現代"的框架和路由器也會讓你自己去想辦法管理這個狀態。有時它們會為你將搜尋字串解析成物件，或者有時你需要自己使用 `URLSearchParams` 來完成。
 
-Let's step back and remember that **search params are the most powerful state manager in your entire application.** They are global, serializable, bookmarkable, and shareable making them the perfect place to store any kind of state that needs to survive a page refresh or a social share.
+讓我們退一步記住，**搜尋參數是整個應用程式中最強大的狀態管理器。**它們是全域的、可序列化的、可加入書籤的、可分享的，這使它們成為儲存任何需要在頁面重新整理或社群分享後保留的狀態的完美位置。
 
-To live up to that responsibility, search parameters are a first-class citizen in TanStack Router. While still based on standard URLSearchParams, TanStack Router uses a powerful parser/serializer to manage deeper and more complex data structures in your search params, all while keeping them type-safe and easy to work with.
+為了履行這一責任，搜尋參數在 TanStack Router 中是一流的公民。雖然仍然基於標準的 URLSearchParams，TanStack Router 使用強大的解析器/序列化器來管理搜尋參數中更深層、更複雜的資料結構，同時保持它們的型別安全且易於使用。
 
-**It's like having `useState` right in the URL!**
+**就像在 URL 中直接使用 `useState`！**
 
-Search parameters are:
+搜尋參數具有以下特性：
 
-- Automatically parsed and serialized as JSON
-- Validated and typed
-- Inherited from parent routes
-- Accessible in loaders, components, and hooks
-- Easily modified with the useSearch hook, Link, navigate, and router.navigate APIs
-- Customizable with a custom search filters and middleware
-- Subscribed via fine-grained search param selectors for efficient re-renders
+- 自動解析並序列化為 JSON
+- 經過驗證和型別化
+- 從父路由繼承
+- 可在載入器、元件和 hooks 中存取
+- 可透過 useSearch hook、Link、navigate 和 router.navigate API 輕鬆修改
+- 可透過自訂搜尋過濾器和中介軟體進行客製化
+- 透過細粒度的搜尋參數選擇器訂閱以實現高效的重新渲染
 
-Once you start using TanStack Router's search parameters, you'll wonder how you ever lived without them.
+一旦你開始使用 TanStack Router 的搜尋參數，你會驚訝於以前是如何沒有它們的情況下生存的。
 
-## Built-In Caching and Friendly Data Loading
+## 內建快取和友善的資料載入
 
-Data loading is a critical part of any application and while most existing routers offer some form of critical data loading APIs, they often fall short when it comes to caching and data lifecycle management. Existing solutions suffer from a few common problems:
+資料載入是任何應用程式的關鍵部分，雖然大多數現有路由器提供某種形式的關鍵資料載入 API，但它們在快取和資料生命週期管理方面往往不足。現有解決方案存在一些常見問題：
 
-- No caching at all. Data is always fresh, but your users are left waiting for frequently accessed data to load over and over again.
-- Overly-aggressive caching. Data is cached for too long, leading to stale data and a poor user experience.
-- Blunt invalidation strategies and APIs. Data may be invalidated too often, leading to unnecessary network requests and wasted resources, or you may not have any fine-grained control over when data is invalidated at all.
+- 完全沒有快取。資料總是最新的，但你的使用者卻要一次又一次地等待頻繁存取的資料載入。
+- 過度積極的快取。資料快取時間過長，導致資料過時和糟糕的使用者體驗。
+- 粗糙的失效策略和 API。資料可能失效得太頻繁，導致不必要的網路請求和資源浪費，或者你可能根本沒有對資料何時失效的細粒度控制。
 
-TanStack Router solves these problems with a two-prong approach to caching and data loading:
+TanStack Router 透過雙管齊下的方法解決了這些問題：
 
-### Built-in Cache
+### 內建快取
 
-TanStack Router provides a light-weight built-in caching layer that works seamlessly with the Router. This caching layer is loosely based on TanStack Query, but with fewer features and a much smaller API surface area. Like TanStack Query, sane but powerful defaults guarantee that your data is cached for reuse, invalidated when necessary, and garbage collected when not in use. It also provides a simple API for invalidating the cache manually when needed.
+TanStack Router 提供了一個輕量級的內建快取層，與路由器無縫配合。這個快取層鬆散地基於 TanStack Query，但功能更少，API 表面積也小得多。像 TanStack Query 一樣，合理但強大的預設值保證你的資料被快取以供重複使用，在必要時失效，並在不使用時進行垃圾回收。它還提供了一個簡單的 API，可在需要時手動使快取失效。
 
-### Flexible & Powerful Data Lifecycle APIs
+### 靈活且強大的資料生命週期 API
 
-TanStack Router is designed with a flexible and powerful data loading API that more easily integrates with existing data fetching libraries like TanStack Query, SWR, Apollo, Relay, or even your own custom data fetching solution. Configurable APIs like `context`, `beforeLoad`, `loaderDeps` and `loader` work in unison to make it easy to define declarative data dependencies, prefetch data, and manage the lifecycle of an external data source with ease.
+TanStack Router 設計了靈活且強大的資料載入 API，可以更輕鬆地與現有的資料獲取函式庫整合，如 TanStack Query、SWR、Apollo、Relay，甚至是你自己的自訂資料獲取解決方案。可配置的 API，如 `context`、`beforeLoad`、`loaderDeps` 和 `loader`，協同工作，使定義宣告式資料相依性、預載資料和輕鬆管理外部資料來源的生命週期變得容易。
 
-## Inherited Route Context
+## 繼承的路由上下文
 
-TanStack Router's router and route context is a powerful feature that allows you to define context that is specific to a route which is then inherited by all child routes. Even the router and root routes themselves can provide context. Context can be built up both synchronously and asynchronously, and can be used to share data, configuration, or even functions between routes and route configurations. This is especially useful for scenarios like:
+TanStack Router 的路由器和路由上下文是一個強大的功能，允許你定義特定於路由的上下文，然後由所有子路由繼承。甚至路由器和根路由本身也可以提供上下文。上下文可以同步和非同步地建構，並可用於在路由和路由配置之間共享資料、配置，甚至是函式。這對以下場景特別有用：
 
-- Authentication and Authorization
-- Hybrid SSR/CSR data fetching and preloading
-- Theming
-- Singletons and global utilities
-- Curried or partial application across preloading, loading, and rendering stages
+- 身份驗證和授權
+- 混合 SSR/CSR 資料獲取和預載
+- 主題設定
+- 單例和全域工具
+- 跨預載、載入和渲染階段的柯里化或部分應用
 
-Also, what would route context be if it weren't type-safe? TanStack Router's route context is fully type-safe and inferred at zero cost to you.
+此外，如果路由上下文不是型別安全的，那它還算什麼？TanStack Router 的路由上下文是完全型別安全的，並且對你來說是零成本的推斷。
 
-## File-based and/or Code-Based Routing
+## 基於檔案和/或基於程式碼的路由
 
-TanStack Router supports both file-based and code-based routing at the same time. This flexibility allows you to choose the approach that best fits your project's needs.
+TanStack Router 同時支援基於檔案和基於程式碼的路由。這種靈活性允許你選擇最適合專案需求的方法。
 
-TanStack Router's file-based routing approach is uniquely user-facing. Route configuration is generated for you either by the Vite plugin or TanStack Router CLI, leaving the usage of said generated code up to you! This means that you're always in total control of your routes and router, even if you use file-based routing.
+TanStack Router 的基於檔案的路由方法是獨特的面向使用者的。路由配置由 Vite 外掛或 TanStack Router CLI 為你生成，將生成程式碼的使用權留給你！這意味著即使你使用基於檔案的路由，你也始終完全控制你的路由和路由器。
 
-## Acknowledgements
+## 致謝
 
-TanStack Router builds on concepts and patterns popularized by many other OSS projects, including:
+TanStack Router 建立在許多其他 OSS 專案推廣的概念和模式之上，包括：
 
 - [TRPC](https://trpc.io/)
 - [Remix](https://remix.run)
 - [Chicane](https://swan-io.github.io/chicane/)
 - [Next.js](https://nextjs.org)
 
-We acknowledge the investment, risk and research that went into their development, but are excited to push the bar they have set even higher.
+我們承認投入在它們開發中的投資、風險和研究，但我們很興奮能將它們設定的標準推得更高。
 
-## Let's go!
+## 開始吧！
 
-Enough overview, there's so much more to do with TanStack Router. Hit that next button and let's get started!
+概覽就到此為止，TanStack Router 還有更多事情可以做。點擊下一個按鈕，讓我們開始吧！

@@ -1,63 +1,63 @@
 ---
 id: data-loading
-title: Data Loading
+title: 資料載入
 ---
 
-Data loading is a common concern for web applications and is related to routing. When loading a page for your app, it's ideal if all of the page's async requirements are fetched and fulfilled as early as possible, in parallel. The router is the best place to coordinate these async dependencies as it's usually the only place in your app that knows where users are headed before content is rendered.
+資料載入是網頁應用程式的常見需求，並且與路由密切相關。當載入應用程式的頁面時，理想情況是盡早並行地獲取和完成頁面的所有非同步需求。路由器是協調這些非同步依賴的最佳位置，因為它通常是應用程式中唯一在內容渲染之前就知道使用者要去哪裡的地方。
 
-You may be familiar with `getServerSideProps` from Next.js or `loader`s from Remix/React-Router. TanStack Router has similar functionality to preload/load assets on a per-route basis in parallel allowing it to render as quickly as possible as it fetches via suspense.
+你可能熟悉 Next.js 的 `getServerSideProps` 或 Remix/React-Router 的 `loader`。TanStack Router 具有類似的功能，可以在每個路由的基礎上並行預載入/載入資源，透過 suspense 獲取資料，使其能夠盡快渲染。
 
-Beyond these normal expectations of a router, TanStack Router goes above and beyond and provides **built-in SWR Caching**, a long-term in-memory caching layer for route loaders. This means that you can use TanStack Router to both preload data for your routes so they load instantaneously or temporarily cache route data for previously visited routes to use again later.
+除了路由器的這些正常功能之外，TanStack Router 更進一步提供了**內建的 SWR 快取**，這是一個用於路由載入器的長期記憶體內快取層。這意味著你可以使用 TanStack Router 來預載入路由的資料，使其能夠即時載入，或者暫時快取先前訪問過的路由資料以便稍後再次使用。
 
-## The route loading lifecycle
+## 路由載入生命週期
 
-Every time a URL/history update is detected, the router executes the following sequence:
+每次偵測到 URL/歷史記錄更新時，路由器會執行以下順序：
 
-- Route Matching (Top-Down)
+- 路由匹配（由上而下）
   - `route.params.parse`
   - `route.validateSearch`
-- Route Pre-Loading (Serial)
+- 路由預載入（串列）
   - `route.beforeLoad`
   - `route.onError`
     - `route.errorComponent` / `parentRoute.errorComponent` / `router.defaultErrorComponent`
-- Route Loading (Parallel)
+- 路由載入（並行）
   - `route.component.preload?`
   - `route.loader`
-    - `route.pendingComponent` (Optional)
+    - `route.pendingComponent`（選用）
     - `route.component`
   - `route.onError`
     - `route.errorComponent` / `parentRoute.errorComponent` / `router.defaultErrorComponent`
 
-## To Router Cache or not to Router Cache?
+## 要使用路由器快取還是不使用？
 
-There is a high possibility that TanStack's router cache will be a good fit for most smaller to medium size applications, but it's important to understand the tradeoffs of using it vs a more robust caching solution like TanStack Query:
+TanStack 的路由器快取很有可能適合大多數小型到中型應用程式，但重要的是要了解使用它與使用更強大的快取解決方案（如 TanStack Query）之間的權衡：
 
-TanStack Router Cache Pros:
+TanStack 路由器快取的優點：
 
-- Built-in, easy to use, no extra dependencies
-- Handles deduping, preloading, loading, stale-while-revalidate, background refetching on a per-route basis
-- Coarse invalidation (invalidate all routes and cache at once)
-- Automatic garbage collection
-- Works great for apps that share little data between routes
-- "Just works" for SSR
+- 內建、易於使用、無額外依賴
+- 在每個路由的基礎上處理去重、預載入、載入、過期重新驗證、背景重新獲取
+- 粗粒度失效（一次使所有路由和快取失效）
+- 自動垃圾回收
+- 非常適合路由之間共享資料較少的應用程式
+- 對 SSR 來說「開箱即用」
 
-TanStack Router Cache Cons:
+TanStack 路由器快取的缺點：
 
-- No persistence adapters/model
-- No shared caching/deduping between routes
-- No built-in mutation APIs (a basic `useMutation` hook is provided in many examples that may be sufficient for many use cases)
-- No built-in cache-level optimistic update APIs (you can still use ephemeral state from something like a `useMutation` hook to achieve this at the component level)
+- 沒有持久化適配器/模型
+- 路由之間沒有共享快取/去重
+- 沒有內建的變更 API（許多範例中提供了基本的 `useMutation` hook，對於許多使用情境可能已足夠）
+- 沒有內建的快取級別樂觀更新 API（你仍然可以使用類似 `useMutation` hook 的臨時狀態在元件級別實現這一點）
 
 > [!TIP]
-> If you know right away that you'd like to or need to use something more robust like TanStack Query, skip to the [External Data Loading](../external-data-loading.md) guide.
+> 如果你馬上就知道想要或需要使用更強大的東西，如 TanStack Query，請跳到[外部資料載入](../external-data-loading.md)指南。
 
-## Using the Router Cache
+## 使用路由器快取
 
-The router cache is built-in and is as easy as returning data from any route's `loader` function. Let's learn how!
+路由器快取是內建的，就像從任何路由的 `loader` 函式返回資料一樣簡單。讓我們來學習如何使用！
 
-## Route `loader`s
+## 路由 `loader`
 
-Route `loader` functions are called when a route match is loaded. They are called with a single parameter which is an object containing many helpful properties. We'll go over those in a bit, but first, let's look at an example of a route `loader` function:
+當載入路由匹配時，會呼叫路由 `loader` 函式。它們會以單一參數呼叫，該參數是一個包含許多有用屬性的物件。我們稍後會介紹這些屬性，但首先，讓我們看一個路由 `loader` 函式的範例：
 
 ```tsx
 // routes/posts.tsx
@@ -66,87 +66,87 @@ export const Route = createFileRoute('/posts')({
 })
 ```
 
-## `loader` Parameters
+## `loader` 參數
 
-The `loader` function receives a single object with the following properties:
+`loader` 函式接收一個包含以下屬性的物件：
 
-- `abortController` - The route's abortController. Its signal is cancelled when the route is unloaded or when the Route is no longer relevant and the current invocation of the `loader` function becomes outdated.
-- `cause` - The cause of the current route match. Can be either one of the following:
-  - `enter` - When the route is matched and loaded after not being matched in the previous location.
-  - `preload` - When the route is being preloaded.
-  - `stay` - When the route is matched and loaded after being matched in the previous location.
-- `context` - The route's context object, which is a merged union of:
-  - Parent route context
-  - This route's context as provided by the `beforeLoad` option
-- `deps` - The object value returned from the `Route.loaderDeps` function. If `Route.loaderDeps` is not defined, an empty object will be provided instead.
-- `location` - The current location
-- `params` - The route's path params
-- `parentMatchPromise` - `Promise<RouteMatch>` (`undefined` for the root route)
-- `preload` - Boolean which is `true` when the route is being preloaded instead of loaded
-- `route` - The route itself
+- `abortController` - 路由的 abortController。當路由卸載或路由不再相關且當前 `loader` 函式的調用變得過時時，它的訊號會被取消。
+- `cause` - 當前路由匹配的原因。可以是以下其中之一：
+  - `enter` - 當路由在先前位置未匹配後被匹配並載入時。
+  - `preload` - 當路由正在預載入時。
+  - `stay` - 當路由在先前位置被匹配後再次被匹配並載入時。
+- `context` - 路由的上下文物件，是以下內容的合併聯集：
+  - 父路由上下文
+  - 由 `beforeLoad` 選項提供的此路由上下文
+- `deps` - 從 `Route.loaderDeps` 函式返回的物件值。如果未定義 `Route.loaderDeps`，則會提供一個空物件。
+- `location` - 當前位置
+- `params` - 路由的路徑參數
+- `parentMatchPromise` - `Promise<RouteMatch>`（根路由為 `undefined`）
+- `preload` - 布林值，當路由正在預載入而不是載入時為 `true`
+- `route` - 路由本身
 
-Using these parameters, we can do a lot of cool things, but first, let's take a look at how we can control it and when the `loader` function is called.
+使用這些參數，我們可以做很多很酷的事情，但首先，讓我們看看如何控制它以及何時呼叫 `loader` 函式。
 
-## Consuming data from `loader`s
+## 從 `loader` 消費資料
 
-To consume data from a `loader`, use the `useLoaderData` hook defined on your Route object.
+要從 `loader` 消費資料，請使用在 Route 物件上定義的 `useLoaderData` hook。
 
 ```tsx
 const posts = Route.useLoaderData()
 ```
 
-If you don't have ready access to your route object (i.e. you're deep in the component tree for the current route), you can use `getRouteApi` to access the same hook (as well as the other hooks on the Route object). This should be preferred over importing the Route object, which is likely to create circular dependencies.
+如果你無法直接存取路由物件（即你在當前路由的元件樹深處），你可以使用 `getRouteApi` 來存取相同的 hook（以及 Route 物件上的其他 hook）。這應該優於匯入 Route 物件，因為後者可能會產生循環依賴。
 
 ```tsx
 import { getRouteApi } from '@tanstack/react-router'
 
-// in your component
+// 在你的元件中
 
 const routeApi = getRouteApi('/posts')
 const data = routeApi.useLoaderData()
 ```
 
-## Dependency-based Stale-While-Revalidate Caching
+## 基於依賴的過期即重新驗證快取
 
-TanStack Router provides a built-in Stale-While-Revalidate caching layer for route loaders that is keyed on the dependencies of a route:
+TanStack Router 為路由載入器提供了內建的過期即重新驗證（Stale-While-Revalidate）快取層，該快取層以路由的依賴項作為鍵值：
 
-- The route's fully parsed pathname
-  - e.g. `/posts/1` vs `/posts/2`
-- Any additional dependencies provided by the `loaderDeps` option
-  - e.g. `loaderDeps: ({ search: { pageIndex, pageSize } }) => ({ pageIndex, pageSize })`
+- 路由完全解析的路徑名
+  - 例如 `/posts/1` 與 `/posts/2`
+- 由 `loaderDeps` 選項提供的任何額外依賴項
+  - 例如 `loaderDeps: ({ search: { pageIndex, pageSize } }) => ({ pageIndex, pageSize })`
 
-Using these dependencies as keys, TanStack Router will cache the data returned from a route's `loader` function and use it to fulfill subsequent requests for the same route match. This means that if a route's data is already in the cache, it will be returned immediately, then **potentially** be refetched in the background depending on the "freshness" of the data.
+使用這些依賴項作為鍵值，TanStack Router 會快取從路由的 `loader` 函式返回的資料，並使用它來滿足相同路由匹配的後續請求。這意味著如果路由的資料已經在快取中，它將立即返回，然後**可能**會在背景中根據資料的「新鮮度」重新獲取。
 
-### Key options
+### 關鍵選項
 
-To control router dependencies and "freshness", TanStack Router provides a plethora of options to control the keying and caching behavior of your route loaders. Let's take a look at them in the order that you are most likely to use them:
+為了控制路由器的依賴項和「新鮮度」，TanStack Router 提供了大量選項來控制路由載入器的鍵值和快取行為。讓我們按照你最可能使用它們的順序來看看：
 
 - `routeOptions.loaderDeps`
-  - A function that supplies you the search params for a router and returns an object of dependencies for use in your `loader` function. When these deps changed from navigation to navigation, it will cause the route to reload regardless of `staleTime`s. The deps are compared using a deep equality check.
+  - 一個函式，為你提供路由器的搜尋參數，並返回一個依賴項物件，供你的 `loader` 函式使用。當這些依賴項在導航之間發生變化時，無論 `staleTime` 如何設定，都會導致路由重新載入。依賴項使用深度相等檢查進行比較。
 - `routeOptions.staleTime`
 - `routerOptions.defaultStaleTime`
-  - The number of milliseconds that a route's data should be considered fresh when attempting to load.
+  - 嘗試載入時，路由資料應被視為新鮮的毫秒數。
 - `routeOptions.preloadStaleTime`
 - `routerOptions.defaultPreloadStaleTime`
-  - The number of milliseconds that a route's data should be considered fresh attempting to preload.
+  - 嘗試預載入時，路由資料應被視為新鮮的毫秒數。
 - `routeOptions.gcTime`
 - `routerOptions.defaultGcTime`
-  - The number of milliseconds that a route's data should be kept in the cache before being garbage collected.
+  - 路由資料在被垃圾回收之前應保留在快取中的毫秒數。
 - `routeOptions.shouldReload`
-  - A function that receives the same `beforeLoad` and `loaderContext` parameters and returns a boolean indicating if the route should reload. This offers one more level of control over when a route should reload beyond `staleTime` and `loaderDeps` and can be used to implement patterns similar to Remix's `shouldLoad` option.
+  - 一個函式，接收與 `beforeLoad` 和 `loaderContext` 相同的參數，並返回一個布林值，指示路由是否應重新載入。除了 `staleTime` 和 `loaderDeps` 之外，這提供了另一層控制路由何時應重新載入的能力，並可用於實現類似 Remix 的 `shouldLoad` 選項的模式。
 
-### ⚠️ Some Important Defaults
+### ⚠️ 一些重要的預設值
 
-- By default, the `staleTime` is set to `0`, meaning that the route's data will always be considered stale and will always be reloaded in the background when the route is rematched.
-- By default, a previously preloaded route is considered fresh for **30 seconds**. This means if a route is preloaded, then preloaded again within 30 seconds, the second preload will be ignored. This prevents unnecessary preloads from happening too frequently. **When a route is loaded normally, the standard `staleTime` is used.**
-- By default, the `gcTime` is set to **30 minutes**, meaning that any route data that has not been accessed in 30 minutes will be garbage collected and removed from the cache.
-- `router.invalidate()` will force all active routes to reload their loaders immediately and mark every cached route's data as stale.
+- 預設情況下，`staleTime` 設定為 `0`，這意味著路由的資料將始終被視為過期，並且在路由重新匹配時總是會在背景中重新載入。
+- 預設情況下，先前預載入的路由被認為在 **30 秒**內是新鮮的。這意味著如果一個路由被預載入，然後在 30 秒內再次預載入，第二次預載入將被忽略。這可以防止不必要的預載入發生得太頻繁。**當路由正常載入時，使用標準的 `staleTime`。**
+- 預設情況下，`gcTime` 設定為 **30 分鐘**，這意味著任何在 30 分鐘內未被存取的路由資料都將被垃圾回收並從快取中移除。
+- `router.invalidate()` 將強制所有活動路由立即重新載入其載入器，並將每個快取路由的資料標記為過期。
 
-### Using `loaderDeps` to access search params
+### 使用 `loaderDeps` 存取搜尋參數
 
-Imagine a `/posts` route supports some pagination via search params `offset` and `limit`. For the cache to uniquely store this data, we need to access these search params via the `loaderDeps` function. By explicitly identifying them, each route match for `/posts` with different `offset` and `limit` won't get mixed up!
+想像一個 `/posts` 路由透過搜尋參數 `offset` 和 `limit` 支援分頁。為了讓快取能夠唯一地儲存這些資料，我們需要透過 `loaderDeps` 函式存取這些搜尋參數。透過明確識別它們，每個具有不同 `offset` 和 `limit` 的 `/posts` 路由匹配就不會混淆！
 
-Once we have these deps in place, the route will always reload when the deps change.
+一旦我們設定了這些依賴項，當依賴項發生變化時，路由將始終重新載入。
 
 ```tsx
 // /routes/posts.tsx
@@ -160,26 +160,26 @@ export const Route = createFileRoute('/posts')({
 })
 ```
 
-### Using `staleTime` to control how long data is considered fresh
+### 使用 `staleTime` 控制資料被視為新鮮的時間長度
 
-By default, `staleTime` for navigations is set to `0`ms (and 30 seconds for preloads) which means that the route's data will always be considered stale and will always be reloaded in the background when the route is matched and navigated to.
+預設情況下，導航的 `staleTime` 設定為 `0` 毫秒（預載入為 30 秒），這意味著路由的資料將始終被視為過期，並且在路由匹配和導航時總是會在背景中重新載入。
 
-**This is a good default for most use cases, but you may find that some route data is more static or potentially expensive to load.** In these cases, you can use the `staleTime` option to control how long the route's data is considered fresh for navigations. Let's take a look at an example:
+**這對於大多數使用情境來說是一個很好的預設值，但你可能會發現某些路由資料更加靜態或載入成本較高。** 在這些情況下，你可以使用 `staleTime` 選項來控制路由資料在導航時被視為新鮮的時間長度。讓我們看一個範例：
 
 ```tsx
 // /routes/posts.tsx
 export const Route = createFileRoute('/posts')({
   loader: () => fetchPosts(),
-  // Consider the route's data fresh for 10 seconds
+  // 將路由的資料視為新鮮 10 秒
   staleTime: 10_000,
 })
 ```
 
-By passing `10_000` to the `staleTime` option, we are telling the router to consider the route's data fresh for 10 seconds. This means that if the user navigates to `/posts` from `/about` within 10 seconds of the last loader result, the route's data will not be reloaded. If the user then navigates to `/posts` from `/about` after 10 seconds, the route's data will be reloaded **in the background**.
+透過將 `10_000` 傳遞給 `staleTime` 選項，我們告訴路由器將路由的資料視為新鮮 10 秒。這意味著如果使用者在最後一次載入器結果的 10 秒內從 `/about` 導航到 `/posts`，路由的資料將不會重新載入。如果使用者在 10 秒後從 `/about` 導航到 `/posts`，路由的資料將在**背景中**重新載入。
 
-## Turning off stale-while-revalidate caching
+## 關閉過期即重新驗證快取
 
-To disable stale-while-revalidate caching for a route, set the `staleTime` option to `Infinity`:
+要停用路由的過期即重新驗證快取，請將 `staleTime` 選項設定為 `Infinity`：
 
 ```tsx
 // /routes/posts.tsx
@@ -189,7 +189,7 @@ export const Route = createFileRoute('/posts')({
 })
 ```
 
-You can even turn this off for all routes by setting the `defaultStaleTime` option on the router:
+你甚至可以透過在路由器上設定 `defaultStaleTime` 選項來為所有路由關閉此功能：
 
 ```tsx
 const router = createRouter({
@@ -198,31 +198,31 @@ const router = createRouter({
 })
 ```
 
-## Using `shouldReload` and `gcTime` to opt-out of caching
+## 使用 `shouldReload` 和 `gcTime` 選擇退出快取
 
-Similar to Remix's default functionality, you may want to configure a route to only load on entry or when critical loader deps change. You can do this by using the `gcTime` option combined with the `shouldReload` option, which accepts either a `boolean` or a function that receives the same `beforeLoad` and `loaderContext` parameters and returns a boolean indicating if the route should reload.
+與 Remix 的預設功能類似，你可能想要設定路由僅在進入時或當關鍵載入器依賴項變更時才載入。你可以透過結合使用 `gcTime` 選項和 `shouldReload` 選項來實現這一點，`shouldReload` 接受一個 `boolean` 值或一個函式，該函式接收與 `beforeLoad` 和 `loaderContext` 相同的參數，並返回一個布林值，指示路由是否應重新載入。
 
 ```tsx
 // /routes/posts.tsx
 export const Route = createFileRoute('/posts')({
   loaderDeps: ({ search: { offset, limit } }) => ({ offset, limit }),
   loader: ({ deps }) => fetchPosts(deps),
-  // Do not cache this route's data after it's unloaded
+  // 在路由卸載後不快取此路由的資料
   gcTime: 0,
-  // Only reload the route when the user navigates to it or when deps change
+  // 僅在使用者導航到該路由或依賴項變更時重新載入路由
   shouldReload: false,
 })
 ```
 
-### Opting out of caching while still preloading
+### 選擇退出快取但仍然預載入
 
-Even though you may opt-out of short-term caching for your route data, you can still get the benefits of preloading! With the above configuration, preloading will still "just work" with the default `preloadGcTime`. This means that if a route is preloaded, then navigated to, the route's data will be considered fresh and will not be reloaded.
+即使你選擇退出路由資料的短期快取，你仍然可以獲得預載入的好處！使用上述設定，預載入仍然會「正常運作」，使用預設的 `preloadGcTime`。這意味著如果路由被預載入，然後導航到該路由，路由的資料將被視為新鮮且不會重新載入。
 
-To opt out of preloading, don't turn it on via the `routerOptions.defaultPreload` or `routeOptions.preload` options.
+要選擇退出預載入，請不要透過 `routerOptions.defaultPreload` 或 `routeOptions.preload` 選項開啟它。
 
-## Passing all loader events to an external cache
+## 將所有載入器事件傳遞給外部快取
 
-We break down this use case in the [External Data Loading](../external-data-loading.md) page, but if you'd like to use an external cache like TanStack Query, you can do so by passing all loader events to your external cache. As long as you are using the defaults, the only change you'll need to make is to set the `defaultPreloadStaleTime` option on the router to `0`:
+我們在[外部資料載入](../external-data-loading.md)頁面中詳細說明了這個使用案例，但如果你想使用像 TanStack Query 這樣的外部快取，你可以透過將所有載入器事件傳遞給你的外部快取來實現。只要你使用預設值，你唯一需要做的更改就是將路由器上的 `defaultPreloadStaleTime` 選項設定為 `0`：
 
 ```tsx
 const router = createRouter({
@@ -231,20 +231,20 @@ const router = createRouter({
 })
 ```
 
-This will ensure that every preload, load, and reload event will trigger your `loader` functions, which can then be handled and deduped by your external cache.
+這將確保每次預載入、載入和重新載入事件都會觸發你的 `loader` 函式，然後可以由你的外部快取處理和去重。
 
-## Using Router Context
+## 使用路由器上下文
 
-The `context` argument passed to the `loader` function is an object containing a merged union of:
+傳遞給 `loader` 函式的 `context` 參數是一個包含以下內容的合併聯集的物件：
 
-- Parent route context
-- This route's context as provided by the `beforeLoad` option
+- 父路由上下文
+- 由 `beforeLoad` 選項提供的此路由上下文
 
-Starting at the very top of the router, you can pass an initial context to the router via the `context` option. This context will be available to all routes in the router and get copied and extended by each route as they are matched. This happens by passing a context to a route via the `beforeLoad` option. This context will be available to all the route's child routes. The resulting context will be available to the route's `loader` function.
+從路由器的最頂層開始，你可以透過 `context` 選項將初始上下文傳遞給路由器。此上下文將可用於路由器中的所有路由，並在匹配時被每個路由複製和擴展。這是透過 `beforeLoad` 選項將上下文傳遞給路由來實現的。此上下文將可用於路由的所有子路由。最終的上下文將可用於路由的 `loader` 函式。
 
-In this example, we'll create a function in our route context to fetch posts, then use it in our `loader` function.
+在此範例中，我們將在路由上下文中建立一個函式來獲取貼文，然後在我們的 `loader` 函式中使用它。
 
-> 🧠 Context is a powerful tool for dependency injection. You can use it to inject services, hooks, and other objects into your router and routes. You can also additively pass data down the route tree at every route using a route's `beforeLoad` option.
+> 🧠 上下文是依賴注入的強大工具。你可以使用它將服務、hook 和其他物件注入到你的路由器和路由中。你還可以使用路由的 `beforeLoad` 選項在每個路由的路由樹中累加傳遞資料。
 
 - `/utils/fetchPosts.tsx`
 
@@ -261,10 +261,10 @@ export const fetchPosts = async () => {
 ```tsx
 import { createRootRouteWithContext } from '@tanstack/react-router'
 
-// Create a root route using the createRootRouteWithContext<{...}>() function and pass it whatever types you would like to be available in your router context.
+// 使用 createRootRouteWithContext<{...}>() 函式建立一個根路由，並傳遞你希望在路由器上下文中可用的任何類型。
 export const Route = createRootRouteWithContext<{
   fetchPosts: typeof fetchPosts
-}>()() // NOTE: the double call is on purpose, since createRootRouteWithContext is a factory ;)
+}>()() // 注意：雙重呼叫是故意的，因為 createRootRouteWithContext 是一個工廠函式 ;)
 ```
 
 - `/routes/posts.tsx`
@@ -272,9 +272,8 @@ export const Route = createRootRouteWithContext<{
 ```tsx
 import { createFileRoute } from '@tanstack/react-router'
 
-// Notice how our postsRoute references context to get our fetchPosts function
-// This can be a powerful tool for dependency injection across your router
-// and routes.
+// 請注意我們的 postsRoute 如何引用上下文來獲取我們的 fetchPosts 函式
+// 這對於在路由器和路由之間進行依賴注入來說是一個強大的工具。
 export const Route = createFileRoute('/posts')({
   loader: ({ context: { fetchPosts } }) => fetchPosts(),
 })
@@ -285,20 +284,20 @@ export const Route = createFileRoute('/posts')({
 ```tsx
 import { routeTree } from './routeTree.gen'
 
-// Use your routerContext to create a new router
-// This will require that you fullfil the type requirements of the routerContext
+// 使用你的 routerContext 建立一個新的路由器
+// 這將要求你滿足 routerContext 的類型要求
 const router = createRouter({
   routeTree,
   context: {
-    // Supply the fetchPosts function to the router context
+    // 將 fetchPosts 函式提供給路由器上下文
     fetchPosts,
   },
 })
 ```
 
-## Using Path Params
+## 使用路徑參數
 
-To use path params in your `loader` function, access them via the `params` property on the function's parameters. Here's an example:
+要在 `loader` 函式中使用路徑參數，請透過函式參數的 `params` 屬性存取它們。以下是一個範例：
 
 ```tsx
 // routes/posts.$postId.tsx
@@ -307,16 +306,16 @@ export const Route = createFileRoute('/posts/$postId')({
 })
 ```
 
-## Using Route Context
+## 使用路由上下文
 
-Passing down global context to your router is great, but what if you want to provide context that is specific to a route? This is where the `beforeLoad` option comes in. The `beforeLoad` option is a function that runs right before attempting to load a route and receives the same parameters as `loader`. Beyond its ability to redirect potential matches, block loader requests, etc, it can also return an object that will be merged into the route's context. Let's take a look at an example where we inject some data into our route context via the `beforeLoad` option:
+將全域上下文傳遞給路由器很好，但如果你想提供特定於路由的上下文怎麼辦？這就是 `beforeLoad` 選項的用武之地。`beforeLoad` 選項是一個函式，在嘗試載入路由之前執行，並接收與 `loader` 相同的參數。除了能夠重新導向潛在匹配、阻止載入器請求等功能外，它還可以返回一個物件，該物件將合併到路由的上下文中。讓我們看一個範例，我們透過 `beforeLoad` 選項將一些資料注入到我們的路由上下文中：
 
 ```tsx
 // /routes/posts.tsx
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/posts')({
-  // Pass the fetchPosts function to the route context
+  // 將 fetchPosts 函式傳遞給路由上下文
   beforeLoad: () => ({
     fetchPosts: () => console.info('foo'),
   }),
@@ -328,15 +327,15 @@ export const Route = createFileRoute('/posts')({
 })
 ```
 
-## Using Search Params in Loaders
+## 在載入器中使用搜尋參數
 
-> ❓ But wait Tanner... where the heck are my search params?!
+> ❓ 但是等等 Tanner... 我的搜尋參數在哪裡？！
 
-You might be here wondering why `search` isn't directly available in the `loader` function's parameters. We've purposefully designed it this way to help you succeed. Let's take a look at why:
+你可能會在這裡疑惑為什麼 `search` 不能直接在 `loader` 函式的參數中使用。我們有意這樣設計以幫助你成功。讓我們看看原因：
 
-- Search Parameters being used in a loader function are a very good indicator that those search params should also be used to uniquely identify the data being loaded. For example, you may have a route that uses a search param like `pageIndex` that uniquely identifies the data held inside of the route match. Or, imagine a `/users/user` route that uses the search param `userId` to identify a specific user in your application, you might model your url like this: `/users/user?userId=123`. This means that your `user` route would need some extra help to identify a specific user.
-- Directly accessing search params in a loader function can lead to bugs in caching and preloading where the data being loaded is not unique to the current URL pathname and search params. For example, you might ask your `/posts` route to preload page 2's results, but without the distinction of pages in your route configuration, you will end up fetching, storing and displaying page 2's data on your `/posts` or `?page=1` screen instead of it preloading in the background!
-- Placing a threshold between search parameters and the loader function allows the router to understand your dependencies and reactivity.
+- 在載入器函式中使用搜尋參數是一個很好的指標，表明這些搜尋參數也應該用於唯一識別正在載入的資料。例如，你可能有一個使用搜尋參數（如 `pageIndex`）的路由，該參數唯一標識路由匹配中保存的資料。或者，想像一個 `/users/user` 路由使用搜尋參數 `userId` 來識別應用程式中的特定使用者，你可能會這樣建模你的 URL：`/users/user?userId=123`。這意味著你的 `user` 路由需要一些額外的幫助來識別特定使用者。
+- 在載入器函式中直接存取搜尋參數可能會導致快取和預載入中的錯誤，其中載入的資料對於當前 URL 路徑名和搜尋參數而言並不唯一。例如，你可能會要求你的 `/posts` 路由預載入第 2 頁的結果，但如果沒有在路由設定中區分頁面，你最終會在 `/posts` 或 `?page=1` 畫面上獲取、儲存和顯示第 2 頁的資料，而不是在背景中預載入它！
+- 在搜尋參數和載入器函式之間設置一個閾值允許路由器理解你的依賴項和反應性。
 
 ```tsx
 // /routes/users.user.tsx
@@ -352,18 +351,18 @@ export const Route = createFileRoute('/users/user')({
 })
 ```
 
-### Accessing Search Params via `routeOptions.loaderDeps`
+### 透過 `routeOptions.loaderDeps` 存取搜尋參數
 
 ```tsx
 // /routes/posts.tsx
 export const Route = createFileRoute('/posts')({
-  // Use zod to validate and parse the search params
+  // 使用 zod 驗證和解析搜尋參數
   validateSearch: z.object({
     offset: z.number().int().nonnegative().catch(0),
   }),
-  // Pass the offset to your loader deps via the loaderDeps function
+  // 透過 loaderDeps 函式將 offset 傳遞給你的載入器依賴項
   loaderDeps: ({ search: { offset } }) => ({ offset }),
-  // Use the offset from context in the loader function
+  // 在載入器函式中使用上下文中的 offset
   loader: async ({ deps: { offset } }) =>
     fetchPosts({
       offset,
@@ -371,110 +370,110 @@ export const Route = createFileRoute('/posts')({
 })
 ```
 
-## Using the Abort Signal
+## 使用中止訊號
 
-The `abortController` property of the `loader` function is an [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController). Its signal is cancelled when the route is unloaded or when the `loader` call becomes outdated. This is useful for cancelling network requests when the route is unloaded or when the route's params change. Here is an example using it with a fetch call:
+`loader` 函式的 `abortController` 屬性是一個 [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController)。當路由卸載或 `loader` 呼叫變得過時時，其訊號會被取消。這對於在路由卸載或路由參數變更時取消網路請求很有用。以下是將其與 fetch 呼叫一起使用的範例：
 
 ```tsx
 // routes/posts.tsx
 export const Route = createFileRoute('/posts')({
   loader: ({ abortController }) =>
     fetchPosts({
-      // Pass this to an underlying fetch call or anything that supports signals
+      // 將此傳遞給底層的 fetch 呼叫或任何支援訊號的東西
       signal: abortController.signal,
     }),
 })
 ```
 
-## Using the `preload` flag
+## 使用 `preload` 旗標
 
-The `preload` property of the `loader` function is a boolean which is `true` when the route is being preloaded instead of loaded. Some data loading libraries may handle preloading differently than a standard fetch, so you may want to pass `preload` to your data loading library, or use it to execute the appropriate data loading logic:
+`loader` 函式的 `preload` 屬性是一個布林值，當路由正在預載入而不是載入時為 `true`。某些資料載入庫可能會以不同於標準 fetch 的方式處理預載入，因此你可能希望將 `preload` 傳遞給你的資料載入庫，或使用它來執行適當的資料載入邏輯：
 
 ```tsx
 // routes/posts.tsx
 export const Route = createFileRoute('/posts')({
   loader: async ({ preload }) =>
     fetchPosts({
-      maxAge: preload ? 10_000 : 0, // Preloads should hang around a bit longer
+      maxAge: preload ? 10_000 : 0, // 預載入應該保留更長時間
     }),
 })
 ```
 
-## Handling Slow Loaders
+## 處理緩慢的載入器
 
-Ideally most route loaders can resolve their data within a short moment, removing the need to render a placeholder spinner and simply rely on suspense to render the next route when it's completely ready. When critical data that is required to render a route's component is slow though, you have 2 options:
+理想情況下，大多數路由載入器可以在短時間內解析其資料，無需渲染佔位符旋轉器，只需依賴 suspense 在完全準備好時渲染下一個路由。然而，當渲染路由元件所需的關鍵資料很慢時，你有 2 個選擇：
 
-- Split up your fast and slow data into separate promises and `defer` the slow data until after the fast data is loaded (see the [Deferred Data Loading](../deferred-data-loading.md) guide).
-- Show a pending component after an optimistic suspense threshold until all of the data is ready (See below).
+- 將快速和慢速資料拆分為單獨的 Promise，並將慢速資料 `defer` 到快速資料載入之後（請參閱[延遲資料載入](../deferred-data-loading.md)指南）。
+- 在樂觀的 suspense 閾值之後顯示待處理元件，直到所有資料準備就緒（見下文）。
 
-## Showing a pending component
+## 顯示待處理元件
 
-**By default, TanStack Router will show a pending component for loaders that take longer than 1 second to resolve.** This is an optimistic threshold that can be configured via:
+**預設情況下，TanStack Router 將為需要超過 1 秒才能解析的載入器顯示待處理元件。** 這是一個樂觀閾值，可以透過以下方式設定：
 
-- `routeOptions.pendingMs` or
+- `routeOptions.pendingMs` 或
 - `routerOptions.defaultPendingMs`
 
-When the pending time threshold is exceeded, the router will render the `pendingComponent` option of the route, if configured.
+當超過待處理時間閾值時，路由器將渲染路由的 `pendingComponent` 選項（如果已設定）。
 
-## Avoiding Pending Component Flash
+## 避免待處理元件閃爍
 
-If you're using a pending component, the last thing you want is for your pending time threshold to be met, then have your data resolve immediately after, resulting in a jarring flash of your pending component. To avoid this, **TanStack Router by default will show your pending component for at least 500ms**. This is an optimistic threshold that can be configured via:
+如果你正在使用待處理元件，你最不希望的就是達到待處理時間閾值，然後資料立即解析，導致待處理元件出現刺眼的閃爍。為了避免這種情況，**TanStack Router 預設會將你的待處理元件至少顯示 500 毫秒**。這是一個樂觀閾值，可以透過以下方式設定：
 
-- `routeOptions.pendingMinMs` or
+- `routeOptions.pendingMinMs` 或
 - `routerOptions.defaultPendingMinMs`
 
-## Handling Errors
+## 處理錯誤
 
-TanStack Router provides a few ways to handle errors that occur during the route loading lifecycle. Let's take a look at them.
+TanStack Router 提供了幾種方法來處理在路由載入生命週期中發生的錯誤。讓我們來看看它們。
 
-### Handling Errors with `routeOptions.onError`
+### 使用 `routeOptions.onError` 處理錯誤
 
-The `routeOptions.onError` option is a function that is called when an error occurs during the route loading.
+`routeOptions.onError` 選項是一個函式，在路由載入期間發生錯誤時呼叫。
 
 ```tsx
 // routes/posts.tsx
 export const Route = createFileRoute('/posts')({
   loader: () => fetchPosts(),
   onError: ({ error }) => {
-    // Log the error
+    // 記錄錯誤
     console.error(error)
   },
 })
 ```
 
-### Handling Errors with `routeOptions.onCatch`
+### 使用 `routeOptions.onCatch` 處理錯誤
 
-The `routeOptions.onCatch` option is a function that is called whenever an error was caught by the router's CatchBoundary.
+`routeOptions.onCatch` 選項是一個函式，當路由器的 CatchBoundary 捕獲到錯誤時呼叫。
 
 ```tsx
 // routes/posts.tsx
 export const Route = createFileRoute('/posts')({
   onCatch: ({ error, errorInfo }) => {
-    // Log the error
+    // 記錄錯誤
     console.error(error)
   },
 })
 ```
 
-### Handling Errors with `routeOptions.errorComponent`
+### 使用 `routeOptions.errorComponent` 處理錯誤
 
-The `routeOptions.errorComponent` option is a component that is rendered when an error occurs during the route loading or rendering lifecycle. It is rendered with the following props:
+`routeOptions.errorComponent` 選項是一個元件，在路由載入或渲染生命週期期間發生錯誤時渲染。它使用以下 props 渲染：
 
-- `error` - The error that occurred
-- `reset` - A function to reset the internal `CatchBoundary`
+- `error` - 發生的錯誤
+- `reset` - 一個重置內部 `CatchBoundary` 的函式
 
 ```tsx
 // routes/posts.tsx
 export const Route = createFileRoute('/posts')({
   loader: () => fetchPosts(),
   errorComponent: ({ error }) => {
-    // Render an error message
+    // 渲染錯誤訊息
     return <div>{error.message}</div>
   },
 })
 ```
 
-The `reset` function can be used to allow the user to retry rendering the error boundaries normal children:
+`reset` 函式可用於允許使用者重試渲染錯誤邊界的正常子元件：
 
 ```tsx
 // routes/posts.tsx
@@ -486,7 +485,7 @@ export const Route = createFileRoute('/posts')({
         {error.message}
         <button
           onClick={() => {
-            // Reset the router error boundary
+            // 重置路由器錯誤邊界
             reset()
           }}
         >
@@ -498,7 +497,7 @@ export const Route = createFileRoute('/posts')({
 })
 ```
 
-If the error was the result of a route load, you should instead call `router.invalidate()`, which will coordinate both a router reload and an error boundary reset:
+如果錯誤是路由載入的結果，你應該改為呼叫 `router.invalidate()`，它將協調路由器重新載入和錯誤邊界重置：
 
 ```tsx
 // routes/posts.tsx
@@ -512,7 +511,7 @@ export const Route = createFileRoute('/posts')({
         {error.message}
         <button
           onClick={() => {
-            // Invalidate the route to reload the loader, which will also reset the error boundary
+            // 使路由失效以重新載入載入器，這也將重置錯誤邊界
             router.invalidate()
           }}
         >
@@ -524,9 +523,9 @@ export const Route = createFileRoute('/posts')({
 })
 ```
 
-### Using the default `ErrorComponent`
+### 使用預設的 `ErrorComponent`
 
-TanStack Router provides a default `ErrorComponent` that is rendered when an error occurs during the route loading or rendering lifecycle. If you choose to override your routes' error components, it's still wise to always fall back to rendering any uncaught errors with the default `ErrorComponent`:
+TanStack Router 提供了一個預設的 `ErrorComponent`，在路由載入或渲染生命週期期間發生錯誤時渲染。如果你選擇覆蓋路由的錯誤元件，明智的做法仍然是始終使用預設的 `ErrorComponent` 回退渲染任何未捕獲的錯誤：
 
 ```tsx
 // routes/posts.tsx
@@ -536,11 +535,11 @@ export const Route = createFileRoute('/posts')({
   loader: () => fetchPosts(),
   errorComponent: ({ error }) => {
     if (error instanceof MyCustomError) {
-      // Render a custom error message
+      // 渲染自訂錯誤訊息
       return <div>{error.message}</div>
     }
 
-    // Fallback to the default ErrorComponent
+    // 回退到預設的 ErrorComponent
     return <ErrorComponent error={error} />
   },
 })

@@ -1,11 +1,11 @@
 ---
 id: defaultGlobalNotFoundComponent
-title: DefaultGlobalNotFound component
+title: DefaultGlobalNotFound 元件
 ---
 
-The `DefaultGlobalNotFound` component is a component that renders "Not Found" on the root route when there is no other route that matches and a `notFoundComponent` is not provided.
+`DefaultGlobalNotFound` 元件是一個在沒有其他匹配的路由且未提供 `notFoundComponent` 時，在根路由上渲染「Not Found」的元件。
 
-## DefaultGlobalNotFound returns
+## DefaultGlobalNotFound 回傳值
 
 ```tsx
 <p>Not Found</p>

@@ -1,17 +1,17 @@
 ---
 id: deferred-data-loading
-title: Deferred Data Loading
+title: 延遲資料載入
 ---
 
-TanStack Router is designed to run loaders in parallel and wait for all of them to resolve before rendering the next route. This is great most of the time, but occasionally, you may want to show the user something sooner while the rest of the data loads in the background.
+TanStack Router 的設計是並行執行載入器（loaders），並在渲染下一個路由之前等待所有載入器完成。這在大多數情況下都很好，但偶爾你可能希望更早地向使用者顯示一些內容，同時讓其餘資料在背景中載入。
 
-Deferred data loading is a pattern that allows the router to render the next location's critical data/markup while slower, non-critical route data is resolved in the background. This process works on both the client and server (via streaming) and is a great way to improve the perceived performance of your application.
+延遲資料載入是一種模式，允許路由器渲染下一個位置的關鍵資料/標記，同時較慢的非關鍵路由資料在背景中解析。此過程在客戶端和伺服器（透過串流）上都有效，是提升應用程式感知效能的絕佳方式。
 
-If you are using a library like [TanStack Query](https://tanstack.com/query/latest) or any other data fetching library, then deferred data loading works a bit differently. Skip ahead to the [Deferred Data Loading with External Libraries](#deferred-data-loading-with-external-libraries) section for more information.
+如果你正在使用像 [TanStack Query](https://tanstack.com/query/latest) 或任何其他資料擷取函式庫，那麼延遲資料載入的運作方式會有所不同。請跳到[使用外部函式庫的延遲資料載入](#deferred-data-loading-with-external-libraries)章節了解更多資訊。
 
-## Deferred Data Loading with `Await`
+## 使用 `Await` 進行延遲資料載入
 
-To defer slow or non-critical data, return an **unawaited/unresolved** promise anywhere in your loader response:
+要延遲載入較慢或非關鍵的資料，請在載入器回應中回傳一個**未等待/未解析**的 promise：
 
 ```tsx
 // src/routes/posts.$postId.tsx
@@ -19,10 +19,10 @@ import { createFileRoute, defer } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/posts/$postId')({
   loader: async () => {
-    // Fetch some slower data, but do not await it
+    // 擷取一些較慢的資料，但不要等待它
     const slowDataPromise = fetchSlowData()
 
-    // Fetch and await some data that resolves quickly
+    // 擷取並等待一些快速解析的資料
     const fastData = await fetchFastData()
 
     return {
@@ -33,9 +33,9 @@ export const Route = createFileRoute('/posts/$postId')({
 })
 ```
 
-As soon as any awaited promises are resolved, the next route will begin rendering while the deferred promises continue to resolve.
+一旦任何已等待的 promise 被解析，下一個路由將開始渲染，而延遲的 promise 會繼續解析。
 
-In the component, deferred promises can be resolved and utilized using the `Await` component:
+在元件中，延遲的 promise 可以使用 `Await` 元件來解析和使用：
 
 ```tsx
 // src/routes/posts.$postId.tsx
@@ -49,10 +49,10 @@ export const Route = createFileRoute('/posts/$postId')({
 function PostIdComponent() {
   const { deferredSlowData, fastData } = Route.useLoaderData()
 
-  // do something with fastData
+  // 用 fastData 做一些事情
 
   return (
-    <Await promise={deferredSlowData} fallback={<div>Loading...</div>}>
+    <Await promise={deferredSlowData} fallback={<div>載入中...</div>}>
       {(data) => {
         return <div>{data}</div>
       }}
@@ -62,24 +62,24 @@ function PostIdComponent() {
 ```
 
 > [!TIP]
-> If your component is code-split, you can use the [getRouteApi function](../code-splitting.md#manually-accessing-route-apis-in-other-files-with-the-getrouteapi-helper) to avoid having to import the `Route` configuration to get access to the typed `useLoaderData()` hook.
+> 如果你的元件使用了程式碼分割（code-split），你可以使用 [getRouteApi 函式](../code-splitting.md#manually-accessing-route-apis-in-other-files-with-the-getrouteapi-helper)來避免必須匯入 `Route` 設定才能存取型別化的 `useLoaderData()` hook。
 
-The `Await` component resolves the promise by triggering the nearest suspense boundary until it is resolved, after which it renders the component's `children` as a function with the resolved data.
+`Await` 元件透過觸發最近的 suspense 邊界來解析 promise，直到它被解析為止，之後它會將元件的 `children` 作為函式與解析的資料一起渲染。
 
-If the promise is rejected, the `Await` component will throw the serialized error, which can be caught by the nearest error boundary.
+如果 promise 被拒絕，`Await` 元件將拋出序列化的錯誤，該錯誤可以被最近的錯誤邊界捕獲。
 
 [//]: # 'DeferredWithAwaitFinalTip'
 
 > [!TIP]
-> In React 19, you can use the `use()` hook instead of `Await`
+> 在 React 19 中，你可以使用 `use()` hook 來替代 `Await`
 
 [//]: # 'DeferredWithAwaitFinalTip'
 
-## Deferred Data Loading with External libraries
+## 使用外部函式庫的延遲資料載入
 
-When your strategy for fetching information for the route relies on [External Data Loading](../external-data-loading.md) with an external library like [TanStack Query](https://tanstack.com/query), deferred data loading works a bit differently, as the library handles the data fetching and caching for you outside of TanStack Router.
+當你擷取路由資訊的策略依賴於使用外部函式庫（如 [TanStack Query](https://tanstack.com/query)）的[外部資料載入](../external-data-loading.md)時，延遲資料載入的運作方式會有所不同，因為該函式庫會在 TanStack Router 之外為你處理資料擷取和快取。
 
-So, instead of using `defer` and `Await`, you'll instead want to use the Route's `loader` to kick off the data fetching and then use the library's hooks to access the data in your components.
+因此，你將不使用 `defer` 和 `Await`，而是使用路由的 `loader` 來啟動資料擷取，然後使用該函式庫的 hooks 在元件中存取資料。
 
 ```tsx
 // src/routes/posts.$postId.tsx
@@ -88,16 +88,16 @@ import { slowDataOptions, fastDataOptions } from '~/api/query-options'
 
 export const Route = createFileRoute('/posts/$postId')({
   loader: async ({ context: { queryClient } }) => {
-    // Kick off the fetching of some slower data, but do not await it
+    // 啟動一些較慢資料的擷取，但不要等待它
     queryClient.prefetchQuery(slowDataOptions())
 
-    // Fetch and await some data that resolves quickly
+    // 擷取並等待一些快速解析的資料
     await queryClient.ensureQueryData(fastDataOptions())
   },
 })
 ```
 
-Then in your component, you can use the library's hooks to access the data:
+然後在你的元件中，你可以使用該函式庫的 hooks 來存取資料：
 
 ```tsx
 // src/routes/posts.$postId.tsx
@@ -113,10 +113,10 @@ export const Route = createFileRoute('/posts/$postId')({
 function PostIdComponent() {
   const fastData = useSuspenseQuery(fastDataOptions())
 
-  // do something with fastData
+  // 用 fastData 做一些事情
 
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div>載入中...</div>}>
       <SlowDataComponent />
     </Suspense>
   )
@@ -129,34 +129,34 @@ function SlowDataComponent() {
 }
 ```
 
-## Caching and Invalidation
+## 快取與失效
 
-Streamed promises follow the same lifecycle as the loader data they are associated with. They can even be preloaded!
+串流的 promise 遵循與它們關聯的載入器資料相同的生命週期。它們甚至可以被預載！
 
 [//]: # 'SSRContent'
 
-## SSR & Streaming Deferred Data
+## SSR 與串流延遲資料
 
-**Streaming requires a server that supports it and for TanStack Router to be configured to use it properly.**
+**串流需要支援它的伺服器，以及 TanStack Router 被正確配置來使用它。**
 
-Please read the entire [Streaming SSR Guide](../ssr.md#streaming-ssr) for step by step instructions on how to set up your server for streaming.
+請閱讀完整的[串流 SSR 指南](../ssr.md#streaming-ssr)，以獲得有關如何設定伺服器進行串流的逐步說明。
 
-## SSR Streaming Lifecycle
+## SSR 串流生命週期
 
-The following is a high-level overview of how deferred data streaming works with TanStack Router:
+以下是 TanStack Router 延遲資料串流運作方式的高階概述：
 
-- Server
-  - Promises are marked and tracked as they are returned from route loaders
-  - All loaders resolve and any deferred promises are serialized and embedded into the html
-  - The route begins to render
-  - Deferred promises rendered with the `<Await>` component trigger suspense boundaries, allowing the server to stream html up to that point
-- Client
-  - The client receives the initial html from the server
-  - `<Await>` components suspend with placeholder promises while they wait for their data to resolve on the server
-- Server
-  - As deferred promises resolve, their results (or errors) are serialized and streamed to the client via an inline script tag
-  - The resolved `<Await>` components and their suspense boundaries are resolved and their resulting HTML is streamed to the client along with their dehydrated data
-- Client
-  - The suspended placeholder promises within `<Await>` are resolved with the streamed data/error responses and either render the result or throw the error to the nearest error boundary
+- 伺服器
+  - Promise 在從路由載入器回傳時被標記和追蹤
+  - 所有載入器解析，任何延遲的 promise 都會被序列化並嵌入到 html 中
+  - 路由開始渲染
+  - 使用 `<Await>` 元件渲染的延遲 promise 觸發 suspense 邊界，允許伺服器串流 html 到該點
+- 客戶端
+  - 客戶端從伺服器接收初始 html
+  - `<Await>` 元件使用佔位符 promise 暫停，同時等待它們的資料在伺服器上解析
+- 伺服器
+  - 當延遲的 promise 解析時，它們的結果（或錯誤）會被序列化並透過內嵌腳本標籤串流到客戶端
+  - 已解析的 `<Await>` 元件及其 suspense 邊界被解析，它們產生的 HTML 會連同它們的脫水資料一起串流到客戶端
+- 客戶端
+  - `<Await>` 中暫停的佔位符 promise 會使用串流的資料/錯誤回應來解析，並渲染結果或將錯誤拋出到最近的錯誤邊界
 
 [//]: # 'SSRContent'

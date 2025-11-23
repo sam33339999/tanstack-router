@@ -3,7 +3,7 @@ id: NotFoundErrorType
 title: NotFoundError
 ---
 
-The `NotFoundError` type is used to represent a not-found error in TanStack Router.
+`NotFoundError` 型別用於表示 TanStack Router 中的找不到錯誤。
 
 ```tsx
 export type NotFoundError = {
@@ -15,36 +15,36 @@ export type NotFoundError = {
 }
 ```
 
-## NotFoundError properties
+## NotFoundError 屬性
 
-The `NotFoundError` object accepts/contains the following properties:
+`NotFoundError` 物件接受/包含以下屬性：
 
-### `global` property (⚠️ deprecated, use `routeId: rootRouteId` instead)
+### `global` 屬性（⚠️ 已棄用，請改用 `routeId: rootRouteId`）
 
-- Type: `boolean`
-- Optional - `default: false`
-- If true, the not-found error will be handled by the `notFoundComponent` of the root route instead of bubbling up from the route that threw it. This has the same behavior as importing the root route and calling `RootRoute.notFound()`.
+- 型別：`boolean`
+- 可選的 - `預設值：false`
+- 如果為 true，找不到錯誤將由根路由的 `notFoundComponent` 處理，而不是從拋出它的路由向上冒泡。這與匯入根路由並呼叫 `RootRoute.notFound()` 具有相同的行為。
 
-### `data` property
+### `data` 屬性
 
-- Type: `any`
-- Optional
-- Custom data that is passed into to `notFoundComponent` when the not-found error is handled
+- 型別：`any`
+- 可選的
+- 當處理找不到錯誤時，傳遞給 `notFoundComponent` 的自訂資料
 
-### `throw` property
+### `throw` 屬性
 
-- Type: `boolean`
-- Optional - `default: false`
-- If provided, will throw the not-found object instead of returning it. This can be useful in places where `throwing` in a function might cause it to have a return type of `never`. In that case, you can use `notFound({ throw: true })` to throw the not-found object instead of returning it.
+- 型別：`boolean`
+- 可選的 - `預設值：false`
+- 如果提供，將拋出找不到物件而不是返回它。這在某些情況下很有用，當在函式中 `throwing` 可能導致它的回傳型別為 `never` 時。在這種情況下，你可以使用 `notFound({ throw: true })` 來拋出找不到物件而不是返回它。
 
-### `route` property
+### `route` 屬性
 
-- Type: `string`
-- Optional
-- The ID of the route that will attempt to handle the not-found error. If the route does not have a `notFoundComponent`, the error will bubble up to the parent route (and be handled by the root route if necessary). By default, TanStack Router will attempt to handle the not-found error with the route that threw it.
+- 型別：`string`
+- 可選的
+- 將嘗試處理找不到錯誤的路由 ID。如果路由沒有 `notFoundComponent`，錯誤將向上冒泡到父路由（如有必要，由根路由處理）。預設情況下，TanStack Router 將嘗試使用拋出錯誤的路由來處理找不到錯誤。
 
-### `headers` property
+### `headers` 屬性
 
-- Type: `HeadersInit`
-- Optional
-- HTTP headers to be included when the not-found error is handled on the server side.
+- 型別：`HeadersInit`
+- 可選的
+- 在伺服器端處理找不到錯誤時要包含的 HTTP 標頭。

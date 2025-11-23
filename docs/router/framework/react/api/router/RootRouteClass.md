@@ -1,23 +1,23 @@
 ---
 id: RootRouteClass
-title: RootRoute class
+title: RootRoute 類別
 ---
 
 > [!CAUTION]
-> This class has been deprecated and will be removed in the next major version of TanStack Router.
-> Please use the [`createRootRoute`](../createRootRouteFunction.md) function instead.
+> 此類別已被棄用，將在 TanStack Router 的下一個主要版本中移除。
+> 請改用 [`createRootRoute`](../createRootRouteFunction.md) 函式。
 
-The `RootRoute` class extends the `Route` class and can be used to create a root route instance. A root route instance can then be used to create a route tree.
+`RootRoute` 類別擴展了 `Route` 類別，可用於建立根路由實例。根路由實例隨後可用於建立路由樹。
 
-## `RootRoute` constructor
+## `RootRoute` 建構函式
 
-The `RootRoute` constructor accepts an object as its only argument.
+`RootRoute` 建構函式接受一個物件作為其唯一參數。
 
-### Constructor options
+### 建構函式選項
 
-The options that will be used to configure the root route instance.
+用於配置根路由實例的選項。
 
-- Type:
+- 型別：
 
 ```tsx
 Omit<
@@ -32,24 +32,24 @@ Omit<
 ```
 
 - [`RouteOptions`](../RouteOptionsType.md)
-- Optional
+- 可選的
 
-## Constructor returns
+## 建構函式回傳值
 
-A new [`Route`](../RouteType.md) instance.
+一個新的 [`Route`](../RouteType.md) 實例。
 
-## Examples
+## 範例
 
 ```tsx
 import { RootRoute, createRouter, Outlet } from '@tanstack/react-router'
 
 const rootRoute = new RootRoute({
   component: () => <Outlet />,
-  // ... root route options
+  // ... 根路由選項
 })
 
 const routeTree = rootRoute.addChildren([
-  // ... other routes
+  // ... 其他路由
 ])
 
 const router = createRouter({

@@ -1,29 +1,29 @@
 ---
 id: RouteApiClass
-title: RouteApi class
+title: RouteApi 類別
 ---
 
 > [!CAUTION]
-> This class has been deprecated and will be removed in the next major version of TanStack Router.
-> Please use the [`getRouteApi`](../getRouteApiFunction.md) function instead.
+> 此類別已被棄用，將在 TanStack Router 的下一個主要版本中移除。
+> 請改用 [`getRouteApi`](../getRouteApiFunction.md) 函式。
 
-The `RouteApi` class provides type-safe version of common hooks like `useParams`, `useSearch`, `useRouteContext`, `useNavigate`, `useLoaderData`, and `useLoaderDeps` that are pre-bound to a specific route ID and corresponding registered route types.
+`RouteApi` 類別提供常用 Hook 的型別安全版本，如 `useParams`、`useSearch`、`useRouteContext`、`useNavigate`、`useLoaderData` 和 `useLoaderDeps`，這些 Hook 已預先綁定到特定的路由 ID 和相應的已註冊路由型別。
 
-## Constructor options
+## 建構函式選項
 
-The `RouteApi` constructor accepts a single argument: the `options` that will be used to configure the `RouteApi` instance.
+`RouteApi` 建構函式接受單一參數：用於配置 `RouteApi` 實例的 `options`。
 
-### `opts.routeId` option
+### `opts.routeId` 選項
 
-- Type: `string`
-- Required
-- The route ID to which the `RouteApi` instance will be bound
+- 型別：`string`
+- 必要的
+- `RouteApi` 實例將綁定到的路由 ID
 
-## Constructor returns
+## 建構函式回傳值
 
-- An instance of the [`RouteApi`](../RouteApiType.md) that is pre-bound to the route ID that it was called with.
+- 一個 [`RouteApi`](../RouteApiType.md) 實例，已預先綁定到呼叫時使用的路由 ID。
 
-## Examples
+## 範例
 
 ```tsx
 import { RouteApi } from '@tanstack/react-router'

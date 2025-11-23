@@ -1,9 +1,9 @@
 ---
 id: RouterEventsType
-title: RouterEvents type
+title: RouterEvents 型別
 ---
 
-The `RouterEvents` type contains all of the events that the router can emit. Each top-level key of this type, represents the name of an event that the router can emit. The values of the keys are the event payloads.
+`RouterEvents` 型別包含路由器可以發出的所有事件。此型別的每個頂層鍵表示路由器可以發出的事件名稱。鍵的值是事件負載。
 
 ```tsx
 type RouterEvents = {
@@ -54,37 +54,37 @@ type RouterEvents = {
 }
 ```
 
-## RouterEvents properties
+## RouterEvents 屬性
 
-Once an event is emitted, the following properties will be present on the event payload.
+一旦發出事件，事件負載將包含以下屬性。
 
-### `type` property
+### `type` 屬性
 
-- Type: `onBeforeNavigate | onBeforeLoad | onLoad | onBeforeRouteMount | onResolved`
-- The type of the event
-- This is useful for discriminating between events in a listener function.
+- 型別：`onBeforeNavigate | onBeforeLoad | onLoad | onBeforeRouteMount | onResolved`
+- 事件的型別
+- 這對於在監聽器函式中區分事件很有用。
 
-### `fromLocation` property
+### `fromLocation` 屬性
 
-- Type: [`ParsedLocation`](../ParsedLocationType.md)
-- The location that the router is transitioning from.
+- 型別：[`ParsedLocation`](../ParsedLocationType.md)
+- 路由器正在轉換的來源位置。
 
-### `toLocation` property
+### `toLocation` 屬性
 
-- Type: [`ParsedLocation`](../ParsedLocationType.md)
-- The location that the router is transitioning to.
+- 型別：[`ParsedLocation`](../ParsedLocationType.md)
+- 路由器正在轉換到的目標位置。
 
-### `pathChanged` property
+### `pathChanged` 屬性
 
-- Type: `boolean`
-- `true` if the path has changed between the `fromLocation` and `toLocation`.
+- 型別：`boolean`
+- 如果路徑在 `fromLocation` 和 `toLocation` 之間發生變化，則為 `true`。
 
-### `hrefChanged` property
+### `hrefChanged` 屬性
 
-- Type: `boolean`
-- `true` if the href has changed between the `fromLocation` and `toLocation`.
+- 型別：`boolean`
+- 如果 href 在 `fromLocation` 和 `toLocation` 之間發生變化，則為 `true`。
 
-## Example
+## 範例
 
 ```tsx
 import { createRouter } from '@tanstack/react-router'

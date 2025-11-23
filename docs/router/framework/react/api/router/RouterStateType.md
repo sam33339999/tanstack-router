@@ -1,9 +1,9 @@
 ---
 id: RouterStateType
-title: RouterState type
+title: RouterState 型別
 ---
 
-The `RouterState` type represents shape of the internal state of the router. The Router's internal state is useful, if you need to access certain internals of the router, such as any pending matches, is the router in its loading state, etc.
+`RouterState` 型別表示路由器內部狀態的形狀。路由器的內部狀態很有用，如果你需要存取路由器的某些內部資訊，例如任何待處理的匹配、路由器是否處於載入狀態等。
 
 ```tsx
 type RouterState = {
@@ -17,41 +17,41 @@ type RouterState = {
 }
 ```
 
-## RouterState properties
+## RouterState 屬性
 
-The `RouterState` type contains all of the properties that are available on the router state.
+`RouterState` 型別包含路由器狀態上可用的所有屬性。
 
-### `status` property
+### `status` 屬性
 
-- Type: `'pending' | 'idle'`
-- The current status of the router. If the router is pending, it means that it is currently loading a route or the router is still transitioning to the new route.
+- 型別：`'pending' | 'idle'`
+- 路由器的當前狀態。如果路由器處於待處理狀態，則表示它當前正在載入路由或路由器仍在轉換到新路由。
 
-### `isLoading` property
+### `isLoading` 屬性
 
-- Type: `boolean`
-- `true` if the router is currently loading a route or waiting for a route to finish loading.
+- 型別：`boolean`
+- 如果路由器當前正在載入路由或等待路由完成載入，則為 `true`。
 
-### `isTransitioning` property
+### `isTransitioning` 屬性
 
-- Type: `boolean`
-- `true` if the router is currently transitioning to a new route.
+- 型別：`boolean`
+- 如果路由器當前正在轉換到新路由，則為 `true`。
 
-### `matches` property
+### `matches` 屬性
 
-- Type: [`Array<RouteMatch>`](../RouteMatchType.md)
-- An array of all of the route matches that have been resolved and are currently active.
+- 型別：[`Array<RouteMatch>`](../RouteMatchType.md)
+- 已解析且當前處於啟用狀態的所有路由匹配的陣列。
 
-### `pendingMatches` property
+### `pendingMatches` 屬性
 
-- Type: [`Array<RouteMatch>`](../RouteMatchType.md)
-- An array of all of the route matches that are currently pending.
+- 型別：[`Array<RouteMatch>`](../RouteMatchType.md)
+- 當前待處理的所有路由匹配的陣列。
 
-### `location` property
+### `location` 屬性
 
-- Type: [`ParsedLocation`](../ParsedLocationType.md)
-- The latest location that the router has parsed from the browser history. This location may not be resolved and loaded yet.
+- 型別：[`ParsedLocation`](../ParsedLocationType.md)
+- 路由器從瀏覽器歷史記錄中解析的最新位置。此位置可能尚未解析和載入。
 
-### `resolvedLocation` property
+### `resolvedLocation` 屬性
 
-- Type: [`ParsedLocation`](../ParsedLocationType.md)
-- The location that the router has resolved and loaded.
+- 型別：[`ParsedLocation`](../ParsedLocationType.md)
+- 路由器已解析和載入的位置。

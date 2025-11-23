@@ -1,25 +1,25 @@
 ---
 id: createLazyFileRouteFunction
-title: createLazyFileRoute function
+title: createLazyFileRoute 函式
 ---
 
-The `createLazyFileRoute` function is used for creating a partial file-based route route instance that is lazily loaded when matched. This route instance can only be used to configure the [non-critical properties](../../../guide/code-splitting.md#how-does-tanstack-router-split-code) of the route, such as `component`, `pendingComponent`, `errorComponent`, and the `notFoundComponent`.
+`createLazyFileRoute` 函式用於建立部分基於檔案的路由實例，當匹配時會延遲載入。此路由實例只能用於配置路由的[非關鍵屬性](../../../guide/code-splitting.md#how-does-tanstack-router-split-code)，例如 `component`、`pendingComponent`、`errorComponent` 和 `notFoundComponent`。
 
-## createLazyFileRoute options
+## createLazyFileRoute 選項
 
-The `createLazyFileRoute` function accepts a single argument of type `string` that represents the `path` of the file that the route will be generated from.
+`createLazyFileRoute` 函式接受單一參數，型別為 `string`，表示要生成路由的檔案的 `path`。
 
 ### `path`
 
-- Type: `string`
-- Required, but **automatically inserted and updated by the `tsr generate` and `tsr watch` commands**
-- The full path of the file that the route will be generated from.
+- 型別：`string`
+- 必要的，但**會由 `tsr generate` 和 `tsr watch` 指令自動插入和更新**
+- 要生成路由的檔案的完整路徑。
 
-### createLazyFileRoute returns
+### createLazyFileRoute 回傳值
 
-A new function that accepts a single argument of partial of the type [`RouteOptions`](../RouteOptionsType.md) that will be used to configure the file [`Route`](../RouteType.md) instance.
+一個新函式，接受單一參數，為 [`RouteOptions`](../RouteOptionsType.md) 型別的部分，將用於配置檔案 [`Route`](../RouteType.md) 實例。
 
-- Type:
+- 型別：
 
 ```tsx
 Pick<
@@ -30,9 +30,9 @@ Pick<
 
 - [`RouteOptions`](../RouteOptionsType.md)
 
-> ⚠️ Note: For `tsr generate` and `tsr watch` to work properly, the file route instance must be exported from the file using the `Route` identifier.
+> ⚠️ 注意：為了讓 `tsr generate` 和 `tsr watch` 正常運作，檔案路由實例必須使用 `Route` 識別符從檔案中匯出。
 
-### Examples
+### 範例
 
 ```tsx
 import { createLazyFileRoute } from '@tanstack/react-router'

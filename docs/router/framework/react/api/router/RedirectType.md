@@ -1,9 +1,9 @@
 ---
 id: RedirectType
-title: Redirect type
+title: Redirect 型別
 ---
 
-The `Redirect` type is used to represent a redirect action in TanStack Router.
+`Redirect` 型別用於表示 TanStack Router 中的重新導向動作。
 
 ```tsx
 export type Redirect = {
@@ -15,33 +15,33 @@ export type Redirect = {
 
 - [`NavigateOptions`](../NavigateOptionsType.md)
 
-## Redirect properties
+## Redirect 屬性
 
-The `Redirect` object accepts/contains the following properties:
+`Redirect` 物件接受/包含以下屬性：
 
-### `statusCode` property
+### `statusCode` 屬性
 
-- Type: `number`
-- Optional
-- The HTTP status code to use when redirecting
+- 型別：`number`
+- 可選的
+- 重新導向時要使用的 HTTP 狀態碼
 
-### `throw` property
+### `throw` 屬性
 
-- Type: `any`
-- Optional
-- If provided, will throw the redirect object instead of returning it. This can be useful in places where `throwing` in a function might cause it to have a return type of `never`. In that case, you can use `redirect({ throw: true })` to throw the redirect object instead of returning it.
+- 型別：`any`
+- 可選的
+- 如果提供，將拋出重新導向物件而不是返回它。這在某些情況下很有用，當在函式中 `throwing` 可能導致它的回傳型別為 `never` 時。在這種情況下，你可以使用 `redirect({ throw: true })` 來拋出重新導向物件而不是返回它。
 
-### `headers` property
+### `headers` 屬性
 
-- Type: `HeadersInit`
-- Optional
-- The HTTP headers to use when redirecting.
+- 型別：`HeadersInit`
+- 可選的
+- 重新導向時要使用的 HTTP 標頭。
 
-### Navigation Properties
+### 導航屬性
 
-Since `Redirect` extends `NavigateOptions`, it also supports navigation properties:
+由於 `Redirect` 擴展了 `NavigateOptions`，它也支援導航屬性：
 
-- **`to`**: Use for internal application routes (e.g., `/dashboard`, `../profile`)
-- **`href`**: Use for external URLs (e.g., `https://example.com`, `https://authprovider.com`)
+- **`to`**：用於內部應用程式路由（例如，`/dashboard`、`../profile`）
+- **`href`**：用於外部 URL（例如，`https://example.com`、`https://authprovider.com`）
 
-> **Important**: For external URLs, always use the `href` property instead of `to`. The `to` property is designed for internal navigation within your application.
+> **重要**：對於外部 URL，請始終使用 `href` 屬性而不是 `to`。`to` 屬性專為應用程式內部的導航而設計。

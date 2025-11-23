@@ -1,8 +1,8 @@
 ---
-title: Path Params
+title: 路徑參數
 ---
 
-Path params are used to match a single segment (the text until the next `/`) and provide its value back to you as a **named** variable. They are defined by using the `$` character prefix in the path, followed by the key variable to assign it to. The following are valid path param paths:
+路徑參數用於匹配單一區段（直到下一個 `/` 之前的文字），並將其值以 **具名** 變數的形式回傳給你。它們透過在路徑中使用 `$` 字元前綴來定義，後面接著要指派給它的鍵變數。以下是有效的路徑參數路徑：
 
 - `$postId`
 - `$name`
@@ -11,9 +11,9 @@ Path params are used to match a single segment (the text until the next `/`) and
 - `team/$teamId`
 - `blog/$postId`
 
-Because path param routes only match to the next `/`, child routes can be created to continue expressing hierarchy:
+由於路徑參數路由只會匹配到下一個 `/`，因此可以建立子路由以繼續表達階層結構：
 
-Let's create a post route file that uses a path param to match the post ID:
+讓我們建立一個使用路徑參數來匹配文章 ID 的文章路由檔案：
 
 - `posts.$postId.tsx`
 
@@ -27,13 +27,13 @@ export const Route = createFileRoute('/posts/$postId')({
 })
 ```
 
-## Path Params can be used by child routes
+## 子路由可以使用路徑參數
 
-Once a path param has been parsed, it is available to all child routes. This means that if we define a child route to our `postRoute`, we can use the `postId` variable from the URL in the child route's path!
+一旦路徑參數被解析，它就可以供所有子路由使用。這意味著如果我們為 `postRoute` 定義一個子路由，我們可以在子路由的路徑中使用 URL 中的 `postId` 變數！
 
-## Path Params in Loaders
+## 載入器中的路徑參數
 
-Path params are passed to the loader as a `params` object. The keys of this object are the names of the path params, and the values are the values that were parsed out of the actual URL path. For example, if we were to visit the `/blog/123` URL, the `params` object would be `{ postId: '123' }`:
+路徑參數會以 `params` 物件的形式傳遞給載入器。此物件的鍵是路徑參數的名稱，而值是從實際 URL 路徑中解析出來的值。例如，如果我們訪問 `/blog/123` URL，`params` 物件將是 `{ postId: '123' }`：
 
 ```tsx
 export const Route = createFileRoute('/posts/$postId')({
@@ -43,19 +43,19 @@ export const Route = createFileRoute('/posts/$postId')({
 })
 ```
 
-The `params` object is also passed to the `beforeLoad` option:
+`params` 物件也會傳遞給 `beforeLoad` 選項：
 
 ```tsx
 export const Route = createFileRoute('/posts/$postId')({
   beforeLoad: async ({ params }) => {
-    // do something with params.postId
+    // 對 params.postId 做一些處理
   },
 })
 ```
 
-## Path Params in Components
+## 元件中的路徑參數
 
-If we add a component to our `postRoute`, we can access the `postId` variable from the URL by using the route's `useParams` hook:
+如果我們在 `postRoute` 中加入一個元件，我們可以透過路由的 `useParams` hook 來存取 URL 中的 `postId` 變數：
 
 ```tsx
 export const Route = createFileRoute('/posts/$postId')({
@@ -68,11 +68,11 @@ function PostComponent() {
 }
 ```
 
-> 🧠 Quick tip: If your component is code-split, you can use the [getRouteApi function](../code-splitting.md#manually-accessing-route-apis-in-other-files-with-the-getrouteapi-helper) to avoid having to import the `Route` configuration to get access to the typed `useParams()` hook.
+> 🧠 快速提示：如果你的元件是程式碼分割的，你可以使用 [getRouteApi 函式](../code-splitting.md#manually-accessing-route-apis-in-other-files-with-the-getrouteapi-helper)，以避免需要匯入 `Route` 設定來存取具型別的 `useParams()` hook。
 
-## Path Params outside of Routes
+## 路由外的路徑參數
 
-You can also use the globally exported `useParams` hook to access any parsed path params from any component in your app. You'll need to pass the `strict: false` option to `useParams`, denoting that you want to access the params from an ambiguous location:
+你也可以使用全域匯出的 `useParams` hook，從應用程式中的任何元件存取任何已解析的路徑參數。你需要將 `strict: false` 選項傳遞給 `useParams`，表示你想從一個不明確的位置存取參數：
 
 ```tsx
 function PostComponent() {
@@ -81,11 +81,11 @@ function PostComponent() {
 }
 ```
 
-## Navigating with Path Params
+## 使用路徑參數進行導航
 
-When navigating to a route with path params, TypeScript will require you to pass the params either as an object or as a function that returns an object of params.
+當導航到具有路徑參數的路由時，TypeScript 會要求你將參數作為物件傳遞，或作為回傳參數物件的函式傳遞。
 
-Let's see what an object style looks like:
+讓我們看看物件風格的樣子：
 
 ```tsx
 function Component() {
@@ -97,7 +97,7 @@ function Component() {
 }
 ```
 
-And here's what a function style looks like:
+這是函式風格的樣子：
 
 ```tsx
 function Component() {
@@ -109,17 +109,17 @@ function Component() {
 }
 ```
 
-Notice that the function style is useful when you need to persist params that are already in the URL for other routes. This is because the function style will receive the current params as an argument, allowing you to modify them as needed and return the final params object.
+請注意，當你需要保留 URL 中其他路由已經存在的參數時，函式風格很有用。這是因為函式風格會接收當前參數作為引數，允許你根據需要修改它們並回傳最終的參數物件。
 
-## Prefixes and Suffixes for Path Params
+## 路徑參數的前綴和後綴
 
-You can also use **prefixes** and **suffixes** with path params to create more complex routing patterns. This allows you to match specific URL structures while still capturing the dynamic segments.
+你也可以在路徑參數中使用 **前綴** 和 **後綴** 來建立更複雜的路由模式。這允許你匹配特定的 URL 結構，同時仍然捕獲動態區段。
 
-When using either prefixes or suffixes, you can define them by wrapping the path param in curly braces `{}` and placing the prefix or suffix before or after the variable name.
+當使用前綴或後綴時，你可以透過將路徑參數包裹在大括號 `{}` 中，並在變數名稱之前或之後放置前綴或後綴來定義它們。
 
-### Defining Prefixes
+### 定義前綴
 
-Prefixes are defined by placing the prefix text outside the curly braces before the variable name. For example, if you want to match a URL that starts with `post-` followed by a post ID, you can define it like this:
+前綴透過在大括號外、變數名稱之前放置前綴文字來定義。例如，如果你想匹配以 `post-` 開頭，後接文章 ID 的 URL，你可以這樣定義：
 
 ```tsx
 // src/routes/posts/post-{$postId}.tsx
@@ -129,12 +129,12 @@ export const Route = createFileRoute('/posts/post-{$postId}')({
 
 function PostComponent() {
   const { postId } = Route.useParams()
-  // postId will be the value after 'post-'
+  // postId 將是 'post-' 之後的值
   return <div>Post ID: {postId}</div>
 }
 ```
 
-You can even combines prefixes with wildcard routes to create more complex patterns:
+你甚至可以將前綴與萬用字元路由結合使用，以建立更複雜的模式：
 
 ```tsx
 // src/routes/on-disk/storage-{$}
@@ -144,15 +144,15 @@ export const Route = createFileRoute('/on-disk/storage-{$postId}/$')({
 
 function StorageComponent() {
   const { _splat } = Route.useParams()
-  // _splat, will be value after 'storage-'
-  // i.e. my-drive/documents/foo.txt
+  // _splat 將是 'storage-' 之後的值
+  // 例如 my-drive/documents/foo.txt
   return <div>Storage Location: /{_splat}</div>
 }
 ```
 
-### Defining Suffixes
+### 定義後綴
 
-Suffixes are defined by placing the suffix text outside the curly braces after the variable name. For example, if you want to match a URL a filename that ends with `txt`, you can define it like this:
+後綴透過在大括號外、變數名稱之後放置後綴文字來定義。例如，如果你想匹配以 `txt` 結尾的檔案名稱 URL，你可以這樣定義：
 
 ```tsx
 // src/routes/files/{$fileName}txt
@@ -162,12 +162,12 @@ export const Route = createFileRoute('/files/{$fileName}.txt')({
 
 function FileComponent() {
   const { fileName } = Route.useParams()
-  // fileName will be the value before 'txt'
+  // fileName 將是 'txt' 之前的值
   return <div>File Name: {fileName}</div>
 }
 ```
 
-You can also combine suffixes with wildcards for more complex routing patterns:
+你也可以將後綴與萬用字元結合使用，以實現更複雜的路由模式：
 
 ```tsx
 // src/routes/files/{$}[.]txt
@@ -177,14 +177,14 @@ export const Route = createFileRoute('/files/{$fileName}[.]txt')({
 
 function FileComponent() {
   const { _splat } = Route.useParams()
-  // _splat will be the value before '.txt'
+  // _splat 將是 '.txt' 之前的值
   return <div>File Splat: {_splat}</div>
 }
 ```
 
-### Combining Prefixes and Suffixes
+### 結合前綴和後綴
 
-You can combine both prefixes and suffixes to create very specific routing patterns. For example, if you want to match a URL that starts with `user-` and ends with `.json`, you can define it like this:
+你可以結合前綴和後綴來建立非常特定的路由模式。例如，如果你想匹配以 `user-` 開頭並以 `.json` 結尾的 URL，你可以這樣定義：
 
 ```tsx
 // src/routes/users/user-{$userId}.json
@@ -194,54 +194,54 @@ export const Route = createFileRoute('/users/user-{$userId}.json')({
 
 function UserComponent() {
   const { userId } = Route.useParams()
-  // userId will be the value between 'user-' and '.json'
+  // userId 將是 'user-' 和 '.json' 之間的值
   return <div>User ID: {userId}</div>
 }
 ```
 
-Similar to the previous examples, you can also use wildcards with prefixes and suffixes. Go wild!
+與前面的範例類似，你也可以將萬用字元與前綴和後綴一起使用。盡情發揮吧！
 
-## Optional Path Parameters
+## 可選路徑參數
 
-Optional path parameters allow you to define route segments that may or may not be present in the URL. They use the `{-$paramName}` syntax and provide flexible routing patterns where certain parameters are optional.
+可選路徑參數允許你定義可能存在或不存在於 URL 中的路由區段。它們使用 `{-$paramName}` 語法，並提供靈活的路由模式，其中某些參數是可選的。
 
-### Defining Optional Parameters
+### 定義可選參數
 
-Optional path parameters are defined using curly braces with a dash prefix: `{-$paramName}`
+可選路徑參數使用帶有破折號前綴的大括號定義：`{-$paramName}`
 
 ```tsx
-// Single optional parameter
+// 單一可選參數
 // src/routes/posts/{-$category}.tsx
 export const Route = createFileRoute('/posts/{-$category}')({
   component: PostsComponent,
 })
 
-// Multiple optional parameters
+// 多個可選參數
 // src/routes/posts/{-$category}/{-$slug}.tsx
 export const Route = createFileRoute('/posts/{-$category}/{-$slug}')({
   component: PostComponent,
 })
 
-// Mixed required and optional parameters
+// 混合必要和可選參數
 // src/routes/users/$id/{-$tab}.tsx
 export const Route = createFileRoute('/users/$id/{-$tab}')({
   component: UserComponent,
 })
 ```
 
-### How Optional Parameters Work
+### 可選參數的運作方式
 
-Optional parameters create flexible URL patterns:
+可選參數建立了靈活的 URL 模式：
 
-- `/posts/{-$category}` matches both `/posts` and `/posts/tech`
-- `/posts/{-$category}/{-$slug}` matches `/posts`, `/posts/tech`, and `/posts/tech/hello-world`
-- `/users/$id/{-$tab}` matches `/users/123` and `/users/123/settings`
+- `/posts/{-$category}` 同時匹配 `/posts` 和 `/posts/tech`
+- `/posts/{-$category}/{-$slug}` 匹配 `/posts`、`/posts/tech` 和 `/posts/tech/hello-world`
+- `/users/$id/{-$tab}` 匹配 `/users/123` 和 `/users/123/settings`
 
-When an optional parameter is not present in the URL, its value will be `undefined` in your route handlers and components.
+當可選參數不存在於 URL 中時，其值在你的路由處理器和元件中將是 `undefined`。
 
-### Accessing Optional Parameters
+### 存取可選參數
 
-Optional parameters work exactly like regular parameters in your components, but their values may be `undefined`:
+可選參數在你的元件中的運作方式與一般參數完全相同，但它們的值可能是 `undefined`：
 
 ```tsx
 function PostsComponent() {
@@ -251,43 +251,43 @@ function PostsComponent() {
 }
 ```
 
-### Optional Parameters in Loaders
+### 載入器中的可選參數
 
-Optional parameters are available in loaders and may be `undefined`:
+可選參數在載入器中可用，並且可能是 `undefined`：
 
 ```tsx
 export const Route = createFileRoute('/posts/{-$category}')({
   loader: async ({ params }) => {
-    // params.category might be undefined
+    // params.category 可能是 undefined
     return fetchPosts({ category: params.category })
   },
 })
 ```
 
-### Optional Parameters in beforeLoad
+### beforeLoad 中的可選參數
 
-Optional parameters work in `beforeLoad` handlers as well:
+可選參數也可以在 `beforeLoad` 處理器中運作：
 
 ```tsx
 export const Route = createFileRoute('/posts/{-$category}')({
   beforeLoad: async ({ params }) => {
     if (params.category) {
-      // Validate category exists
+      // 驗證分類是否存在
       await validateCategory(params.category)
     }
   },
 })
 ```
 
-### Advanced Optional Parameter Patterns
+### 進階可選參數模式
 
-#### With Prefix and Suffix
+#### 使用前綴和後綴
 
-Optional parameters support prefix and suffix patterns:
+可選參數支援前綴和後綴模式：
 
 ```tsx
-// File route: /files/prefix{-$name}.txt
-// Matches: /files/prefix.txt and /files/prefixdocument.txt
+// 檔案路由: /files/prefix{-$name}.txt
+// 匹配: /files/prefix.txt 和 /files/prefixdocument.txt
 export const Route = createFileRoute('/files/prefix{-$name}.txt')({
   component: FileComponent,
 })
@@ -298,13 +298,13 @@ function FileComponent() {
 }
 ```
 
-#### All Optional Parameters
+#### 全部都是可選參數
 
-You can create routes where all parameters are optional:
+你可以建立所有參數都是可選的路由：
 
 ```tsx
-// Route: /{-$year}/{-$month}/{-$day}
-// Matches: /, /2023, /2023/12, /2023/12/25
+// 路由: /{-$year}/{-$month}/{-$day}
+// 匹配: /, /2023, /2023/12, /2023/12/25
 export const Route = createFileRoute('/{-$year}/{-$month}/{-$day}')({
   component: DateComponent,
 })
@@ -329,13 +329,13 @@ function DateComponent() {
 }
 ```
 
-#### Optional Parameters with Wildcards
+#### 可選參數與萬用字元
 
-Optional parameters can be combined with wildcards for complex routing patterns:
+可選參數可以與萬用字元結合使用，以實現複雜的路由模式：
 
 ```tsx
-// Route: /docs/{-$version}/$
-// Matches: /docs/extra/path, /docs/v2/extra/path
+// 路由: /docs/{-$version}/$
+// 匹配: /docs/extra/path, /docs/v2/extra/path
 export const Route = createFileRoute('/docs/{-$version}/$')({
   component: DocsComponent,
 })
@@ -353,25 +353,25 @@ function DocsComponent() {
 }
 ```
 
-### Navigating with Optional Parameters
+### 使用可選參數進行導航
 
-When navigating to routes with optional parameters, you have fine-grained control over which parameters to include:
+當導航到具有可選參數的路由時，你可以精細控制要包含哪些參數：
 
 ```tsx
 function Navigation() {
   return (
     <div>
-      {/* Navigate with optional parameter */}
+      {/* 使用可選參數進行導航 */}
       <Link to="/posts/{-$category}" params={{ category: 'tech' }}>
         Tech Posts
       </Link>
 
-      {/* Navigate without optional parameter */}
+      {/* 不使用可選參數進行導航 */}
       <Link to="/posts/{-$category}" params={{ category: undefined }}>
         All Posts
       </Link>
 
-      {/* Navigate with multiple optional parameters */}
+      {/* 使用多個可選參數進行導航 */}
       <Link
         to="/posts/{-$category}/{-$slug}"
         params={{ category: 'tech', slug: 'react-tips' }}
@@ -383,54 +383,54 @@ function Navigation() {
 }
 ```
 
-### Type Safety with Optional Parameters
+### 可選參數的型別安全
 
-TypeScript provides full type safety for optional parameters:
+TypeScript 為可選參數提供完整的型別安全：
 
 ```tsx
 function PostsComponent() {
-  // TypeScript knows category might be undefined
+  // TypeScript 知道 category 可能是 undefined
   const { category } = Route.useParams() // category: string | undefined
 
-  // Safe navigation
+  // 安全導航
   const categoryUpper = category?.toUpperCase()
 
   return <div>{categoryUpper || 'All Categories'}</div>
 }
 
-// Navigation is type-safe and flexible
+// 導航是型別安全且靈活的
 <Link
   to="/posts/{-$category}"
-  params={{ category: 'tech' }} // ✅ Valid - string
+  params={{ category: 'tech' }} // ✅ 有效 - 字串
 >
   Tech Posts
 </Link>
 
 <Link
   to="/posts/{-$category}"
-  params={{ category: 123 }} // ✅ Valid - number (auto-stringified)
+  params={{ category: 123 }} // ✅ 有效 - 數字 (自動字串化)
 >
   Category 123
 </Link>
 ```
 
-## Internationalization (i18n) with Optional Path Parameters
+## 使用可選路徑參數實現國際化 (i18n)
 
-Optional path parameters are excellent for implementing internationalization (i18n) routing patterns. You can use prefix patterns to handle multiple languages while maintaining clean, SEO-friendly URLs.
+可選路徑參數非常適合實現國際化 (i18n) 路由模式。你可以使用前綴模式來處理多種語言，同時保持簡潔且 SEO 友善的 URL。
 
-### Prefix-based i18n
+### 基於前綴的國際化
 
-Use optional language prefixes to support URLs like `/en/about`, `/fr/about`, or just `/about` (default language):
+使用可選語言前綴來支援像 `/en/about`、`/fr/about` 或僅 `/about`（預設語言）這樣的 URL：
 
 ```tsx
-// Route: /{-$locale}/about
+// 路由: /{-$locale}/about
 export const Route = createFileRoute('/{-$locale}/about')({
   component: AboutComponent,
 })
 
 function AboutComponent() {
   const { locale } = Route.useParams()
-  const currentLocale = locale || 'en' // Default to English
+  const currentLocale = locale || 'en' // 預設為英文
 
   const content = {
     en: { title: 'About Us', description: 'Learn more about our company.' },
@@ -453,25 +453,25 @@ function AboutComponent() {
 }
 ```
 
-This pattern matches:
+此模式匹配：
 
-- `/about` (default locale)
-- `/en/about` (explicit English)
-- `/fr/about` (French)
-- `/es/about` (Spanish)
+- `/about`（預設語系）
+- `/en/about`（明確的英文）
+- `/fr/about`（法文）
+- `/es/about`（西班牙文）
 
-### Complex i18n Patterns
+### 複雜的國際化模式
 
-Combine optional parameters for more sophisticated i18n routing:
+結合可選參數以實現更複雜的國際化路由：
 
 ```tsx
-// Route: /{-$locale}/blog/{-$category}/$slug
+// 路由: /{-$locale}/blog/{-$category}/$slug
 export const Route = createFileRoute('/{-$locale}/blog/{-$category}/$slug')({
   beforeLoad: async ({ params }) => {
     const locale = params.locale || 'en'
     const category = params.category
 
-    // Validate locale and category
+    // 驗證語系和分類
     const validLocales = ['en', 'fr', 'es', 'de']
     if (locale && !validLocales.includes(locale)) {
       throw new Error('Invalid locale')
@@ -504,16 +504,16 @@ function BlogPostComponent() {
 }
 ```
 
-This supports URLs like:
+這支援以下 URL：
 
-- `/blog/tech/my-post` (default locale, tech category)
-- `/fr/blog/my-post` (French, no category)
-- `/en/blog/tech/my-post` (explicit English, tech category)
-- `/es/blog/tecnologia/mi-post` (Spanish, Spanish category)
+- `/blog/tech/my-post`（預設語系，tech 分類）
+- `/fr/blog/my-post`（法文，無分類）
+- `/en/blog/tech/my-post`（明確的英文，tech 分類）
+- `/es/blog/tecnologia/mi-post`（西班牙文，西班牙文分類）
 
-### Language Navigation
+### 語言導航
 
-Create language switchers using optional i18n parameters with function-style params:
+使用可選國際化參數與函式風格參數建立語言切換器：
 
 ```tsx
 function LanguageSwitcher() {
@@ -533,7 +533,7 @@ function LanguageSwitcher() {
           to="/{-$locale}/blog/{-$category}/$slug"
           params={(prev) => ({
             ...prev,
-            locale: code === 'en' ? undefined : code, // Remove 'en' for clean URLs
+            locale: code === 'en' ? undefined : code, // 移除 'en' 以獲得簡潔的 URL
           })}
           className={currentParams.locale === code ? 'active' : ''}
         >
@@ -545,7 +545,7 @@ function LanguageSwitcher() {
 }
 ```
 
-You can also create more sophisticated language switching logic:
+你也可以建立更複雜的語言切換邏輯：
 
 ```tsx
 function AdvancedLanguageSwitcher() {
@@ -553,11 +553,11 @@ function AdvancedLanguageSwitcher() {
 
   const handleLanguageChange = (newLocale: string) => {
     return (prev: any) => {
-      // Preserve all existing params but update locale
+      // 保留所有現有參數但更新語系
       const updatedParams = { ...prev }
 
       if (newLocale === 'en') {
-        // Remove locale for clean English URLs
+        // 移除語系以獲得簡潔的英文 URL
         delete updatedParams.locale
       } else {
         updatedParams.locale = newLocale
@@ -594,12 +594,12 @@ function AdvancedLanguageSwitcher() {
 }
 ```
 
-### Advanced i18n with Optional Parameters
+### 使用可選參數實現進階國際化
 
-Organize i18n routes using optional parameters for flexible locale handling:
+使用可選參數組織國際化路由以實現靈活的語系處理：
 
 ```tsx
-// Route structure:
+// 路由結構:
 // routes/
 //   {-$locale}/
 //     index.tsx        // /, /en, /fr
@@ -620,7 +620,7 @@ function HomeComponent() {
   return (
     <div dir={isRTL ? 'rtl' : 'ltr'}>
       <h1>Welcome ({locale || 'en'})</h1>
-      {/* Localized content */}
+      {/* 本地化內容 */}
     </div>
   )
 }
@@ -631,9 +631,9 @@ export const Route = createFileRoute('/{-$locale}/about')({
 })
 ```
 
-### SEO and Canonical URLs
+### SEO 和標準 URL
 
-Handle SEO for i18n routes properly:
+正確處理國際化路由的 SEO：
 
 ```tsx
 export const Route = createFileRoute('/{-$locale}/products/$id')({
@@ -655,12 +655,12 @@ export const Route = createFileRoute('/{-$locale}/products/$id')({
         },
       ],
       links: [
-        // Canonical URL (always use default locale format)
+        // 標準 URL（始終使用預設語系格式）
         {
           rel: 'canonical',
           href: `https://example.com/products/${params.id}`,
         },
-        // Alternate language versions
+        // 替代語言版本
         {
           rel: 'alternate',
           hreflang: 'en',
@@ -682,15 +682,15 @@ export const Route = createFileRoute('/{-$locale}/products/$id')({
 })
 ```
 
-### Type Safety for i18n
+### 國際化的型別安全
 
-Ensure type safety for your i18n implementations:
+確保你的國際化實作具有型別安全：
 
 ```tsx
-// Define supported locales
+// 定義支援的語系
 type Locale = 'en' | 'fr' | 'es' | 'de'
 
-// Type-safe locale validation
+// 型別安全的語系驗證
 function validateLocale(locale: string | undefined): locale is Locale {
   return ['en', 'fr', 'es', 'de'].includes(locale as Locale)
 }
@@ -699,7 +699,7 @@ export const Route = createFileRoute('/{-$locale}/shop/{-$category}')({
   beforeLoad: async ({ params }) => {
     const { locale } = params
 
-    // Type-safe locale validation
+    // 型別安全的語系驗證
     if (locale && !validateLocale(locale)) {
       throw redirect({
         to: '/shop/{-$category}',
@@ -719,8 +719,8 @@ function ShopComponent() {
   const { locale, category } = Route.useParams()
   const { isDefaultLocale } = Route.useRouteContext()
 
-  // TypeScript knows locale is Locale | undefined
-  // and we have validated it in beforeLoad
+  // TypeScript 知道 locale 是 Locale | undefined
+  // 而且我們已經在 beforeLoad 中驗證過它
 
   return (
     <div>
@@ -736,13 +736,13 @@ function ShopComponent() {
 }
 ```
 
-Optional path parameters provide a powerful and flexible foundation for implementing internationalization in your TanStack Router applications. Whether you prefer prefix-based or combined approaches, you can create clean, SEO-friendly URLs while maintaining excellent developer experience and type safety.
+可選路徑參數為在 TanStack Router 應用程式中實現國際化提供了強大而靈活的基礎。無論你偏好基於前綴的方法還是組合方法，你都可以建立簡潔、SEO 友善的 URL，同時保持優秀的開發者體驗和型別安全。
 
-## Allowed Characters
+## 允許的字元
 
-By default, path params are escaped with `encodeURIComponent`. If you want to allow other valid URI characters (e.g. `@` or `+`), you can specify that in your [RouterOptions](../../api/router/RouterOptionsType.md#pathparamsallowedcharacters-property).
+預設情況下，路徑參數會使用 `encodeURIComponent` 進行轉義。如果你想允許其他有效的 URI 字元（例如 `@` 或 `+`），你可以在 [RouterOptions](../../api/router/RouterOptionsType.md#pathparamsallowedcharacters-property) 中指定。
 
-Example usage:
+使用範例：
 
 ```tsx
 const router = createRouter({
@@ -751,7 +751,7 @@ const router = createRouter({
 })
 ```
 
-The following is the list of accepted allowed characters:
+以下是接受的允許字元列表：
 
 - `;`
 - `:`

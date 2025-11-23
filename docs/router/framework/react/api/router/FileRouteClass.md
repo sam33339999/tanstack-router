@@ -1,50 +1,50 @@
 ---
 id: FileRouteClass
-title: FileRoute class
+title: FileRoute 類別
 ---
 
 > [!CAUTION]
-> This class has been deprecated and will be removed in the next major version of TanStack Router.
-> Please use the [`createFileRoute`](../createFileRouteFunction.md) function instead.
+> 此類別已被棄用，將在 TanStack Router 的下一個主要版本中移除。
+> 請改用 [`createFileRoute`](../createFileRouteFunction.md) 函式。
 
-The `FileRoute` class is a factory that can be used to create a file-based route instance. This route instance can then be used to automatically generate a route tree with the `tsr generate` and `tsr watch` commands.
+`FileRoute` 類別是一個工廠，可用於建立基於檔案的路由實例。此路由實例隨後可以透過 `tsr generate` 和 `tsr watch` 指令自動生成路由樹。
 
-## `FileRoute` constructor
+## `FileRoute` 建構函式
 
-The `FileRoute` constructor accepts a single argument: the `path` of the file that the route will be generated for.
+`FileRoute` 建構函式接受單一參數：要生成路由的檔案的 `path`。
 
-### Constructor options
+### 建構函式選項
 
-- Type: `string` literal
-- Required, but **automatically inserted and updated by the `tsr generate` and `tsr watch` commands**.
-- The full path of the file that the route will be generated from.
+- 型別：`string` 字面量
+- 必要的，但**會由 `tsr generate` 和 `tsr watch` 指令自動插入和更新**。
+- 要生成路由的檔案的完整路徑。
 
-### Constructor returns
+### 建構函式回傳值
 
-- An instance of the `FileRoute` class that can be used to create a route.
+- 一個 `FileRoute` 類別的實例，可用於建立路由。
 
-## `FileRoute` methods
+## `FileRoute` 方法
 
-The `FileRoute` class implements the following method(s):
+`FileRoute` 類別實作以下方法：
 
-### `.createRoute` method
+### `.createRoute` 方法
 
-The `createRoute` method is a method that can be used to configure the file route instance. It accepts a single argument: the `options` that will be used to configure the file route instance.
+`createRoute` 方法可用於配置檔案路由實例。它接受單一參數：用於配置檔案路由實例的 `options`。
 
-#### .createRoute options
+#### .createRoute 選項
 
-- Type: `Omit<RouteOptions, 'getParentRoute' | 'path' | 'id'>`
+- 型別：`Omit<RouteOptions, 'getParentRoute' | 'path' | 'id'>`
 - [`RouteOptions`](../RouteOptionsType.md)
-- Optional
-- The same options that are available to the `Route` class, but with the `getParentRoute`, `path`, and `id` options omitted since they are unnecessary for file-based routing.
+- 可選的
+- 與 `Route` 類別可用的選項相同，但省略了 `getParentRoute`、`path` 和 `id` 選項，因為它們對於基於檔案的路由來說是不必要的。
 
-#### .createRoute returns
+#### .createRoute 回傳值
 
-A [`Route`](../RouteType.md) instance that can be used to configure the route to be inserted into the route-tree.
+一個 [`Route`](../RouteType.md) 實例，可用於配置要插入路由樹的路由。
 
-> ⚠️ Note: For `tsr generate` and `tsr watch` to work properly, the file route instance must be exported from the file using the `Route` identifier.
+> ⚠️ 注意：為了讓 `tsr generate` 和 `tsr watch` 正常運作，檔案路由實例必須使用 `Route` 識別符從檔案中匯出。
 
-### Examples
+### 範例
 
 ```tsx
 import { FileRoute } from '@tanstack/react-router'

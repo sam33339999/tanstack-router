@@ -1,34 +1,34 @@
 ---
-title: History Types
+title: 歷史類型
 ---
 
-While it's not required to know the `@tanstack/history` API itself to use TanStack Router, it's a good idea to understand how it works. Under the hood, TanStack Router requires and uses a `history` abstraction to manage the routing history.
+雖然使用 TanStack Router 不需要了解 `@tanstack/history` API 本身，但了解它的運作方式是個好主意。在底層，TanStack Router 需要並使用一個 `history` 抽象來管理路由歷史。
 
-If you don't create a history instance, a browser-oriented instance of this API is created for you when the router is initialized. If you need a special history API type, You can use the `@tanstack/history` package to create your own:
+如果你不建立歷史實例，當路由器初始化時，會為你建立一個面向瀏覽器的此 API 實例。如果你需要特殊的歷史 API 類型，你可以使用 `@tanstack/history` 套件來建立你自己的：
 
-- `createBrowserHistory`: The default history type.
-- `createHashHistory`: A history type that uses a hash to track history.
-- `createMemoryHistory`: A history type that keeps the history in memory.
+- `createBrowserHistory`：預設的歷史類型。
+- `createHashHistory`：使用 hash 來追蹤歷史的歷史類型。
+- `createMemoryHistory`：將歷史保留在記憶體中的歷史類型。
 
-Once you have a history instance, you can pass it to the `Router` constructor:
+一旦你有了歷史實例，你可以將它傳遞給 `Router` 建構函式：
 
 ```ts
 import { createMemoryHistory, createRouter } from '@tanstack/react-router'
 
 const memoryHistory = createMemoryHistory({
-  initialEntries: ['/'], // Pass your initial url
+  initialEntries: ['/'], // 傳遞你的初始 url
 })
 
 const router = createRouter({ routeTree, history: memoryHistory })
 ```
 
-## Browser Routing
+## 瀏覽器路由
 
-The `createBrowserHistory` is the default history type. It uses the browser's history API to manage the browser history.
+`createBrowserHistory` 是預設的歷史類型。它使用瀏覽器的歷史 API 來管理瀏覽器歷史。
 
-## Hash Routing
+## Hash 路由
 
-Hash routing can be helpful if your server doesn't support rewrites to index.html for HTTP requests (among other environments that don't have a server).
+如果你的伺服器不支援對 HTTP 請求重寫到 index.html（以及其他沒有伺服器的環境），Hash 路由可能會有所幫助。
 
 ```ts
 import { createHashHistory, createRouter } from '@tanstack/react-router'
@@ -38,18 +38,18 @@ const hashHistory = createHashHistory()
 const router = createRouter({ routeTree, history: hashHistory })
 ```
 
-## Memory Routing
+## 記憶體路由
 
-Memory routing is useful in environments that are not a browser or when you do not want components to interact with the URL.
+記憶體路由在非瀏覽器環境中很有用，或者當你不希望元件與 URL 互動時。
 
 ```ts
 import { createMemoryHistory, createRouter } from '@tanstack/react-router'
 
 const memoryHistory = createMemoryHistory({
-  initialEntries: ['/'], // Pass your initial url
+  initialEntries: ['/'], // 傳遞你的初始 url
 })
 
 const router = createRouter({ routeTree, history: memoryHistory })
 ```
 
-Refer to the [SSR Guide](../ssr.md#server-history) for usage on the server for server-side rendering.
+有關伺服器端渲染在伺服器上的使用，請參閱 [SSR 指南](../ssr.md#server-history)。

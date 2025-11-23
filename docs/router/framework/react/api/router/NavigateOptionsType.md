@@ -1,9 +1,9 @@
 ---
 id: NavigateOptionsType
-title: NavigateOptions type
+title: NavigateOptions 型別
 ---
 
-The `NavigateOptions` type is used to describe the options that can be used when describing a navigation action in TanStack Router.
+`NavigateOptions` 型別用於描述在 TanStack Router 中描述導航動作時可以使用的選項。
 
 ```tsx
 type NavigateOptions = ToOptions & {
@@ -17,62 +17,62 @@ type NavigateOptions = ToOptions & {
 }
 ```
 
-## NavigateOptions properties
+## NavigateOptions 屬性
 
-The `NavigateOptions` object accepts the following properties:
+`NavigateOptions` 物件接受以下屬性：
 
 ### `replace`
 
-- Type: `boolean`
-- Optional
-- Defaults to `false`.
-- If `true`, the location will be committed to the browser history using `history.replace` instead of `history.push`.
+- 型別：`boolean`
+- 選填
+- 預設為 `false`。
+- 如果為 `true`，將使用 `history.replace` 而不是 `history.push` 將位置提交到瀏覽器歷史記錄。
 
 ### `resetScroll`
 
-- Type: `boolean`
-- Optional
-- Defaults to `true` so that the scroll position will be reset to 0,0 after the location is committed to the browser history.
-- If `false`, the scroll position will not be reset to 0,0 after the location is committed to history.
+- 型別：`boolean`
+- 選填
+- 預設為 `true`，因此在位置提交到瀏覽器歷史記錄後，滾動位置將重置為 0,0。
+- 如果為 `false`，在位置提交到歷史記錄後，滾動位置將不會重置為 0,0。
 
 ### `hashScrollIntoView`
 
-- Type: `boolean | ScrollIntoViewOptions`
-- Optional
-- Defaults to `true` so the element with an id matching the hash will be scrolled into view after the location is committed to history.
-- If `false`, the element with an id matching the hash will not be scrolled into view after the location is committed to history.
-- If an object is provided, it will be passed to the `scrollIntoView` method as options.
-- See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView) for more information on `ScrollIntoViewOptions`.
+- 型別：`boolean | ScrollIntoViewOptions`
+- 選填
+- 預設為 `true`，因此在位置提交到歷史記錄後，具有與雜湊匹配的 id 的元素將被滾動到視圖中。
+- 如果為 `false`，在位置提交到歷史記錄後，具有與雜湊匹配的 id 的元素將不會被滾動到視圖中。
+- 如果提供物件，它將作為選項傳遞給 `scrollIntoView` 方法。
+- 有關 `ScrollIntoViewOptions` 的更多資訊，請參閱 [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView)。
 
 ### `viewTransition`
 
-- Type: `boolean | ViewTransitionOptions`
-- Optional
-- Defaults to `false`.
-- If `true`, navigation will be called using `document.startViewTransition()`.
-- If [`ViewTransitionOptions`](../ViewTransitionOptionsType.md), route navigations will be called using `document.startViewTransition({update, types})` where `types` will determine the strings array passed with `ViewTransitionOptions["types"]`. If the browser does not support viewTransition types, the navigation will fall back to normal `document.startTransition()`, same as if `true` was passed.
-- If the browser does not support this api, this option will be ignored.
-- See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition) for more information on how this function works.
-- See [Google](https://developer.chrome.com/docs/web-platform/view-transitions/same-document#view-transition-types) for more information on viewTransition types
+- 型別：`boolean | ViewTransitionOptions`
+- 選填
+- 預設為 `false`。
+- 如果為 `true`，導航將使用 `document.startViewTransition()` 呼叫。
+- 如果為 [`ViewTransitionOptions`](../ViewTransitionOptionsType.md)，路由導航將使用 `document.startViewTransition({update, types})` 呼叫，其中 `types` 將決定與 `ViewTransitionOptions["types"]` 一起傳遞的字串陣列。如果瀏覽器不支援 viewTransition 類型，導航將回退到正常的 `document.startTransition()`，就像傳遞了 `true` 一樣。
+- 如果瀏覽器不支援此 API，此選項將被忽略。
+- 有關此函式如何運作的更多資訊，請參閱 [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition)。
+- 有關 viewTransition 類型的更多資訊，請參閱 [Google](https://developer.chrome.com/docs/web-platform/view-transitions/same-document#view-transition-types)
 
 ### `ignoreBlocker`
 
-- Type: `boolean`
-- Optional
-- Defaults to `false`.
-- If `true`, navigation will ignore any blockers that might prevent it.
+- 型別：`boolean`
+- 選填
+- 預設為 `false`。
+- 如果為 `true`，導航將忽略任何可能阻止它的阻擋器。
 
 ### `reloadDocument`
 
-- Type: `boolean`
-- Optional
-- Defaults to `false`.
-- If `true`, navigation to a route inside of router will trigger a full page load instead of the traditional SPA navigation.
+- 型別：`boolean`
+- 選填
+- 預設為 `false`。
+- 如果為 `true`，導航到路由器內部的路由將觸發完整的頁面載入，而不是傳統的 SPA 導航。
 
 ### `href`
 
-- Type: `string`
-- Optional
-- This can be used instead of `to` to navigate to a fully built href, e.g. pointing to an external target.
+- 型別：`string`
+- 選填
+- 這可以用來代替 `to` 導航到完全建構的 href，例如指向外部目標。
 
 - [`ToOptions`](../ToOptionsType.md)

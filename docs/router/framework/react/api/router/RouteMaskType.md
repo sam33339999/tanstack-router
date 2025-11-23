@@ -1,28 +1,28 @@
 ---
 id: RouteMaskType
-title: RouteMask type
+title: RouteMask 型別
 ---
 
-The `RouteMask` type extends the [`ToOptions`](../ToOptionsType.md) type and has other the necessary properties to create a route mask.
+`RouteMask` 型別擴展了 [`ToOptions`](../ToOptionsType.md) 型別，並具有建立路由遮罩所需的其他屬性。
 
-## RouteMask properties
+## RouteMask 屬性
 
-The `RouteMask` type accepts an object with the following properties:
+`RouteMask` 型別接受具有以下屬性的物件：
 
 ### `...ToOptions`
 
-- Type: [`ToOptions`](../ToOptionsType.md)
-- Required
-- The options that will be used to configure the route mask
+- 型別：[`ToOptions`](../ToOptionsType.md)
+- 必要的
+- 用於配置路由遮罩的選項
 
 ### `options.routeTree`
 
-- Type: `TRouteTree`
-- Required
-- The route tree that this route mask will support
+- 型別：`TRouteTree`
+- 必要的
+- 此路由遮罩將支援的路由樹
 
 ### `options.unmaskOnReload`
 
-- Type: `boolean`
-- Optional
-- If `true`, the route mask will be removed when the page is reloaded
+- 型別：`boolean`
+- 可選的
+- 如果為 `true`，重新載入頁面時將移除路由遮罩

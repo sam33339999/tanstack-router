@@ -1,9 +1,9 @@
 ---
 id: UseMatchRouteOptionsType
-title: UseMatchRouteOptions type
+title: UseMatchRouteOptions 型別
 ---
 
-The `UseMatchRouteOptions` type extends the [`ToOptions`](../ToOptionsType.md) type and describes additional options available when using the [`useMatchRoute`](../useMatchRouteHook.md) hook.
+`UseMatchRouteOptions` 型別擴展了 [`ToOptions`](../ToOptionsType.md) 型別，描述使用 [`useMatchRoute`](../useMatchRouteHook.md) Hook 時可用的額外選項。
 
 ```tsx
 export type UseMatchRouteOptions = ToOptions & MatchRouteOptions

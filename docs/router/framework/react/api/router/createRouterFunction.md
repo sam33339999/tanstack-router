@@ -1,21 +1,21 @@
 ---
 id: createRouterFunction
-title: createRouter function
+title: createRouter 函式
 ---
 
-The `createRouter` function accepts a [`RouterOptions`](../RouterOptionsType.md) object and creates a new [`Router`](../RouterClass.md) instance.
+`createRouter` 函式接受一個 [`RouterOptions`](../RouterOptionsType.md) 物件並建立一個新的 [`Router`](../RouterClass.md) 實例。
 
-## createRouter options
+## createRouter 選項
 
-- Type: [`RouterOptions`](../RouterOptionsType.md)
-- Required
-- The options that will be used to configure the router instance.
+- 型別：[`RouterOptions`](../RouterOptionsType.md)
+- 必要的
+- 用於配置路由器實例的選項。
 
-## createRouter returns
+## createRouter 回傳值
 
-- An instance of the [`Router`](../RouterType.md).
+- 一個 [`Router`](../RouterType.md) 實例。
 
-## Examples
+## 範例
 
 ```tsx
 import { createRouter, RouterProvider } from '@tanstack/react-router'

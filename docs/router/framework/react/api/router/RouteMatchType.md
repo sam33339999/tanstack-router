@@ -1,9 +1,9 @@
 ---
 id: RouteMatchType
-title: RouteMatch type
+title: RouteMatch 型別
 ---
 
-The `RouteMatch` type represents a route match in TanStack Router.
+`RouteMatch` 型別表示 TanStack Router 中的路由匹配。
 
 ```tsx
 interface RouteMatch {

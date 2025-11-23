@@ -1,28 +1,28 @@
 ---
 id: clientOnlyComponent
-title: ClientOnly Component
+title: ClientOnly 元件
 ---
 
-The `ClientOnly` component is used to render a components only in the client, without breaking the server-side rendering due to hydration errors. It accepts a `fallback` prop that will be rendered if the JS is not yet loaded in the client.
+`ClientOnly` 元件用於僅在客戶端渲染元件，而不會因水合錯誤而破壞伺服器端渲染。它接受一個 `fallback` 屬性，如果 JS 尚未在客戶端載入，則會渲染該屬性。
 
-## Props
+## 屬性
 
-The `ClientOnly` component accepts the following props:
+`ClientOnly` 元件接受以下屬性：
 
-### `props.fallback` prop
+### `props.fallback` 屬性
 
-The fallback component to render if the JS is not yet loaded in the client.
+如果 JS 尚未在客戶端載入，則要渲染的後備元件。
 
-### `props.children` prop
+### `props.children` 屬性
 
-The component to render if the JS is loaded in the client.
+如果 JS 已在客戶端載入，則要渲染的元件。
 
-## Returns
+## 回傳值
 
-- Returns the component's children if the JS is loaded in the client.
-- Returns the `fallback` component if the JS is not yet loaded in the client.
+- 如果 JS 已在客戶端載入，則返回元件的子元素。
+- 如果 JS 尚未在客戶端載入，則返回 `fallback` 元件。
 
-## Examples
+## 範例
 
 ```tsx
 // src/routes/dashboard.tsx
@@ -34,7 +34,7 @@ import {
 
 export const Route = createFileRoute('/dashboard')({
   component: Dashboard,
-  // ... other route options
+  // ... 其他路由選項
 })
 
 function Dashboard() {

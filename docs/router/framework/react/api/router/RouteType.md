@@ -1,31 +1,31 @@
 ---
 id: RouteType
-title: Route type
+title: Route 型別
 ---
 
-The `Route` type is used to describe a route instance.
+`Route` 型別用於描述路由實例。
 
-## `Route` properties and methods
+## `Route` 屬性和方法
 
-An instance of the `Route` has the following properties and methods:
+`Route` 實例具有以下屬性和方法：
 
-### `.addChildren` method
+### `.addChildren` 方法
 
-- Type: `(children: Route[]) => this`
-- Adds child routes to the route instance and returns the route instance (but with updated types to reflect the new children).
+- 型別：`(children: Route[]) => this`
+- 將子路由新增到路由實例，並返回路由實例（但會更新型別以反映新的子路由）。
 
-### `.update` method
+### `.update` 方法
 
-- Type: `(options: Partial<UpdatableRouteOptions>) => this`
-- Updates the route instance with new options and returns the route instance (but with updated types to reflect the new options).
-- In some circumstances, it can be useful to update a route instance's options after it has been created to avoid circular type references.
-- ...`RouteApi` methods
+- 型別：`(options: Partial<UpdatableRouteOptions>) => this`
+- 使用新選項更新路由實例，並返回路由實例（但會更新型別以反映新選項）。
+- 在某些情況下，在建立路由實例後更新其選項可能很有用，以避免循環型別引用。
+- ...`RouteApi` 方法
 
-### `.lazy` method
+### `.lazy` 方法
 
-- Type: `(lazyImporter: () => Promise<Partial<UpdatableRouteOptions>>) => this`
-- Updates the route instance with a new lazy importer which will be resolved lazily when loading the route. This can be useful for code splitting.
+- 型別：`(lazyImporter: () => Promise<Partial<UpdatableRouteOptions>>) => this`
+- 使用新的延遲匯入器更新路由實例，該匯入器將在載入路由時延遲解析。這對於程式碼分割很有用。
 
-### ...`RouteApi` methods
+### ...`RouteApi` 方法
 
-- All of the methods from [`RouteApi`](../RouteApiType.md) are available.
+- [`RouteApi`](../RouteApiType.md) 的所有方法都可用。

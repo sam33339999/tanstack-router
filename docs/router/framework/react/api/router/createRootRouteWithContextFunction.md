@@ -1,26 +1,26 @@
 ---
 id: createRootRouteWithContextFunction
-title: createRootRouteWithContext function
+title: createRootRouteWithContext 函式
 ---
 
-The `createRootRouteWithContext` function is a helper function that can be used to create a root route instance that requires a context type to be fulfilled when the router is created.
+`createRootRouteWithContext` 函式是一個輔助函式，可用於建立需要在建立路由器時滿足上下文型別的根路由實例。
 
-## createRootRouteWithContext generics
+## createRootRouteWithContext 泛型
 
-The `createRootRouteWithContext` function accepts a single generic argument:
+`createRootRouteWithContext` 函式接受單一泛型參數：
 
-### `TRouterContext` generic
+### `TRouterContext` 泛型
 
-- Type: `TRouterContext`
-- Optional, **but recommended**.
-- The context type that will be required to be fulfilled when the router is created
+- 型別：`TRouterContext`
+- 可選的，**但建議使用**。
+- 建立路由器時需要滿足的上下文型別
 
-## createRootRouteWithContext returns
+## createRootRouteWithContext 回傳值
 
-- A factory function that can be used to create a new [`createRootRoute`](../createRootRouteFunction.md) instance.
-- It accepts a single argument, the same as the [`createRootRoute`](../createRootRouteFunction.md) function.
+- 一個工廠函式，可用於建立新的 [`createRootRoute`](../createRootRouteFunction.md) 實例。
+- 它接受單一參數，與 [`createRootRoute`](../createRootRouteFunction.md) 函式相同。
 
-## Examples
+## 範例
 
 ```tsx
 import {
@@ -35,11 +35,11 @@ interface MyRouterContext {
 
 const rootRoute = createRootRouteWithContext<MyRouterContext>()({
   component: () => <Outlet />,
-  // ... root route options
+  // ... 根路由選項
 })
 
 const routeTree = rootRoute.addChildren([
-  // ... other routes
+  // ... 其他路由
 ])
 
 const queryClient = new QueryClient()

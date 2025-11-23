@@ -1,32 +1,32 @@
 ---
 id: errorComponentComponent
-title: ErrorComponent component
+title: ErrorComponent 元件
 ---
 
-The `ErrorComponent` component is a component that renders an error message and optionally the error's message.
+`ErrorComponent` 元件是一個渲染錯誤訊息並可選擇性地顯示錯誤訊息的元件。
 
-## ErrorComponent props
+## ErrorComponent 屬性
 
-The `ErrorComponent` component accepts the following props:
+`ErrorComponent` 元件接受以下屬性：
 
-### `props.error` prop
+### `props.error` 屬性
 
-- Type: `TError` (defaults to `Error`)
-- The error that was thrown by the component's children
+- 型別：`TError`（預設為 `Error`）
+- 元件子元素拋出的錯誤
 
-### `props.info` prop
+### `props.info` 屬性
 
-- Type: `{ componentStack: string }`
-- Optional
-- Additional information about where the error was thrown, such as the React component stack trace.
+- 型別：`{ componentStack: string }`
+- 可選的
+- 有關錯誤拋出位置的額外資訊，例如 React 元件堆疊追蹤。
 
-### `props.reset` prop
+### `props.reset` 屬性
 
-- Type: `() => void`
-- A function to programmatically reset the error state
+- 型別：`() => void`
+- 用於以程式設計方式重置錯誤狀態的函式
 
-## ErrorComponent returns
+## ErrorComponent 回傳值
 
-- Returns a formatted error message with the error's message if it exists.
-- The error message can be toggled by clicking the "Show Error" button.
-- By default, the error message will be shown in development.
+- 返回一個格式化的錯誤訊息，如果存在則包含錯誤的訊息。
+- 可以透過點擊「Show Error」按鈕來切換錯誤訊息。
+- 預設情況下，在開發環境中會顯示錯誤訊息。
